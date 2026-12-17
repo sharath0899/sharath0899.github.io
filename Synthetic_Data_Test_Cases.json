@@ -1,0 +1,150 @@
+{
+  "title": "Fictional appointment requests",
+  "version": "1.0",
+  "scope": "Portfolio example accompanying the September 2024 ORES 5160 methods review. These examples were added later. All messages and expected values are illustrative. No patient data or model outputs are included.",
+  "task": "Extract the requested action, the day of the existing appointment and the requested new day. Use null for an unspecified or inapplicable day. Return one JSON object for each message.",
+  "fields": {
+    "action": [
+      "book",
+      "reschedule",
+      "cancel"
+    ],
+    "original_day": "Weekday in English, capitalized, or JSON null",
+    "new_day": "Weekday in English, capitalized, or JSON null"
+  },
+  "evaluation": "Show the model only the task, allowed fields and message. Compare all three fields with the expected object. Count a full match only if all three values agree. These examples are too few and too similar to estimate performance.",
+  "cases": [
+    {
+      "id": "APPT-01",
+      "scenario": "Book",
+      "wording": 1,
+      "message": "Book an appointment for Monday.",
+      "expected": {
+        "action": "book",
+        "original_day": null,
+        "new_day": "Monday"
+      }
+    },
+    {
+      "id": "APPT-02",
+      "scenario": "Book",
+      "wording": 2,
+      "message": "Could I get a Monday appointment?",
+      "expected": {
+        "action": "book",
+        "original_day": null,
+        "new_day": "Monday"
+      }
+    },
+    {
+      "id": "APPT-03",
+      "scenario": "Book",
+      "wording": 3,
+      "message": "Monday works for me. Please book a visit.",
+      "expected": {
+        "action": "book",
+        "original_day": null,
+        "new_day": "Monday"
+      }
+    },
+    {
+      "id": "APPT-04",
+      "scenario": "Reschedule",
+      "wording": 1,
+      "message": "Move my Tuesday appointment to Friday.",
+      "expected": {
+        "action": "reschedule",
+        "original_day": "Tuesday",
+        "new_day": "Friday"
+      }
+    },
+    {
+      "id": "APPT-05",
+      "scenario": "Reschedule",
+      "wording": 2,
+      "message": "Can we switch to Friday? I’m booked for Tuesday.",
+      "expected": {
+        "action": "reschedule",
+        "original_day": "Tuesday",
+        "new_day": "Friday"
+      }
+    },
+    {
+      "id": "APPT-06",
+      "scenario": "Reschedule",
+      "wording": 3,
+      "message": "Friday would work better than Tuesday. Please move my visit.",
+      "expected": {
+        "action": "reschedule",
+        "original_day": "Tuesday",
+        "new_day": "Friday"
+      }
+    },
+    {
+      "id": "APPT-07",
+      "scenario": "Cancel",
+      "wording": 1,
+      "message": "Cancel my Thursday appointment.",
+      "expected": {
+        "action": "cancel",
+        "original_day": "Thursday",
+        "new_day": null
+      }
+    },
+    {
+      "id": "APPT-08",
+      "scenario": "Cancel",
+      "wording": 2,
+      "message": "I can’t make it on Thursday. Please cancel my visit.",
+      "expected": {
+        "action": "cancel",
+        "original_day": "Thursday",
+        "new_day": null
+      }
+    },
+    {
+      "id": "APPT-09",
+      "scenario": "Cancel",
+      "wording": 3,
+      "message": "Please take me off the schedule for Thursday.",
+      "expected": {
+        "action": "cancel",
+        "original_day": "Thursday",
+        "new_day": null
+      }
+    },
+    {
+      "id": "APPT-10",
+      "scenario": "No new day",
+      "wording": 1,
+      "message": "Move my Wednesday appointment to another day.",
+      "expected": {
+        "action": "reschedule",
+        "original_day": "Wednesday",
+        "new_day": null
+      }
+    },
+    {
+      "id": "APPT-11",
+      "scenario": "No new day",
+      "wording": 2,
+      "message": "I’m booked for Wednesday. Can we reschedule?",
+      "expected": {
+        "action": "reschedule",
+        "original_day": "Wednesday",
+        "new_day": null
+      }
+    },
+    {
+      "id": "APPT-12",
+      "scenario": "No new day",
+      "wording": 3,
+      "message": "I need a different day for my Wednesday visit. I’ll let you know when.",
+      "expected": {
+        "action": "reschedule",
+        "original_day": "Wednesday",
+        "new_day": null
+      }
+    }
+  ]
+}

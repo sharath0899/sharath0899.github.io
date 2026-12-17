@@ -1,1 +1,313 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fast Food Health Checker – Nutrition Decision Support App | Sharath Kasula</title><meta name="description" content="I worked on a nutrition app that compares menu options and suggests alternatives based on dietary needs."><meta property="og:title" content="Fast Food Health Checker – Nutrition Decision Support App | Sharath Kasula"><meta property="og:description" content="I worked on a nutrition app that compares menu options and suggests alternatives based on dietary needs."><meta property="og:type" content="website"><meta property="og:image" content="https://sharath0899.github.io/social.jpg"><meta property="og:url" content="https://sharath0899.github.io/food.html"><link rel="canonical" href="https://sharath0899.github.io/food.html"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Fast Food Health Checker \u2013 Nutrition Decision Support App", "description": "I worked on a nutrition app that compares menu options and suggests alternatives based on dietary needs.", "creator": {"@type": "Person", "name": "Sharath Kasula"}}</script></head><body><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="index.html" class="brand"><span class="mark" aria-hidden="true">S<i>K</i></span>Sharath Kasula</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="software.html">Software</a><a href="publications.html">Publications</a><a href="others.html">Others</a><a href="contact.html" class="contact">Get in touch <span class="arrow">↗</span></a></nav></div></header><main id="main" tabindex="-1"><div class="wrap page case"><a class="textlink" href="software.html">Back to software <span aria-hidden="true">↗</span></a><div class="tag">Software · HDS 5230 · Course prototype</div><h1>Fast Food Health Checker – Nutrition Decision Support App</h1><p class="lead">How can someone compare menu items while choosing what to order?</p><p class="answer">I worked on a nutrition app that compares menu options and suggests alternatives based on dietary needs.</p><h2>My contribution</h2><p>In my SLU course project I worked with menu nutrition information and user preferences to compare options.</p><details><summary>How it works</summary><p>The prototype links a menu selection to a comparison and an alternative suggestion. The project repository contains the implementation.</p></details><h2>Limits and next steps</h2><p>Menu values change. I would add source dates and clearer comparison criteria before offering a public demo. The prototype cannot provide individual medical advice.</p><div class="actions"><a class="textlink" href="https://github.com/sharath0899/sharath-HDS5230-07">Code on GitHub <span aria-hidden="true">↗</span></a><a class="textlink" href="contact.html">Send feedback <span aria-hidden="true">↗</span></a></div><div class="more"><div class="eyebrow">Next project</div><a class="row" href="vancomycin.html" data-kind=""><span class="tag">Clinical pharmacy · June 2021 – May 2022</span><h3>A Prospective and Retrospective Study on Usage of Vancomycin in Patients Undergoing Dialysis in a Tertiary Care Centre</h3><span aria-hidden="true">↗</span><p>Only two of 40 charts documented serum vancomycin levels. Missing entries limited what we could say about exposure.</p></a></div></div></main><footer><div class="wrap foot"><a href="index.html">© 2026 Sharath Kasula</a><a href="about.html#timeline">Education &amp; Experience</a><a href="skills.html">Skills &amp; Certifications</a><a href="about.html#beyond">Beyond Research</a><a href="contact.html">Contact ↗</a></div></footer><script src="app.js"></script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fast Food Health Checker – Nutrition Decision Support App | Sharath Kasula</title><meta name="description" content="I built the Flask backend and classification rules for a two-person nutrition app. Try ten inputs to see which ones change the label and how the radar chart works."><meta property="og:title" content="Fast Food Health Checker – Nutrition Decision Support App | Sharath Kasula"><meta property="og:description" content="I built the Flask backend and classification rules for a two-person nutrition app. Try ten inputs to see which ones change the label and how the radar chart works."><meta property="og:type" content="website"><meta property="og:image" content="https://sharath0899.github.io/social.jpg"><meta property="og:url" content="https://sharath0899.github.io/food.html"><link rel="canonical" href="https://sharath0899.github.io/food.html"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><style>:root{--sea:#20615d;--pale:#e8efea;--deep:#112b40;--accent:#f0d195;--lcd:#f1f1ea;--milk:#fffefa;--wire:#d0d6ce}
+.vopen{display:grid;grid-template-columns:1.07fr 1fr;gap:6.5%;align-items:center;padding:42px 0 65px}
+.vback{font-size:14px;border-bottom:1px solid #b49769;display:inline-block;line-height:1.9}
+.vstory .eyebrow{margin:36px 0 17px}
+.vstory h1{font-size:clamp(53px,5.55vw,85px);line-height:1.02;letter-spacing:-.05em}
+.vstory .vlead{font:clamp(22px,1.75vw,28px)/1.35 var(--serif);color:#775522;letter-spacing:-.012em;margin-top:24px}
+.vstory p+p{font-size:16px;line-height:1.65;max-width:58ch}.vstory .actions{gap:12px 24px}
+.chartfiles{margin-top:32px;padding:clamp(23px,2.85vw,44px);background:var(--deep);color:#fff}
+.chartfiles figcaption,.filekey,.vbar,.vpaneltop,.vflowhead,.vbandlabel,.vmore>div,.vchap>div,.vrefactions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chartfiles figcaption{text-transform:uppercase;color:var(--accent);font-size:11px;line-height:1.45;font-weight:600;letter-spacing:1.55px;padding-bottom:17px;border-bottom:1px solid #547083}
+.chartfiles figcaption span{color:#d5e2e8;font-weight:400;letter-spacing:.9px}
+nav.vchap{display:block;border-block:1px solid var(--line);padding:18px 0}.vchap>div{flex-wrap:wrap;gap:10px 24px}
+.vchap a{font-size:14px;color:#344d62}.vchap a:hover{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.vboardbg,.vtint{background:var(--lcd)}.vboard{padding:72px 0 60px;font-variant-numeric:tabular-nums}
+.vbar{align-items:flex-end;flex-wrap:wrap;gap:16px}.vbar h2,.vleft h2{margin-top:13px;line-height:1.04;letter-spacing:-.036em}
+.vlink{font-size:14px;color:var(--sea);text-decoration:underline;text-underline-offset:4px;font-weight:550}
+.vboard .method{margin:10px 0 0;border:0}.method summary,.vright summary{font:500 15px/1.45 Inter,Arial,sans-serif;color:var(--sea);padding:16px 0}
+.vsector{display:grid;grid-template-columns:31% minmax(0,1fr);gap:9%;padding:84px 0;align-items:start}
+.vleft h2{font-size:clamp(36px,3.25vw,53px)}.vleft aside{border-top:1px solid #baa27c;margin-top:32px;padding-top:20px}
+.vleft aside h3{font:600 14px/1.4 Inter,Arial,sans-serif;letter-spacing:0;margin:0 0 6px}.vleft aside p,.vref p,.vflow p{font-size:14px}
+.vleft aside p+h3{margin-top:18px}.vright p{max-width:78ch}
+.vright .vintro{font:clamp(23px,1.96vw,30px)/1.34 var(--serif);color:var(--ink);letter-spacing:-.014em;margin-bottom:20px}
+.vperiods{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin:32px 0}
+.vperiods>div{border-top:2px solid var(--sea);padding-top:15px}
+.vperiods>div:first-child{border-color:var(--gold)}.vperiods small{font-size:13px;color:var(--sea);font-weight:600}.vperiods>div:first-child small{color:var(--gold)}
+.vperiods strong{display:block;margin:10px 0;font:clamp(21px,1.95vw,29px)/1.14 var(--serif);letter-spacing:-.023em}
+.vperiods p{font-size:14px}.vright h3,.vflow figcaption{font:clamp(25px,2vw,31px)/1.18 var(--serif);letter-spacing:-.018em;color:var(--ink);margin:29px 0 12px}
+.vright button.vlink{margin-top:18px}.vright details{margin:28px 0 0}.vright details p{font-size:15px}.vnext{border-left:2px solid #b29059;padding-left:22px;margin-top:32px}.vref{border-top:1px solid var(--line);margin-top:38px;padding-top:30px}.vref h3{margin-top:16px;font-size:25px;line-height:1.23}
+.vrefactions{justify-content:flex-start;gap:15px 26px;flex-wrap:wrap;margin-top:24px}
+.vmore{border-block:1px solid var(--line)}.vmore>div{padding:35px 0;flex-wrap:wrap;gap:22px}.vmore a>span+span{display:block;margin-top:11px;font:26px/1.15 var(--serif)}
+@media(max-width:1100px){
+ .vopen{gap:5%;grid-template-columns:1.06fr 1fr}.chartfiles{padding:26px}.vstory h1{font-size:clamp(43px,5.5vw,61px)}.vstory .vlead{font-size:22px}.vstory p+p{font-size:15px}.vstory .actions{gap:14px}.vstory .textlink{font-size:13px}.vsector{gap:6%;grid-template-columns:32% minmax(0,1fr)}
+ .vswitch button{padding:10px 5px}.vpanebody{grid-template-columns:1.3fr 1fr}
+}
+@media(max-width:900px){
+ .vopen{gap:4%}.chartfiles{padding:22px}.vstory .eyebrow{font-size:10px;letter-spacing:1.15px}.vstory .vlead{font-size:21px}.vstory h1{font-size:clamp(40px,5.35vw,50px)}.vstory .btn{font-size:13px;padding:10px}
+ .vswitch button,.filekey span{font-size:12px}.vchap a{font-size:13px}.vchap>div{gap:10px 15px}.vsector{display:block;padding:55px 0}.vleft{margin-bottom:24px}.vleft aside{border:none;margin-top:16px;padding:0}.vleft aside p{max-width:60ch}.vleft h2{font-size:40px}
+ .vboard{padding:52px 0 35px}.vpaneltop,.vsource{padding:16px 20px}.vtopics{gap:12px 17px}.vtopics button{font-size:14px}.vchoices button{font-size:13px;padding:10px}.vunit button{font-size:13px;padding:8px}.vpanebody{grid-template-columns:1.18fr 1fr}.vfocus,.vplot{padding:22px}
+}
+@media(max-width:740px){
+ .vopen{display:block;padding:27px 0 40px}.vstory .eyebrow{margin:26px 0 12px}.vstory h1{font-size:clamp(42px,11.9vw,68px)}.vstory .vlead{margin-top:20px;font-size:22px}.vstory .actions{margin-top:23px;gap:12px 18px}.vstory .btn{padding:12px}
+ .chartfiles{margin:28px 0 0;padding:23px}.filestatus{margin:15px 0}.filestatus p{font-size:14px}.filestatus>div{font-size:31px}
+ .filematrix{gap:10px 3%;margin:19px 0 16px}.vchap>div{display:grid;grid-template-columns:auto auto;gap:9px 13px}.vchap a{padding:0}.vchap a:nth-child(even){text-align:right}
+ .vbar{gap:11px}.vbar h2{font-size:clamp(35px,9.1vw,46px)}.vboard{padding:40px 0 24px}.vtopics{margin-top:18px;gap:6px 16px;border:0;justify-content:flex-start}
+ .vtopics button{border-bottom-width:2px;font-size:14px;padding:8px 0}.vpanel{margin-top:17px}.vpaneltop{align-items:flex-start;padding:16px;gap:13px}.vchoices{gap:7px}.vchoices button{padding:8px 9px}.vunit button{padding:7px 12px;font-size:12px}
+ .vpanebody,.vtables{display:block}.vplot,.vfocus{padding:21px 17px}.vfocus{border-left:0;border-top:1px solid var(--wire)}.vfocus p{font-size:14px;margin-top:14px;padding-top:11px}
+ .vfrac{font-size:25px;margin:3px 0}.vfd{font-size:14px}.vsource{display:grid;padding:15px 17px;gap:5px}
+ .vplot h3{font-size:25px}.vrow{font-size:14px;padding:9px 9px 12px}.method summary,.vright summary{font-size:14px}.method table{font-size:13px}
+ .vsector{padding:46px 0}.vleft h2{font-size:37px}.vright p{font-size:15px}.vright .vintro{font-size:23px}.vperiods{margin:24px 0}.vflow{padding:18px;margin:24px 0}.vperiods p,.vref p,.vflow p{font-size:14px}.vnext{padding-left:17px}.vref h3{font-size:23px}.vmore a>span+span{font-size:23px}.vflowhead,.vbandlabel{font-size:12px}
+}
+@media(max-width:520px){.vperiods{display:block}.vperiods>div+div{margin-top:24px}.vperiods strong{font-size:26px}}
+@media(max-width:380px){.vstory h1{font-size:38px}.vstory .vlead{font-size:21px}.eyebrow:before{width:23px}.vstory .actions{gap:10px}.vstory .btn{font-size:12px;padding:10px;gap:7px}.vstory .textlink{font-size:12px}.chartfiles{padding:18px 15px}.chartfiles figcaption{font-size:10px}.filekey span{font-size:11px}.filekey{gap:10px}.vswitch button{font-size:11px}.vchap a{font-size:12px}.vleft h2{font-size:32px}.vboard h2{font-size:32px}.vflow{padding:15px}.vflowhead,.vbandlabel{font-size:11px}.vrow{font-size:13px}.vtopics button{font-size:13px}.vtopics{gap:6px 11px}.method td,.method th{font-size:11px}.vref .eyebrow{font-size:10px;letter-spacing:1.3px}}
+@media print{header,footer,.vchap,.vmore,.vback,.actions,.vlink,.vswitch,.vtopics,.vpaneltop,.method{display:none}*{print-color-adjust:exact}.vopen,.vsector{display:block;padding:24px 0}.chartfiles,.vpanel,.vflow,.vperiods{break-inside:avoid}}
+
+.vstory h1{font-size:clamp(48px,5.8vw,86px)}.vstory .actions{gap:10px 21px}.vstory .eyebrow{letter-spacing:1.45px}
+.vstory .vlead{max-width:37ch}.chartfiles{font-variant-numeric:tabular-nums}.chartfiles .cap{font-size:14px;color:#d7e6eb;line-height:1.6;margin:23px 0 0}
+.heroexamples button{color:white;display:grid;grid-template-columns:1fr 1.24fr auto;text-align:left;align-items:center;gap:15px;width:100%;border-bottom:1px solid #547083;padding:clamp(22px,2.7vw,38px) 0}
+.heroexamples button:hover,.heroexamples button:focus-visible{background:#19394e}.heroexamples button:focus-visible{outline-color:var(--accent)}
+.heroexamples .heroamt{font:clamp(42px,4.3vw,66px)/1 var(--serif);letter-spacing:-.04em;color:#99d3c4;white-space:nowrap}
+.heroexamples .heroamt small{font-size:.45em;letter-spacing:-.02em}.heroexamples b{font:clamp(18px,1.52vw,23px)/1.15 var(--serif);letter-spacing:-.02em;display:block}
+.heroexamples b+small{display:block;margin-top:7px;font-size:13px;color:#c8dce7}.heroexamples button+button .heroamt{color:var(--accent)}.heroexamples i{font-style:normal;color:#dbe9ed;font-size:19px}
+.subtitle{margin:16px 0 24px;max-width:82ch}.presets{display:flex;flex-wrap:wrap;gap:6px 26px}
+.presets button{font-size:15px;line-height:1.4;padding:10px 0 13px;border-bottom:3px solid transparent;color:var(--muted)}.presets button[aria-pressed=true],.presets button:hover{color:var(--sea);border-color:var(--sea)}
+.presets button[aria-pressed=true]{font-weight:620}
+.pane,.ruletable{background:var(--milk);border:1px solid var(--wire);font-variant-numeric:tabular-nums}.workarea{display:grid;grid-template-columns:1.04fr 1fr}
+.entry{padding:clamp(25px,3.1vw,47px)}.entry h3{margin-bottom:19px;font-size:clamp(25px,2.12vw,32px)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 24px}
+.fields label{display:block;font-size:14px;font-weight:540;color:var(--ink);line-height:1.55}
+.nbox{position:relative;display:flex;background:#fff;border:1px solid #8f9f9a;align-items:center;margin-top:6px}
+.nbox input{width:100%;min-width:0;height:45px;background:none;padding:8px 8px 8px 13px;line-height:1.4;font-size:16px;color:var(--ink);border:0;background-color:transparent;font-weight:450;font-variant-numeric:tabular-nums}
+.nbox:focus-within{outline:2px solid var(--sea);outline-offset:2px}.nbox input:focus{outline:none}.nbox:has(input[aria-invalid=true]){background:#fff0e5;border-color:#843d0a}
+.nbox small{padding-right:13px;font-size:13px;color:var(--muted);font-weight:450}.entrynote,.panelnote,.guide,#reading,.vright .fineprint{font-size:13px;color:var(--muted);line-height:1.6}
+.entrynote{margin-top:22px}.analysis{border-left:1px solid var(--wire);display:flex;flex-direction:column}
+.outcome{padding:24px clamp(20px,2.4vw,40px) 22px;background:var(--pale);color:#1b554f}.outcome[data-mode=flag],.outcome[data-mode=invalid]{background:#f7ecd9;color:#73471b}
+.overline,#plot figcaption{display:flex;justify-content:space-between;gap:9px;align-items:baseline;flex-wrap:wrap}
+.overline{font-size:12px;font-weight:600}.overline span{font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
+.outcome h3{font-size:clamp(32px,3.1vw,44px);line-height:1.12;margin:9px 0}.outcome p{font-size:14px;color:var(--ink);line-height:1.45}#explain span{display:block}#explain span+span{margin-top:4px}
+.outcome #extras{font-size:13px;color:var(--muted);margin:8px 0 0}
+#plot{padding:21px clamp(13px,2.4vw,40px) 20px;margin:auto 0}#plot figcaption{font-size:14px;font-weight:580}#plot figcaption span+span{font-size:12px;color:var(--muted);font-weight:450}
+#radar{display:block;width:100%;height:auto;margin:6px auto;max-height:344px}
+#radar text{font-family:Inter,Arial,sans-serif;font-size:15px;font-weight:500;fill:#1f3e51}
+#radar .ring,#radar .spoke{fill:none;stroke:#c7d3d2;stroke-width:1.2}#radar .spoke{stroke-width:1}
+#radar .shape{fill:#7fbcac;fill-opacity:.46;stroke:var(--sea);stroke-width:2.85;stroke-linejoin:round}
+#radar .spot{fill:var(--sea);stroke:#fff;stroke-width:1.45}#radar .spot.over{fill:#ad591d;stroke:white}
+#reading{text-align:center;font-size:13px;max-width:none}.panelnote{padding:16px 29px;border-top:1px solid var(--wire)}
+.panelnote a,.guide a{color:var(--sea);text-decoration:underline;text-underline-offset:3px}.guide{margin-top:18px;max-width:94ch}
+.ruletable{font-size:15px;margin:30px 0 17px;table-layout:fixed;width:100%;border-collapse:collapse}
+.ruletable caption{text-align:left;font:clamp(23px,1.9vw,28px)/1.2 var(--serif);letter-spacing:-.015em;color:var(--ink);padding-bottom:17px}
+.ruletable td,.ruletable th{text-align:left;vertical-align:middle;padding:11px 18px;font-size:inherit;line-height:1.42;font-weight:430;color:var(--ink);border:none;border-bottom:1px solid var(--wire)}
+.ruletable thead th{color:white;background:var(--deep);font-size:13px;font-weight:560;border-bottom:none}.ruletable td:last-child,.ruletable th:last-child{text-align:right;width:25%}
+.ruletable td:nth-child(2),.ruletable th:nth-child(2){width:40%}.ruletable tbody tr:nth-child(even){background:#f3f6f3}
+.ruletable td.kind-note{color:var(--sea);font-weight:540}.ruletable td.kind-chart{color:#775522}.vrefactions{gap:10px 18px}.vrefactions a{font-size:14px}
+@media(max-width:1120px){.vstory .actions{gap:10px 16px}.chartfiles{padding:26px}.heroexamples button{gap:12px}.vstory h1{font-size:clamp(43px,5.85vw,66px)}.fields{gap:15px}.entry{padding:26px}.vstory .eyebrow{letter-spacing:1px}.vstory .btn{padding:12px 15px}.ruletable td,.ruletable th{padding:10px 14px}.ruletable{font-size:14px}}
+@media(max-width:940px){.heroexamples button{gap:8px}.heroexamples .heroamt{font-size:37px}.heroexamples b{font-size:17px}.heroexamples b+small{font-size:12px}.heroexamples i{display:none}.chartfiles figcaption{font-size:10px;letter-spacing:1.06px}.chartfiles{padding:22px}.chartfiles .cap{font-size:13px}.vstory .actions{gap:9px 12px}.vstory .btn{font-size:13px;padding:10px;gap:8px}.vstory .textlink{font-size:13px}.vstory .eyebrow{font-size:10px;letter-spacing:.86px}.entry{padding:21px}.fields{gap:14px}.field label,#plot figcaption{font-size:13px}.presets{gap:6px 18px}.presets button{font-size:14px}#plot{padding:21px 14px}.panelnote{padding:15px 20px}.outcome{padding:21px}.entrynote{font-size:13px}.nbox input{padding:8px}.nbox small{padding-right:9px}}
+@media(max-width:740px){.workarea{display:block}.vstory h1{font-size:clamp(48px,12vw,65px)}.vstory .actions{gap:14px 18px}.heroexamples button{grid-template-columns:1fr 1.24fr auto;gap:10px;padding:25px 0}.heroexamples i{display:block}.heroexamples .heroamt{font-size:clamp(38px,9vw,52px)}.heroexamples b{font-size:clamp(17px,4.35vw,22px)}.chartfiles figcaption{font-size:11px}.chartfiles{padding:24px}.analysis{border-left:0;border-top:1px solid var(--wire)}.fields{gap:12px 16px}.fields label{font-size:13px}.entrynote{font-size:12px;margin:16px 0 0}.nbox{margin-top:4px}.nbox input{height:41px}.entry h3{margin-bottom:14px}.entry{padding:20px}.panelnote,.guide,#reading{font-size:12px}.subtitle{font-size:15px;margin-bottom:17px}.vrefactions{gap:9px 18px}.vrefactions a{font-size:13px}.ruletable{font-size:13px}.ruletable td,.ruletable th{padding:10px}.ruletable thead th{font-size:12px}.vleft .eyebrow{letter-spacing:1.4px}.outcome h3{font-size:34px}}
+@media(max-width:580px){.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 15px;margin-bottom:13px}.presets button{font-size:14px;padding:10px 0;text-align:left}.vchap a{font-size:12px}.vstory .actions{gap:10px 15px}.vstory .btn{gap:6px;min-height:45px}.chartfiles figcaption{letter-spacing:1px}.overline span{font-size:10px}.heroexamples b{font-size:17px}.heroexamples .heroamt{font-size:37px}#radar text{font-size:17px}.ruletable td,.ruletable th{padding:9px 7px}.ruletable td:nth-child(2),.ruletable th:nth-child(2){width:39%}.ruletable td:last-child,.ruletable th:last-child{width:27%}.ruletable{font-size:12px}}
+@media(max-width:385px){.vstory h1{font-size:43px}.heroexamples .heroamt{font-size:32px}.heroexamples b{font-size:16px}.heroexamples button{grid-template-columns:1fr 1.3fr;gap:6px}.heroexamples i{display:none}.chartfiles{padding:17px}.chartfiles figcaption{font-size:10px;letter-spacing:.67px}.vchap a{font-size:11px}.entry,.outcome{padding:15px}.fields{gap:12px}.fields label,.nbox small,.entrynote{font-size:12px}.nbox small{padding-right:6px}.presets button{font-size:13px}.panelnote{padding:13px 16px}.vstory .actions{gap:7px 11px}.vstory .btn{font-size:12px}.vstory .textlink{font-size:12px}.ruletable{font-size:11px}.ruletable thead th{font-size:11px}.ruletable th,.ruletable td{padding:8px 4px}.ruletable th:first-child{overflow-wrap:anywhere}.guide{font-size:12px}.vstory .eyebrow{letter-spacing:.5px}}
+@media print{.vboard,.pane,.ruletable{break-inside:avoid}.presets{display:none}}
+.jumpresult{display:none}
+@media(max-width:740px){.jumpresult{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:var(--deep);color:white;padding:13px 19px}.jumpresult:hover{color:var(--accent)}.jumpresult span:first-child{font:21px/1.1 var(--serif);letter-spacing:-.02em}.jumpresult span+span{font-size:12px;color:#f5dba9}}
+@media(max-width:380px){.jumpresult{padding:13px 15px}.jumpresult span:first-child{font-size:18px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Fast Food Health Checker \u2013 Nutrition Decision Support App", "description": "I built the Flask backend and classification rules for a two-person nutrition app. Try ten inputs to see which ones change the label and how the radar chart works.", "creator": {"@type": "Person", "name": "Sharath Kasula"}}</script></head><body><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="index.html" class="brand"><span class="mark" aria-hidden="true">S<i>K</i></span>Sharath Kasula</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="software.html">Software</a><a href="publications.html">Publications</a><a href="others.html">Others</a><a href="contact.html" class="contact">Get in touch <span class="arrow">↗</span></a></nav></div></header><main id="main" tabindex="-1">
+<div class="wrap vopen">
+ <div class="vstory">
+  <a class="vback" href="software.html">← &nbsp; All software</a>
+  <div class="eyebrow">Saint Louis University &nbsp; / &nbsp; Spring 2025</div>
+  <h1>Fast Food<br>Health Checker</h1>
+  <p class="vlead">Why does one extra milligram of sodium change the app’s verdict?</p>
+  <p>Saikiran Boddu and I built a web app that checks one menu item at a time. I wrote the Flask backend and the Python rules that turn ten nutrition values into a label and an explanation.</p>
+  <div class="actions"><a class="btn" href="#explore">Try the rules <span aria-hidden="true">↓</span></a><a class="textlink" href="https://health-nultrition-app.onrender.com/">Live app ↗</a><a class="textlink" href="Fast_Food_Health_Checker.pdf" download="Fast_Food_Health_Checker.pdf">Case study PDF ↓</a></div>
+ </div>
+ <figure class="chartfiles">
+  <figcaption>One milligram apart <span>Sodium rule</span></figcaption>
+  <div class="heroexamples">
+   <button data-open="0" aria-label="Try the 800 milligram sodium example"><span class="heroamt">800 <small>mg</small></span><span><b>“Healthier choice”</b><small>At the cut-off</small></span><i aria-hidden="true">↘</i></button>
+   <button data-open="1" aria-label="Try the 801 milligram sodium example"><span class="heroamt">801 <small>mg</small></span><span><b>“Unhealthy”</b><small>One flag for sodium</small></span><i aria-hidden="true">↘</i></button>
+  </div>
+  <p class="cap">The other nine values are identical. The app flags sodium only when it exceeds 800 mg.</p>
+ </figure>
+</div>
+<nav class="vchap" aria-label="Project sections"><div class="wrap">
+ <a href="#explore">Interactive demo</a><a href="#backend">01 &nbsp; My role</a><a href="#rules">02 &nbsp; Rule table</a><a href="#notes">03 &nbsp; What I learnt</a>
+</div></nav>
+<section class="vboardbg" id="explore" tabindex="-1" aria-labelledby="boardname">
+ <div class="wrap vboard">
+  <div class="vbar"><div><div class="eyebrow">Portfolio demo</div><h2 id="boardname">Try a nutrition profile</h2></div><button id="reset" class="vlink">Reset example ↺</button></div>
+  <p class="subtitle">Choose a fictional example or edit the numbers. The label and radar chart update as you type. We chose these rules for a class exercise. They don’t account for individual dietary needs.</p>
+  <div class="presets" role="group" aria-label="Example inputs">
+   <button data-preset="0" aria-pressed="true">800 mg sodium</button><button data-preset="1" aria-pressed="false">801 mg sodium</button><button data-preset="2" aria-pressed="false">Multiple flags</button><button data-preset="3" aria-pressed="false">More carbs</button>
+  </div>
+  <div class="pane">
+   <a class="jumpresult" href="#result"><span id="mobilelabel">Healthier choice</span><span>See result ↓</span></a>
+   <div class="workarea">
+    <div class="entry">
+     <h3>Per serving</h3>
+     <div class="fields"><label for="calories">Calories<span class="nbox"><input type="number" inputmode="numeric" min="0" step="1" id="calories" value="550" required aria-describedby="help"><small>kcal</small></span></label>
+<label for="total_fat">Total fat<span class="nbox"><input type="number" inputmode="decimal" min="0" step="0.1" id="total_fat" value="18" required aria-describedby="help"><small>g</small></span></label>
+<label for="saturated_fat">Saturated fat<span class="nbox"><input type="number" inputmode="decimal" min="0" step="0.1" id="saturated_fat" value="5" required aria-describedby="help"><small>g</small></span></label>
+<label for="trans_fat">Trans fat<span class="nbox"><input type="number" inputmode="decimal" min="0" step="0.1" id="trans_fat" value="0" required aria-describedby="help"><small>g</small></span></label>
+<label for="cholesterol">Cholesterol<span class="nbox"><input type="number" inputmode="numeric" min="0" step="1" id="cholesterol" value="70" required aria-describedby="help"><small>mg</small></span></label>
+<label for="sodium">Sodium<span class="nbox"><input type="number" inputmode="numeric" min="0" step="1" id="sodium" value="800" required aria-describedby="help"><small>mg</small></span></label>
+<label for="total_carbs">Carbohydrates<span class="nbox"><input type="number" inputmode="decimal" min="0" step="0.1" id="total_carbs" value="62" required aria-describedby="help"><small>g</small></span></label>
+<label for="sugar">Sugar<span class="nbox"><input type="number" inputmode="decimal" min="0" step="0.1" id="sugar" value="8" required aria-describedby="help"><small>g</small></span></label>
+<label for="fiber">Fibre<span class="nbox"><input type="number" inputmode="decimal" min="0" step="0.1" id="fiber" value="4" required aria-describedby="help"><small>g</small></span></label>
+<label for="protein">Protein<span class="nbox"><input type="number" inputmode="decimal" min="0" step="0.1" id="protein" value="24" required aria-describedby="help"><small>g</small></span></label></div>
+     <p class="entrynote" id="help">Numbers stay in your browser. Use whole numbers for calories and milligrams, and up to one decimal place for grams.</p>
+    </div>
+    <div class="analysis" id="result" tabindex="-1">
+     <div class="outcome" aria-live="polite" aria-atomic="true">
+      <div class="overline"><span>Original app label</span><b id="tally">No flags</b></div>
+      <h3 id="status">Healthier choice</h3>
+      <p id="explain">All seven checks are within the project cut-offs.</p>
+      <p id="extras">Additional notes · Good fibre content and high protein.</p>
+     </div>
+     <figure id="plot">
+      <figcaption><span>Nutrition radar</span><span id="range">Outer ring · 1×</span></figcaption>
+      <svg id="radar" role="img" aria-label="Radar chart for the ten values in the form" viewBox="0 0 486 325" xmlns="http://www.w3.org/2000/svg"></svg>
+      <p id="reading">Sodium is at 40% of its chart scale.</p>
+     </figure>
+    </div>
+   </div>
+   <div class="panelnote">This interactive version reproduces the Python rules in your browser. The original Flask app runs on <a href="https://health-nultrition-app.onrender.com/">Render ↗</a>.</div>
+  </div>
+  <p class="guide">Each axis has its own scale. A longer spoke means a larger value relative to that scale. See the <a href="#rules">chart divisors and cut-offs</a> below.</p>
+  <noscript><p>Open the PDF for the examples or enable JavaScript for the interactive version.</p></noscript>
+ </div>
+</section>
+<section class="wrap vsector" id="backend">
+ <div class="vleft"><div class="eyebrow">01 &nbsp; / &nbsp; My role</div><h2>From a form to an explanation</h2>
+ <aside><h3>Course project</h3><p>HDS 5230 · Saint Louis University<br>Sharath Kasula and Saikiran Boddu</p><h3>My work</h3><p>Flask backend and classification rules</p></aside></div>
+ <div class="vright">
+  <p class="vintro">I wanted someone using the app to see which value triggered the label.</p>
+  <p>The original form takes an item name and ten numbers. I wrote the Flask route that reads the form, converts the values to numbers and passes them to the classifier. The item name doesn’t affect the result.</p>
+  <div class="vperiods"><div><small>Seven checks</small><strong>What changes the label?</strong><p>A single value above its cut-off triggers “Unhealthy”. I collected every triggered rule so the app could explain all the reasons.</p></div><div><small>Two extra notes</small><strong>What adds context?</strong><p>Fibre above 3 g and protein above 15 g add positive comments. Those comments don’t remove a flag.</p></div></div>
+  <p>Carbohydrates are the tenth input. They change the chart only. The “More carbs” example holds everything else constant so you can see the difference.</p>
+  <button class="vlink" data-open="3">Try the carbohydrate example ↑</button>
+  <details><summary>How the original app draws the chart</summary><p>We used HTML and Bootstrap for the form. On the server, NumPy positions the ten axes, and Matplotlib draws the radar chart and saves it as a PNG. Flask returns the chart and the explanation to the page, where JavaScript scrolls to the result.</p></details>
+ </div>
+</section>
+<div class="vtint"><section class="wrap vsector" id="rules">
+ <div class="vleft"><div class="eyebrow">02 &nbsp; / &nbsp; Rule table</div><h2>One input, two different calculations</h2></div>
+ <div class="vright">
+  <p class="vintro">The classifier uses the value you enter. The chart divides it by a separate number to put different units on the same plot.</p>
+  <p>At 800 mg, the plotted sodium value is 800 ÷ 2,000, or 40%. At 801 mg, it becomes 40.05%. The chart barely moves, but the rule changes the label.</p>
+  <table class="ruletable"><caption>Original Python rules and radar scales</caption><thead><tr><th scope="col">Input</th><th scope="col">App behaviour</th><th scope="col">Chart divisor</th></tr></thead><tbody><tr><th scope="row">Calories</th><td class="kind-flag">Flag above 600 kcal</td><td>1,000 kcal</td></tr>
+<tr><th scope="row">Total fat</th><td class="kind-flag">Flag above 20 g</td><td>50 g</td></tr>
+<tr><th scope="row">Saturated fat</th><td class="kind-flag">Flag above 6 g</td><td>20 g</td></tr>
+<tr><th scope="row">Trans fat</th><td class="kind-flag">Flag above 0 g</td><td>2 g</td></tr>
+<tr><th scope="row">Cholesterol</th><td class="kind-flag">Flag above 100 mg</td><td>200 mg</td></tr>
+<tr><th scope="row">Sodium</th><td class="kind-flag">Flag above 800 mg</td><td>2,000 mg</td></tr>
+<tr><th scope="row">Carbohydrates</th><td class="kind-chart">Chart only</td><td>100 g</td></tr>
+<tr><th scope="row">Sugar</th><td class="kind-flag">Flag above 10 g</td><td>50 g</td></tr>
+<tr><th scope="row">Fibre</th><td class="kind-note">Note above 3 g</td><td>15 g</td></tr>
+<tr><th scope="row">Protein</th><td class="kind-note">Note above 15 g</td><td>60 g</td></tr></tbody></table>
+  <p class="fineprint">All nine rules use a strict greater-than comparison. The chart divisors are plotting scales chosen for this app. They don’t represent recommended daily amounts.</p>
+ </div>
+</section></div>
+<section class="wrap vsector" id="notes">
+ <div class="vleft"><div class="eyebrow">03 &nbsp; / &nbsp; What I learnt</div><h2>Where a simple label falls short</h2></div>
+ <div class="vright">
+  <p class="vintro">A one-milligram change can flip the label without meaningfully changing the chart.</p>
+  <p>That example made me question how much weight to give a yes-or-no result. The app checks a single serving against fixed rules. It doesn’t use a menu database, compare someone’s meals or suggest alternatives based on medical history.</p>
+  <div class="vnext"><p>In a future version, I’d lead with the amount and the reason it crossed the cut-off. I’d also show serving sizes alongside values so people could compare similar portions.</p></div>
+  <div class="vref"><div class="eyebrow">Source &amp; implementation</div><h3>Fast Food Health Checker</h3>
+   <p>The course app runs in Flask. I used hypothetical inputs to check the portfolio demo against its original Python function.</p>
+   <div class="vrefactions"><a class="textlink" href="https://health-nultrition-app.onrender.com/">Open live app ↗</a><a class="textlink" href="https://github.com/sharath0899/sharath-HDS5230-07/blob/main/data%20science%20application/app.py">Python source ↗</a><a class="textlink" href="https://github.com/sharath0899/sharath-HDS5230-07/blob/main/data%20science%20application/index.html">HTML form ↗</a><a class="textlink" href="Fast_Food_Health_Checker.pdf" download="Fast_Food_Health_Checker.pdf">Case study PDF ↓</a></div>
+  </div>
+ </div>
+</section>
+<div class="vmore"><div class="wrap"><a href="software.html" class="vback">← &nbsp; All software</a><a href="vancomycin.html"><span class="tag">Next project &nbsp; ↗</span><span>Vancomycin use in dialysis patients</span></a></div></div>
+</main>
+<footer><div class="wrap foot"><a href="index.html">© 2026 Sharath Kasula</a><a href="about.html#timeline">Education &amp; Experience</a><a href="skills.html">Skills &amp; Certifications</a><a href="about.html#beyond">Beyond Research</a><a href="contact.html">Contact ↗</a></div></footer><script>(()=>{
+'use strict';
+const get=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s)),press=(el,val)=>el.setAttribute('aria-pressed',String(val));
+const nav=get('nav'),menu=document.querySelector('.menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',String(nav.classList.toggle('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu.click();menu.focus()}});
+const fmt=n=>n.toLocaleString('en-US'),pct=(x,n=1)=>(100*x/n).toFixed(1)+'%',put=(id,v)=>{get(id).textContent=v};
+const fields=[{"key": "calories", "name": "Calories", "unit": "kcal", "axis": "Calories", "divisor": 1000, "step": 1.0, "initial": 550, "order": 0, "limit": 600, "mode": "flag", "reason": "High calories"}, {"key": "total_fat", "name": "Total fat", "unit": "g", "axis": "Total fat", "divisor": 50, "step": 0.1, "initial": 18, "order": 6, "limit": 20, "mode": "flag", "reason": "High total fat"}, {"key": "saturated_fat", "name": "Saturated fat", "unit": "g", "axis": "Sat. fat", "divisor": 20, "step": 0.1, "initial": 5, "order": 1, "limit": 6, "mode": "flag", "reason": "High saturated fat"}, {"key": "trans_fat", "name": "Trans fat", "unit": "g", "axis": "Trans fat", "divisor": 2, "step": 0.1, "initial": 0, "order": 4, "limit": 0, "mode": "flag", "reason": "Contains trans fat"}, {"key": "cholesterol", "name": "Cholesterol", "unit": "mg", "axis": "Cholesterol", "divisor": 200, "step": 1.0, "initial": 70, "order": 5, "limit": 100, "mode": "flag", "reason": "High cholesterol"}, {"key": "sodium", "name": "Sodium", "unit": "mg", "axis": "Sodium", "divisor": 2000, "step": 1.0, "initial": 800, "order": 2, "limit": 800, "mode": "flag", "reason": "High sodium"}, {"key": "total_carbs", "name": "Carbohydrates", "unit": "g", "axis": "Carbs", "divisor": 100, "step": 0.1, "initial": 62, "order": 99, "mode": "chart"}, {"key": "sugar", "name": "Sugar", "unit": "g", "axis": "Sugar", "divisor": 50, "step": 0.1, "initial": 8, "order": 3, "limit": 10, "mode": "flag", "reason": "High sugar"}, {"key": "fiber", "name": "Fibre", "unit": "g", "axis": "Fibre", "divisor": 15, "step": 0.1, "initial": 4, "order": 7, "limit": 3, "mode": "note", "reason": "Good fiber content"}, {"key": "protein", "name": "Protein", "unit": "g", "axis": "Protein", "divisor": 60, "step": 0.1, "initial": 24, "order": 8, "limit": 15, "mode": "note", "reason": "High protein"}], inputs=fields.map(f=>get(f.key)),presets=all('[data-preset]');
+const start=fields.map(f=>f.initial);
+const samples=[start,start.map((n,i)=>i===5?801:n),[730,29,8,0,90,1120,66,8,4,30],start.map((n,i)=>i===6?92:n)];
+const sorted=fields.map((f,i)=>({...f,index:i})).sort((a,b)=>a.order-b.order);
+const number=n=>n.toLocaleString('en-US',{maximumFractionDigits:3});
+const root=get('radar'), svgNS='http://www.w3.org/2000/svg';
+function svg(tag,atts,t){
+ const el=document.createElementNS(svgNS,tag);
+ Object.entries(atts).forEach(([k,v])=>el.setAttribute(k,v));
+ if(t)el.textContent=t;
+ root.appendChild(el);
+ return el;
+}
+function radar(values){
+ root.replaceChildren();
+ const ratio=fields.map((f,i)=>values[i]/f.divisor);
+ const max=Math.max(1,...ratio);
+ const scale=max===1?1:Math.ceil(max*2)/2;
+ const angle=i=>i*Math.PI*2/fields.length;
+ const point=(i,r)=>[243+r*Math.cos(angle(i)),162-r*Math.sin(angle(i))];
+ const ring=rs=>fields.map((f,i)=>point(i,rs(i)).map(x=>x.toFixed(3)).join(',')).join(' ');
+ put('range','Outer ring · '+number(scale)+'×');
+ root.setAttribute('aria-label','Nutrition radar. Outer ring is '+number(scale)+' times the chart divisors. '+fields.map((f,i)=>f.name+' '+number(values[i])+' '+f.unit).join(', ')+'.');
+ [1,.75,.5,.25].forEach(k=>svg('polygon',{points:ring(()=>k*124),class:'ring'}));
+ for(let i=0;i<fields.length;i++){
+  let [x,y]=point(i,124);
+  svg('line',{x1:243,y1:162,x2:x,y2:y,class:'spoke'});
+ }
+ svg('polygon',{points:ring(i=>ratio[i]*124/scale),class:'shape'});
+ fields.forEach((f,i)=>{
+  let [cx,cy]=point(i,ratio[i]*124/scale);
+  const c=svg('circle',{cx,cy,r:4.8,class:f.mode==='flag'&&values[i]>f.limit?'spot over':'spot'});
+  const hint=document.createElementNS(svgNS,'title');hint.textContent=f.name+' · '+number(values[i])+' '+f.unit;c.appendChild(hint);
+  let [x,y]=point(i,140);
+  const cos=Math.cos(angle(i));
+  if(Math.abs(cos)<.4)y+=(y>162?7:-7);
+  svg('text',{x,y:y+5,'text-anchor':Math.abs(cos)<.4?'middle':cos>0?'start':'end'},f.axis);
+ });
+}
+function fill(index){
+ inputs.forEach((input,i)=>input.value=samples[index][i]);
+ refresh();
+}
+function refresh(){
+ const vals=inputs.map(el=>el.valueAsNumber);
+ let incomplete=[];
+ inputs.forEach((el,i)=>{
+  const bad=!el.validity.valid || !Number.isFinite(vals[i]) || vals[i]>Number.MAX_SAFE_INTEGER;
+  el.setAttribute('aria-invalid',String(bad));
+  if(bad)incomplete.push(fields[i]);
+ });
+ presets.forEach((b,i)=>press(b,samples[i].every((n,j)=>n===vals[j])));
+ const pane=document.querySelector('.outcome');
+ get('plot').hidden=!!incomplete.length;
+ if(incomplete.length){
+  const f=incomplete[0];
+  pane.dataset.mode='invalid';
+  put('mobilelabel','Check inputs');put('tally','Input needed');put('status','Check '+f.name.toLowerCase());
+  put('explain','Enter a non-negative '+(f.step===1?'whole number':'value with up to one decimal place')+' for '+f.name.toLowerCase()+' in '+f.unit+'.');
+  put('extras','The result will return when all ten values are valid.');
+  return;
+ }
+ const triggered=sorted.filter(f=>f.mode==='flag'&&vals[f.index]>f.limit);
+ const notes=sorted.filter(f=>f.mode==='note'&&vals[f.index]>f.limit);
+ const n=triggered.length;
+ pane.dataset.mode=n?'flag':'ok';
+ put('mobilelabel',n?'Unhealthy':'Healthier choice');put('status',n?'Unhealthy':'Healthier choice');
+ put('tally',n?n+' flag'+(n===1?'':'s'):'No flags');
+ const reasons=get('explain');reasons.replaceChildren();
+ if(n){
+  for(const f of triggered){
+   const line=document.createElement('span');
+   line.textContent=f.reason+' · '+number(vals[f.index])+' '+f.unit+' exceeds '+number(f.limit)+' '+f.unit+'.';
+   reasons.appendChild(line);
+  }
+ }else{
+  put('explain',vals[5]===800?'Sodium is exactly at 800 mg. No value exceeds a flag cut-off.':'No value exceeds any of the seven flag cut-offs.');
+ }
+ put('extras',notes.length?'Additional notes · '+notes.map(f=>f.reason.replace('fiber','fibre')).join(' · '):'No additional notes for fibre or protein.');
+ radar(vals);
+ const sodium=number(vals[5]/20),carbs=number(vals[6]);
+ put('reading','Sodium is at '+sodium+'% of its chart scale. Carbohydrates are at '+carbs+'%.');
+}
+inputs.forEach(input=>input.addEventListener('input',refresh));
+presets.forEach((b,i)=>b.onclick=()=>fill(i));
+get('reset').onclick=()=>fill(0);
+all('[data-open]').forEach(el=>el.onclick=()=>{
+ const i=Number(el.dataset.open);
+ fill(i);
+ get('explore').scrollIntoView();
+ presets[i].focus({preventScroll:true});
+});
+refresh();
+})();
+</script></body></html>

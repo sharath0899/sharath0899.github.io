@@ -1,1 +1,284 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Synthetic Health Data Generation for Research &amp; AI Testing | Sharath Kasula</title><meta name="description" content="I compared generative adversarial networks, statistical synthesis and de-identification for privacy-conscious language model testing."><meta property="og:title" content="Synthetic Health Data Generation for Research &amp; AI Testing | Sharath Kasula"><meta property="og:description" content="I compared generative adversarial networks, statistical synthesis and de-identification for privacy-conscious language model testing."><meta property="og:type" content="website"><meta property="og:image" content="https://sharath0899.github.io/social.jpg"><meta property="og:url" content="https://sharath0899.github.io/course4.html"><link rel="canonical" href="https://sharath0899.github.io/course4.html"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Sharath Kasula", "sameAs": ["https://www.linkedin.com/in/dr-sharath-kasula-0a9b83210/", "https://github.com/sharath0899"], "alumniOf": "Saint Louis University", "knowsAbout": ["Clinical pharmacy", "Health data science", "Pharmacovigilance"]}</script></head><body><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="index.html" class="brand"><span class="mark" aria-hidden="true">S<i>K</i></span>Sharath Kasula</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="software.html">Software</a><a href="publications.html">Publications</a><a href="others.html">Others</a><a href="contact.html" class="contact">Get in touch <span class="arrow">↗</span></a></nav></div></header><main id="main" tabindex="-1"><div class="wrap page case"><a class="textlink" href="projects.html">All projects <span aria-hidden="true">↗</span></a><div class="tag">Graduate coursework · Academic project</div><h1>Synthetic Health Data Generation for Research &amp; AI Testing</h1><p class="lead">I compared generative adversarial networks, statistical synthesis and de-identification for privacy-conscious language model testing.</p><details><summary>Limits and next steps</summary><p>I would measure privacy risk and data utility separately.</p></details></div></main><footer><div class="wrap foot"><a href="index.html">© 2026 Sharath Kasula</a><a href="about.html#timeline">Education &amp; Experience</a><a href="skills.html">Skills &amp; Certifications</a><a href="about.html#beyond">Beyond Research</a><a href="contact.html">Contact ↗</a></div></footer><script src="app.js"></script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Synthetic Health Data Generation for Research &amp; AI Testing | Sharath Kasula</title><meta name="description" content="I reviewed four approaches to protecting or simulating health data for early language model testing. Try a field check with 12 fictional appointment messages."><meta property="og:title" content="Synthetic Health Data Generation for Research &amp; AI Testing | Sharath Kasula"><meta property="og:description" content="I reviewed four approaches to protecting or simulating health data for early language model testing. Try a field check with 12 fictional appointment messages."><meta property="og:type" content="website"><meta property="og:image" content="https://sharath0899.github.io/social.jpg"><meta property="og:url" content="https://sharath0899.github.io/course4.html"><link rel="canonical" href="https://sharath0899.github.io/course4.html"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><style>:root{--sea:#20615d;--pale:#e8efea;--deep:#112b40;--accent:#f0d195;--lcd:#f1f1ea;--milk:#fffefa;--wire:#d0d6ce}
+.vopen{display:grid;grid-template-columns:1.07fr 1fr;gap:6.5%;align-items:center;padding:42px 0 65px}
+.vback{font-size:14px;border-bottom:1px solid #b49769;display:inline-block;line-height:1.9}
+.vstory .eyebrow{margin:36px 0 17px}
+.vstory h1{font-size:clamp(53px,5.55vw,85px);line-height:1.02;letter-spacing:-.05em}
+.vstory .vlead{font:clamp(22px,1.75vw,28px)/1.35 var(--serif);color:#775522;letter-spacing:-.012em;margin-top:24px}
+.vstory p+p{font-size:16px;line-height:1.65;max-width:58ch}.vstory .actions{gap:12px 24px}
+.chartfiles{margin-top:32px;padding:clamp(23px,2.85vw,44px);background:var(--deep);color:#fff}
+.chartfiles figcaption,.filekey,.vbar,.vpaneltop,.vflowhead,.vbandlabel,.vmore>div,.vchap>div,.vrefactions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chartfiles figcaption{text-transform:uppercase;color:var(--accent);font-size:11px;line-height:1.45;font-weight:600;letter-spacing:1.55px;padding-bottom:17px;border-bottom:1px solid #547083}
+.chartfiles figcaption span{color:#d5e2e8;font-weight:400;letter-spacing:.9px}
+nav.vchap{display:block;border-block:1px solid var(--line);padding:18px 0}.vchap>div{flex-wrap:wrap;gap:10px 24px}
+.vchap a{font-size:14px;color:#344d62}.vchap a:hover{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.vboardbg,.vtint{background:var(--lcd)}.vboard{padding:72px 0 60px;font-variant-numeric:tabular-nums}
+.vbar{align-items:flex-end;flex-wrap:wrap;gap:16px}.vbar h2,.vleft h2{margin-top:13px;line-height:1.04;letter-spacing:-.036em}
+.vlink{font-size:14px;color:var(--sea);text-decoration:underline;text-underline-offset:4px;font-weight:550}
+.vboard .method{margin:10px 0 0;border:0}.method summary,.vright summary{font:500 15px/1.45 Inter,Arial,sans-serif;color:var(--sea);padding:16px 0}
+.vsector{display:grid;grid-template-columns:31% minmax(0,1fr);gap:9%;padding:84px 0;align-items:start}
+.vleft h2{font-size:clamp(36px,3.25vw,53px)}.vleft aside{border-top:1px solid #baa27c;margin-top:32px;padding-top:20px}
+.vleft aside h3{font:600 14px/1.4 Inter,Arial,sans-serif;letter-spacing:0;margin:0 0 6px}.vleft aside p,.vref p,.vflow p{font-size:14px}
+.vleft aside p+h3{margin-top:18px}.vright p{max-width:78ch}
+.vright .vintro{font:clamp(23px,1.96vw,30px)/1.34 var(--serif);color:var(--ink);letter-spacing:-.014em;margin-bottom:20px}
+.vperiods{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin:32px 0}
+.vperiods>div{border-top:2px solid var(--sea);padding-top:15px}
+.vperiods>div:first-child{border-color:var(--gold)}.vperiods small{font-size:13px;color:var(--sea);font-weight:600}.vperiods>div:first-child small{color:var(--gold)}
+.vperiods strong{display:block;margin:10px 0;font:clamp(21px,1.95vw,29px)/1.14 var(--serif);letter-spacing:-.023em}
+.vperiods p{font-size:14px}.vright h3,.vflow figcaption{font:clamp(25px,2vw,31px)/1.18 var(--serif);letter-spacing:-.018em;color:var(--ink);margin:29px 0 12px}
+.vright button.vlink{margin-top:18px}.vright details{margin:28px 0 0}.vright details p{font-size:15px}.vnext{border-left:2px solid #b29059;padding-left:22px;margin-top:32px}.vref{border-top:1px solid var(--line);margin-top:38px;padding-top:30px}.vref h3{margin-top:16px;font-size:25px;line-height:1.23}
+.vrefactions{justify-content:flex-start;gap:15px 26px;flex-wrap:wrap;margin-top:24px}
+.vmore{border-block:1px solid var(--line)}.vmore>div{padding:35px 0;flex-wrap:wrap;gap:22px}.vmore a>span+span{display:block;margin-top:11px;font:26px/1.15 var(--serif)}
+@media(max-width:1100px){
+ .vopen{gap:5%;grid-template-columns:1.06fr 1fr}.chartfiles{padding:26px}.vstory h1{font-size:clamp(43px,5.5vw,61px)}.vstory .vlead{font-size:22px}.vstory p+p{font-size:15px}.vstory .actions{gap:14px}.vstory .textlink{font-size:13px}.vsector{gap:6%;grid-template-columns:32% minmax(0,1fr)}
+ .vswitch button{padding:10px 5px}.vpanebody{grid-template-columns:1.3fr 1fr}
+}
+@media(max-width:900px){
+ .vopen{gap:4%}.chartfiles{padding:22px}.vstory .eyebrow{font-size:10px;letter-spacing:1.15px}.vstory .vlead{font-size:21px}.vstory h1{font-size:clamp(40px,5.35vw,50px)}.vstory .btn{font-size:13px;padding:10px}
+ .vswitch button,.filekey span{font-size:12px}.vchap a{font-size:13px}.vchap>div{gap:10px 15px}.vsector{display:block;padding:55px 0}.vleft{margin-bottom:24px}.vleft aside{border:none;margin-top:16px;padding:0}.vleft aside p{max-width:60ch}.vleft h2{font-size:40px}
+ .vboard{padding:52px 0 35px}.vpaneltop,.vsource{padding:16px 20px}.vtopics{gap:12px 17px}.vtopics button{font-size:14px}.vchoices button{font-size:13px;padding:10px}.vunit button{font-size:13px;padding:8px}.vpanebody{grid-template-columns:1.18fr 1fr}.vfocus,.vplot{padding:22px}
+}
+@media(max-width:740px){
+ .vopen{display:block;padding:27px 0 40px}.vstory .eyebrow{margin:26px 0 12px}.vstory h1{font-size:clamp(42px,11.9vw,68px)}.vstory .vlead{margin-top:20px;font-size:22px}.vstory .actions{margin-top:23px;gap:12px 18px}.vstory .btn{padding:12px}
+ .chartfiles{margin:28px 0 0;padding:23px}.filestatus{margin:15px 0}.filestatus p{font-size:14px}.filestatus>div{font-size:31px}
+ .filematrix{gap:10px 3%;margin:19px 0 16px}.vchap>div{display:grid;grid-template-columns:auto auto;gap:9px 13px}.vchap a{padding:0}.vchap a:nth-child(even){text-align:right}
+ .vbar{gap:11px}.vbar h2{font-size:clamp(35px,9.1vw,46px)}.vboard{padding:40px 0 24px}.vtopics{margin-top:18px;gap:6px 16px;border:0;justify-content:flex-start}
+ .vtopics button{border-bottom-width:2px;font-size:14px;padding:8px 0}.vpanel{margin-top:17px}.vpaneltop{align-items:flex-start;padding:16px;gap:13px}.vchoices{gap:7px}.vchoices button{padding:8px 9px}.vunit button{padding:7px 12px;font-size:12px}
+ .vpanebody,.vtables{display:block}.vplot,.vfocus{padding:21px 17px}.vfocus{border-left:0;border-top:1px solid var(--wire)}.vfocus p{font-size:14px;margin-top:14px;padding-top:11px}
+ .vfrac{font-size:25px;margin:3px 0}.vfd{font-size:14px}.vsource{display:grid;padding:15px 17px;gap:5px}
+ .vplot h3{font-size:25px}.vrow{font-size:14px;padding:9px 9px 12px}.method summary,.vright summary{font-size:14px}.method table{font-size:13px}
+ .vsector{padding:46px 0}.vleft h2{font-size:37px}.vright p{font-size:15px}.vright .vintro{font-size:23px}.vperiods{margin:24px 0}.vflow{padding:18px;margin:24px 0}.vperiods p,.vref p,.vflow p{font-size:14px}.vnext{padding-left:17px}.vref h3{font-size:23px}.vmore a>span+span{font-size:23px}.vflowhead,.vbandlabel{font-size:12px}
+}
+@media(max-width:520px){.vperiods{display:block}.vperiods>div+div{margin-top:24px}.vperiods strong{font-size:26px}}
+@media(max-width:380px){.vstory h1{font-size:38px}.vstory .vlead{font-size:21px}.eyebrow:before{width:23px}.vstory .actions{gap:10px}.vstory .btn{font-size:12px;padding:10px;gap:7px}.vstory .textlink{font-size:12px}.chartfiles{padding:18px 15px}.chartfiles figcaption{font-size:10px}.filekey span{font-size:11px}.filekey{gap:10px}.vswitch button{font-size:11px}.vchap a{font-size:12px}.vleft h2{font-size:32px}.vboard h2{font-size:32px}.vflow{padding:15px}.vflowhead,.vbandlabel{font-size:11px}.vrow{font-size:13px}.vtopics button{font-size:13px}.vtopics{gap:6px 11px}.method td,.method th{font-size:11px}.vref .eyebrow{font-size:10px;letter-spacing:1.3px}}
+@media print{header,footer,.vchap,.vmore,.vback,.actions,.vlink,.vswitch,.vtopics,.vpaneltop,.method{display:none}*{print-color-adjust:exact}.vopen,.vsector{display:block;padding:24px 0}.chartfiles,.vpanel,.vflow,.vperiods{break-inside:avoid}}
+
+[hidden]{display:none!important}.vstory h1{font-size:clamp(48px,4.51vw,69px);line-height:1.04;letter-spacing:-.049em;text-wrap:pretty}.vstory .eyebrow{letter-spacing:1.25px}.chartfiles figcaption{font-size:11px;letter-spacing:1.15px}
+.chartfiles blockquote{font:clamp(33px,3.03vw,47px)/1.19 var(--serif);letter-spacing:-.023em;margin-block:32px}
+.chartfiles em,.chartfiles i{font-weight:400;font-style:normal;color:#a2e0d4}.chartfiles i{color:var(--accent)}
+.route{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:8%;padding:24px 0;border-block:1px solid #48657b}
+.route span,.stamp,.mini{display:block;font-size:11px;font-weight:560;letter-spacing:1.4px;line-height:1.5;text-transform:uppercase}
+.route span{color:#dce9ed}.route strong{display:block;font:clamp(27px,2.35vw,37px)/1.1 var(--serif);color:var(--accent);margin-top:6px;letter-spacing:-.023em}
+.route>div:last-child strong{color:#a2e0d4}.arrowline{height:1px;background:#abae9e;position:relative;margin-bottom:17px}
+.arrowline:after{display:block;content:"";height:9px;width:9px;position:absolute;top:-5px;right:0;transform:rotate(45deg);border-top:1px solid #ced5cc;border-right:1px solid #ced5cc}
+.chartfiles p{margin:23px 0 19px;font-size:15px;color:#dfebf0;line-height:1.59}.stamp{font-size:11px;letter-spacing:1px;color:#a2e0d4}
+.overview{padding-block:74px}.mini{color:var(--sea);letter-spacing:1px}.review{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;margin-block:31px}.review>div{padding-top:18px;border-top:2px solid var(--sea)}.review>div:nth-child(n+3){border-color:var(--gold)}.review>div:nth-child(n+3) .mini{color:var(--gold)}
+.review h3{margin:8px 0 12px;font-size:clamp(24px,2vw,29px);line-height:1.1}.review p{font-size:15px;line-height:1.63}
+.vboard{padding:66px 0 54px}.vboard .desc{margin:18px 0 25px;max-width:82ch}
+.pane{border:1px solid var(--wire);background:var(--milk)}
+.controls,.options,.inspect,.answerhead,.edits{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.controls,.answerhead,.inspect{justify-content:space-between}.controls,.inspect{padding:19px 30px}.controls{border-bottom:1px solid var(--wire)}
+.choice>span{font-size:13px;font-weight:550;display:block;margin-bottom:6px;line-height:1.48;color:var(--muted)}
+.options{gap:7px}.options button,.fields select,.edits button{padding:9px 16px;min-height:43px;font-size:15px;line-height:1.38;color:var(--ink);background:var(--milk);border:1px solid #77908a}
+.options button[aria-pressed=true],.edits button:first-child{background:var(--sea);color:white;border-color:var(--sea)}
+.options button:hover,.edits button:hover{box-shadow:0 0 0 1px var(--sea)}.variations button{min-width:43px;padding:9px 12px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.prompt,.answer{padding:clamp(25px,3vw,43px);min-width:0}.prompt{background:#e5efea;border-right:1px solid var(--wire);display:flex;flex-direction:column}
+.prompt blockquote{font:clamp(31px,2.85vw,43px)/1.21 var(--serif);letter-spacing:-.025em;text-wrap:pretty;margin:24px 0 35px}
+.tip{border-top:1px solid #abcbc2;padding-top:21px;margin-top:auto}.tip h3{font:600 14px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:var(--sea)}.tip p{margin-top:8px;font-size:15px;line-height:1.57;color:#2e4854}
+.answerhead h3,#explain h3{font-size:clamp(26px,2.2vw,36px);letter-spacing:-.025em;line-height:1.14}.answerhead{margin-bottom:17px}
+#counter{font-size:14px;color:#7d5211;line-height:1.4;font-weight:580}#counter.perfect{color:var(--sea)}
+.fields label{display:grid;grid-template-columns:1fr 40% 24%;gap:2%;align-items:center;border-top:1px solid var(--wire);padding-block:12px;color:var(--ink);font-size:15px;font-weight:530}
+.fields select{padding:7px 10px;background:white;border-radius:0;min-height:41px;width:100%;font-weight:440;cursor:pointer}
+.flag{font-size:14px;text-align:right;color:#835219;font-weight:570}.flag.ok{color:var(--sea)}
+.howto,.boardfoot{color:var(--muted);font-size:13px;line-height:1.58}.howto{margin:6px 0 20px}.howto code{font-size:14px;font-weight:540}
+.edits button{font-size:14px;padding:10px 14px;font-weight:540}.edits button+button{background:transparent;color:var(--sea);border-color:transparent;padding-inline:8px}
+.inspect{border-top:1px solid var(--wire);padding-block:15px}#show{color:var(--sea);font-size:15px;padding:6px 0;font-weight:550}#show span{margin-left:4px}
+#explain{padding:8px 30px 32px;display:grid;grid-template-columns:1fr 1.35fr;gap:4%;align-items:center}
+#explain pre{color:#edf8f5;background:var(--deep);padding:18px 22px;font:14px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0}#explain h3{font-size:26px;margin-bottom:10px}#explain p{font-size:15px}
+.boardfoot{margin-top:16px;max-width:102ch}.vleft aside p+p{margin-top:19px}.planrow{display:flex;align-items:start;gap:22px;border-top:1px solid var(--line);padding:25px 0 18px}.planrow span{font-size:14px;font-weight:550;line-height:2.3;color:var(--gold);font-variant-numeric:tabular-nums}.planrow h3{margin:0 0 9px}.vnext p+p{margin-top:6px}
+.refs h3{margin:26px 0 13px}.refs a{display:table;color:var(--sea);text-decoration:underline;text-underline-offset:4px;font-size:15px;line-height:1.65;padding:5px 0}.refs a:hover,.vlink:hover,#show:hover{color:var(--gold)}.refs a:focus-visible{outline-offset:1px}
+.vmore a:last-child{max-width:70%}
+@media(max-width:1100px){
+.vstory h1{font-size:clamp(40px,4.6vw,51px)}.vstory .eyebrow{letter-spacing:.85px}.chartfiles figcaption,.chartfiles figcaption span{letter-spacing:.77px;font-size:10px}.chartfiles blockquote{font-size:clamp(29px,3.25vw,36px);margin-block:25px}.chartfiles p{font-size:14px}.route{padding-block:19px;gap:6%}.route span{font-size:10px;letter-spacing:.75px}.arrowline{margin-bottom:14px}
+.vbar h2{font-size:42px}.review{gap:25px}.review h3{font-size:24px}.review p{font-size:14px}.prompt,.answer{padding:26px}.fields label,.options button,.fields select,.tip p,.choice span{font-size:14px}.fields label{grid-template-columns:1fr 41% 21%}.edits button{font-size:13px;padding:10px}.flag{font-size:13px}.answerhead h3{font-size:26px}#counter{font-size:13px}.prompt blockquote{font-size:31px}
+}
+@media(max-width:900px){
+.vstory h1{font-size:clamp(36px,4.7vw,44px)}.vstory .eyebrow{font-size:9px;letter-spacing:.55px}.chartfiles p{font-size:14px}.route strong{font-size:25px}.stamp{font-size:10px}.review h3{font-size:27px}.vboard{padding:47px 0 38px}.vchap a{font-size:13px}.overview{padding-block:50px}
+.options button{padding:8px 10px}.controls,.inspect,.prompt,.answer{padding:19px 20px}.split{grid-template-columns:1fr 1.5fr}.prompt blockquote{font-size:28px}.fields label{grid-template-columns:1fr 42% 21%;padding-block:10px;font-size:14px}.flag{font-size:12px}.edits{gap:6px}.edits button{padding:10px}.tip p{font-size:14px}.edits button+button{padding-inline:4px}.mini{font-size:10px}
+#explain{grid-template-columns:1fr 1fr;padding:5px 20px 24px}#explain pre{font-size:13px;padding:16px}.vmore a:last-child{max-width:62%}
+}
+@media(max-width:740px){
+.vstory h1{font-size:clamp(37px,9.85vw,55px)}.vstory .eyebrow{font-size:10px;letter-spacing:.85px}.chartfiles blockquote{font-size:clamp(30px,7.2vw,38px)}.route strong{font-size:30px}.chartfiles{padding:27px}.route{gap:9%}.vchap a{font-size:12px}.vbar h2{font-size:clamp(33px,8.1vw,43px)}.vbar{align-items:start}
+.vboard{padding:40px 0 28px}.desc{font-size:15px}.split{display:block}.prompt{border:0;border-bottom:1px solid var(--wire)}.prompt,.answer{padding:24px}.prompt blockquote{font-size:31px;margin:15px 0 23px}.tip{padding-top:16px}.tip p{margin-top:5px}.fields select{font-size:16px}.fields label{grid-template-columns:1fr 42% 22%}.flag{font-size:13px}.answerhead{margin-bottom:13px;gap:9px 14px}.edits{gap:10px}.edits button{font-size:14px}.vmore a:last-child{max-width:100%}.overview{padding-block:46px}#explain{grid-template-columns:1fr;gap:22px}.inspect{padding-block:15px}.planrow{gap:14px;padding:20px 0}.vnext{margin-top:15px}.review h3{font-size:24px}
+}
+@media(max-width:550px){
+ .review{grid-template-columns:1fr;gap:22px;margin-block:24px}.review h3{font-size:25px;margin:7px 0 9px}.review p{font-size:15px}.vbar{flex-direction:column;gap:12px}.vboard .desc{margin:14px 0 19px}.options{display:grid;grid-template-columns:1fr 1.45fr;width:100%;gap:7px}.options.variations{grid-template-columns:1fr 1fr 1fr}.choice{width:100%}.controls,.prompt,.answer,.inspect{padding:19px 17px}.inspect{gap:8px 16px}#show,.inspect a{font-size:14px}.fields select{padding:7px 4px;font-size:15px}.fields label{grid-template-columns:1fr 43% 23%;font-size:14px}.flag{font-size:13px}.boardfoot{font-size:12px}.prompt blockquote{font-size:28px}.edits button{font-size:13px}.refs a{font-size:14px}.vrefactions{gap:13px 17px}.vrefactions a{font-size:13px}.vrefactions .btn{padding:11px 13px}#explain{padding:4px 16px 23px}
+}
+@media(max-width:390px){
+ .vchap a{font-size:11px}.vstory .eyebrow{font-size:9px;letter-spacing:.5px}.vstory h1{font-size:clamp(33px,9.6vw,38px)}.chartfiles{padding:20px 17px}.chartfiles figcaption,.chartfiles figcaption span{font-size:10px;letter-spacing:.52px}.chartfiles blockquote{font-size:27px;margin-block:20px}.route strong{font-size:25px}.route{gap:7%}.stamp{font-size:10px;letter-spacing:.62px}.vbar h2{font-size:32px}.controls,.inspect,.prompt,.answer{padding:16px 13px}.fields label{grid-template-columns:1fr 45% 22%;font-size:13px}.fields select{font-size:14px}.flag{font-size:11px}.edits{gap:5px}.edits button{font-size:12px;padding:9px}.prompt blockquote{font-size:26px}.inspect a{font-size:13px}#explain pre{font-size:12px;padding:12px 10px}
+}
+@media print{.controls,.inspect,.vbar button,.edits{display:none}.pane,.chartfiles,.planrow,.review>div{break-inside:avoid}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Synthetic Health Data Generation for Research & AI Testing", "description": "I reviewed four approaches to protecting or simulating health data for early language model testing. Try a field check with 12 fictional appointment messages.", "creator": {"@type": "Person", "name": "Sharath Kasula"}, "about": "Saint Louis University coursework and a portfolio follow-up"}</script></head><body><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="index.html" class="brand"><span class="mark" aria-hidden="true">S<i>K</i></span>Sharath Kasula</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="software.html">Software</a><a href="publications.html">Publications</a><a href="others.html">Others</a><a href="contact.html" class="contact">Get in touch <span class="arrow">↗</span></a></nav></div></header><main id="main" tabindex="-1">
+<div class="wrap vopen">
+ <div class="vstory">
+  <a class="vback" href="projects.html">← &nbsp; All projects</a>
+  <div class="eyebrow">Saint Louis University &nbsp; / &nbsp; September 2024</div>
+  <h1>Synthetic Health Data Generation for Research &amp; AI Testing</h1>
+  <p class="vlead">How much patient information does a team need for its first language model test?</p>
+  <p>For my data management course, I compared four ways to protect or simulate health data. For a task as simple as reading a request to change an appointment, I would start with fictional messages.</p>
+  <div class="actions"><a class="btn" href="#demo">Try the field check <span aria-hidden="true">↓</span></a><a class="textlink" href="Synthetic_Data_Case_Study.pdf" download="Synthetic_Data_Case_Study.pdf">Case study PDF ↓</a></div>
+ </div>
+ <figure class="chartfiles">
+  <figcaption>Fictional request <span>Example 05 / 12</span></figcaption>
+  <blockquote>“Can we switch to <em>Friday</em>? I’m booked for <i>Tuesday</i>.”</blockquote>
+  <div class="route">
+   <div><span>Original day</span><strong>Tuesday</strong></div><div class="arrowline" aria-hidden="true"></div><div><span>New day</span><strong>Friday</strong></div>
+  </div>
+  <p>Friday comes first in the message. A system that saves the first day it reads as the original appointment would reverse the request.</p>
+  <div class="stamp">Expected answer &nbsp; / &nbsp; Reschedule</div>
+ </figure>
+</div>
+<nav class="vchap" aria-label="Project sections"><div class="wrap">
+ <a href="#brief">01 &nbsp; Methods review</a><a href="#demo">02 &nbsp; Field check</a><a href="#plan">03 &nbsp; Evaluation plan</a><a href="#sources">04 &nbsp; Sources</a>
+</div></nav>
+<section class="wrap vsector overview" id="brief">
+ <div class="vleft"><div class="eyebrow">01 &nbsp; / &nbsp; Methods review</div><h2>Four approaches to the same question</h2>
+  <aside><h3>My contribution</h3><p>I wrote a report on options for testing enterprise large language models (LLMs) before a team has permission to use patient records.</p><h3>Coursework</h3><p>Saint Louis University<br>ORES 5160-01 · Assignment 02<br>De-identified and Synthetic Data</p></aside>
+ </div>
+ <div class="vright">
+  <p class="vintro">Linking visits, publishing a count and creating a test record each call for a different approach.</p>
+  <p>In my report, I looked at what an analyst could still learn after a privacy measure changed the data. I also compared two ways to create new records and considered how much detail each might preserve.</p>
+  <div class="review">
+   <div><div class="mini">Link visits</div><h3>Pseudonymization</h3><p>A code can connect several visits without displaying a name. A person with access to the lookup key can still identify the patient. I would keep the key separate and limit who can use it.</p></div>
+   <div><div class="mini">Report a trend</div><h3>Differential privacy</h3><p>This approach bounds how much one person’s data can affect the probability of a given result. Adding calibrated noise to a count is one example. That noise can make small counts harder to interpret.</p></div>
+   <div><div class="mini">Simulate a simple dataset</div><h3>Statistical synthesis</h3><p>An analyst can draw new values from selected distributions. A simple simulation might reproduce the frequency of two conditions yet miss how often they occur together.</p></div>
+   <div><div class="mini">Learn complex patterns</div><h3>Generative adversarial networks</h3><p>One network generates examples. Another tries to distinguish them from training records. I saw potential for richer examples, with higher training costs and a risk of revealing details from the source data.</p></div>
+  </div>
+  <p>My report favored statistical simulation for simple early tests. I considered generative adversarial networks (GANs) for more complex data. The assignment was a written review. It included no patient dataset, trained model or performance measurements.</p>
+ </div>
+</section>
+<section class="vboardbg" id="demo" tabindex="-1" aria-labelledby="demoheading">
+ <div class="wrap vboard">
+  <div class="vbar"><div><div class="eyebrow">02 &nbsp; / &nbsp; Portfolio example</div><h2 id="demoheading">Which day changed?</h2></div><button class="vlink" id="reset">Reset example ↺</button></div>
+  <p class="desc">Choose a request and adjust the proposed answer. Each example starts with a deliberate mistake. The checker compares your choices with the expected answer for that message.</p>
+  <div class="pane">
+   <div class="controls">
+    <div class="choice"><span>Request</span><div class="options" role="group" aria-label="Request type">
+     <button data-group="0" aria-pressed="false">Book</button><button data-group="1" aria-pressed="true">Reschedule</button><button data-group="2" aria-pressed="false">Cancel</button><button data-group="3" aria-pressed="false">No new day</button>
+    </div></div>
+    <div class="choice"><span>Wording</span><div class="options variations" role="group" aria-label="Wording">
+     <button data-variant="0" aria-pressed="false">1</button><button data-variant="1" aria-pressed="true">2</button><button data-variant="2" aria-pressed="false">3</button>
+    </div></div>
+   </div>
+   <div class="split">
+    <div class="prompt">
+     <div class="mini" id="caseid">Fictional message &nbsp; / &nbsp; 05 of 12</div>
+     <blockquote id="msg">“Can we switch to Friday? I’m booked for Tuesday.”</blockquote>
+     <div class="tip"><h3>What to look for</h3><p id="clue">Find the existing booking first. The requested day can appear earlier in the sentence.</p></div>
+    </div>
+    <div class="answer">
+     <div class="answerhead"><h3>Proposed answer</h3><span id="counter" role="status" aria-atomic="true">1 of 3 fields correct</span></div>
+     <div class="fields">
+      <label><span>Action</span><select id="action" aria-describedby="flag0"><option value="book">Book</option><option value="reschedule" selected>Reschedule</option><option value="cancel">Cancel</option></select><span id="flag0" class="flag ok">✓ Match</span></label>
+      <label><span>Original day</span><select id="original_day" aria-describedby="flag1"><option value="">None</option><option value="Monday">Monday</option><option value="Tuesday">Tuesday</option><option value="Wednesday">Wednesday</option><option value="Thursday">Thursday</option><option value="Friday" selected>Friday</option><option value="Saturday">Saturday</option><option value="Sunday">Sunday</option></select><span id="flag1" class="flag">Review</span></label>
+      <label><span>New day</span><select id="new_day" aria-describedby="flag2"><option value="">None</option><option value="Monday">Monday</option><option value="Tuesday" selected>Tuesday</option><option value="Wednesday">Wednesday</option><option value="Thursday">Thursday</option><option value="Friday">Friday</option><option value="Saturday">Saturday</option><option value="Sunday">Sunday</option></select><span id="flag2" class="flag">Review</span></label>
+     </div>
+     <p class="howto">Choose “None” for a missing or inapplicable day. The JSON file records this as <code>null</code>.</p>
+     <div class="edits"><button id="solve">Use expected answer</button><button id="mistake">Restore mistake</button></div>
+    </div>
+   </div>
+   <div class="inspect"><button id="show" aria-expanded="false" aria-controls="explain">Show answer key <span aria-hidden="true">+</span></button><a class="vlink" href="Synthetic_Data_Test_Cases.json" download="Synthetic_Data_Test_Cases.json">Download 12 cases (JSON) ↓</a></div>
+   <div id="explain" hidden><div><div class="mini">Expected JSON</div><pre><code id="expected"></code></pre></div><div><h3>Why this answer fits</h3><p id="why"></p></div></div>
+  </div>
+  <p class="boardfoot">These 12 fictional messages were written for this portfolio after the assignment. The checker runs in your browser. It uses fixed answers and makes no calls to a language model.</p>
+  <noscript><p>Enable JavaScript to try different answers, or download the cases to review all 12 examples.</p></noscript>
+ </div>
+</section>
+<section class="wrap vsector" id="plan">
+ <div class="vleft"><div class="eyebrow">03 &nbsp; / &nbsp; Evaluation plan</div><h2>How I would test a model</h2>
+  <aside><h3>Four requests, three wordings each</h3><p>The PDF shows one version of each request. The JSON file includes all 12 messages with their expected values.</p><p><a class="vlink" href="Synthetic_Data_Test_Cases.json" download="Synthetic_Data_Test_Cases.json">Get the test cases ↓</a></p></aside></div>
+ <div class="vright">
+  <p class="vintro">A correct action can hide a scheduling error. I would check the action and both days before counting a request as correct.</p>
+  <div class="planrow"><span>01</span><div><h3>Keep the answer key separate</h3><p>I would give the model the field definitions and one message at a time. The expected answer would stay with the evaluator. I would record the model version and use the same instructions for every message.</p></div></div>
+  <div class="planrow"><span>02</span><div><h3>Check the errors by type</h3><p>I would record how often all three fields match, then review each field separately. A reversed appointment and an invented date need different fixes. I would also check whether changing the wording changes the answer.</p></div></div>
+  <div class="planrow"><span>03</span><div><h3>Review privacy separately</h3><p>These examples were written from scratch. If a future generator learned from patient records, I would ask which source details the output might reveal and how the team assessed that risk before sharing it.</p></div></div>
+  <div class="vnext"><p><strong>What this exercise can tell me</strong></p><p>With four scenarios, I can check whether the scoring rules catch specific errors. Estimating performance on real scheduling requests would take a larger, independent set of examples.</p></div>
+ </div>
+</section>
+<div class="vtint"><section class="wrap vsector" id="sources">
+ <div class="vleft"><div class="eyebrow">04 &nbsp; / &nbsp; Sources</div><h2>Reading behind the review</h2></div>
+ <div class="vright">
+  <p class="vintro">Replacing a name with a code alone cannot establish that a dataset meets the HIPAA de-identification standard.</p>
+  <p>U.S. Department of Health and Human Services guidance describes two routes, Expert Determination and Safe Harbor. This project did not evaluate a system for HIPAA compliance.</p>
+  <div class="refs">
+   <h3>From the 2024 bibliography</h3>
+   <a href="https://doi.org/10.1007/978-3-540-79228-4_1">Dwork (2008) · Differential privacy survey ↗</a>
+   <a href="https://arxiv.org/abs/1406.2661">Goodfellow et al. (2014) · Generative adversarial networks ↗</a>
+   <a href="https://doi.org/10.1145/3267323.3268949">Garfinkel et al. (2018) · Deploying differential privacy ↗</a>
+   <a href="https://www.scb.se/contentassets/ca21efb41fee47d293bbee5bf7be7fb3/discussion-statistical-disclosure-limitation2.pdf">Rubin (1993) · Statistical disclosure limitation (PDF) ↗</a>
+   <h3>Additional sources for this update</h3>
+   <a href="https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html">HHS · De-identification guidance ↗</a>
+   <a href="https://csrc.nist.gov/pubs/sp/800/226/final">NIST SP 800-226 · Evaluating differential privacy guarantees ↗</a>
+   <a href="https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/syntheticdatapolicy">Office for National Statistics · Synthetic data policy ↗</a>
+   <a href="https://www.usenix.org/conference/usenixsecurity22/presentation/stadler">Stadler et al. (2022) · Privacy and utility of synthetic data ↗</a>
+  </div>
+  <details><summary>Notes on the original references</summary><p>The assignment includes two prompts about de-identification methods and academic sources. For this update, I corrected the publication details for Garfinkel and colleagues and linked to the archived Rubin paper. I left out two entries attributed to Elger and Bowen because I could not match the titles to the journal records cited.</p></details>
+  <div class="vrefactions"><a class="btn" href="Synthetic_Data_Case_Study.pdf" download="Synthetic_Data_Case_Study.pdf">Case study PDF ↓</a><a class="textlink" href="Synthetic_Data_Test_Cases.json" download="Synthetic_Data_Test_Cases.json">12 test cases (JSON) ↓</a></div>
+ </div>
+</section></div>
+<div class="vmore"><div class="wrap"><a href="projects.html" class="vback">← &nbsp; All projects</a><a href="course5.html"><span class="tag">Next project &nbsp; ↗</span><span>Machine Learning Benchmarking</span></a></div></div>
+</main>
+<footer><div class="wrap foot"><a href="index.html">© 2026 Sharath Kasula</a><a href="about.html#timeline">Education &amp; Experience</a><a href="skills.html">Skills &amp; Certifications</a><a href="about.html#beyond">Beyond Research</a><a href="contact.html">Contact ↗</a></div></footer><script>(()=>{
+'use strict';
+const get=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s)),press=(el,val)=>el.setAttribute('aria-pressed',String(val));
+const nav=get('nav'),menu=document.querySelector('.menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',String(nav.classList.toggle('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu.click();menu.focus()}});
+const fmt=n=>n.toLocaleString('en-US'),pct=(x,n=1)=>(100*x/n).toFixed(1)+'%',put=(id,v)=>{get(id).textContent=v};
+const cases=[{"id": "APPT-01", "scenario": "Book", "wording": 1, "message": "Book an appointment for Monday.", "expected": {"action": "book", "original_day": null, "new_day": "Monday"}}, {"id": "APPT-02", "scenario": "Book", "wording": 2, "message": "Could I get a Monday appointment?", "expected": {"action": "book", "original_day": null, "new_day": "Monday"}}, {"id": "APPT-03", "scenario": "Book", "wording": 3, "message": "Monday works for me. Please book a visit.", "expected": {"action": "book", "original_day": null, "new_day": "Monday"}}, {"id": "APPT-04", "scenario": "Reschedule", "wording": 1, "message": "Move my Tuesday appointment to Friday.", "expected": {"action": "reschedule", "original_day": "Tuesday", "new_day": "Friday"}}, {"id": "APPT-05", "scenario": "Reschedule", "wording": 2, "message": "Can we switch to Friday? I’m booked for Tuesday.", "expected": {"action": "reschedule", "original_day": "Tuesday", "new_day": "Friday"}}, {"id": "APPT-06", "scenario": "Reschedule", "wording": 3, "message": "Friday would work better than Tuesday. Please move my visit.", "expected": {"action": "reschedule", "original_day": "Tuesday", "new_day": "Friday"}}, {"id": "APPT-07", "scenario": "Cancel", "wording": 1, "message": "Cancel my Thursday appointment.", "expected": {"action": "cancel", "original_day": "Thursday", "new_day": null}}, {"id": "APPT-08", "scenario": "Cancel", "wording": 2, "message": "I can’t make it on Thursday. Please cancel my visit.", "expected": {"action": "cancel", "original_day": "Thursday", "new_day": null}}, {"id": "APPT-09", "scenario": "Cancel", "wording": 3, "message": "Please take me off the schedule for Thursday.", "expected": {"action": "cancel", "original_day": "Thursday", "new_day": null}}, {"id": "APPT-10", "scenario": "No new day", "wording": 1, "message": "Move my Wednesday appointment to another day.", "expected": {"action": "reschedule", "original_day": "Wednesday", "new_day": null}}, {"id": "APPT-11", "scenario": "No new day", "wording": 2, "message": "I’m booked for Wednesday. Can we reschedule?", "expected": {"action": "reschedule", "original_day": "Wednesday", "new_day": null}}, {"id": "APPT-12", "scenario": "No new day", "wording": 3, "message": "I need a different day for my Wednesday visit. I’ll let you know when.", "expected": {"action": "reschedule", "original_day": "Wednesday", "new_day": null}}];
+const fields=['action','original_day','new_day'];
+const tips=[
+ 'Check whether there is an existing visit. A newly requested appointment has only a new day.',
+ 'Look for the existing booking first. The requested day can appear earlier in the message.',
+ 'Check which visit is being canceled and whether the person wants a replacement.',
+ 'A request to move a visit can be clear even if the person has yet to choose a new date.'
+];
+const reasons=[
+ 'The person wants a new appointment on Monday. There is no original appointment to move.',
+ 'The person already has a Tuesday appointment and wants to switch to Friday. The order of the words does not change the direction of the move.',
+ 'The visit on Thursday is being canceled. There is no request for a replacement, so the new day stays empty.',
+ 'The request mentions an existing Wednesday booking. It asks for a change without naming a replacement day. The new day should stay empty.'
+];
+const flaws=[['book','Monday','Monday'],['reschedule','Friday','Tuesday'],['reschedule','Thursday',''],['reschedule','Wednesday','Friday']];
+let group=1,variant=1;
+const entry=()=>cases[3*group+variant];
+function check(){
+ const answers=entry().expected;
+ let count=0;
+ fields.forEach((field,i)=>{
+  const match=get(field).value===(answers[field]||'');
+  if(match)count++;
+  put('flag'+i,match?'✓ Match':'Review');
+  get('flag'+i).classList.toggle('ok',match);
+ });
+ put('counter',count+' of 3 fields correct');
+ get('counter').classList.toggle('perfect',count===3);
+}
+function seed(correct){
+ fields.forEach((field,i)=>get(field).value=correct?(entry().expected[field]||''):flaws[group][i]);check();
+}
+function reveal(on){
+ get('explain').hidden=!on;
+ get('show').setAttribute('aria-expanded',String(on));
+ get('show').innerHTML=(on?'Hide':'Show')+' answer key <span aria-hidden="true">'+(on?'−':'+')+'</span>';
+}
+function display(){
+ const row=entry();
+ all('[data-group]').forEach(b=>press(b,Number(b.dataset.group)===group));
+ all('[data-variant]').forEach(b=>press(b,Number(b.dataset.variant)===variant));
+ put('caseid','Fictional message  /  '+row.id.slice(-2)+' of 12');
+ put('msg','“'+row.message+'”');
+ put('clue',tips[group]);put('why',reasons[group]);
+ put('expected',JSON.stringify(row.expected,null,2));
+ seed(false);reveal(false);
+}
+all('[data-group]').forEach(b=>b.onclick=()=>{group=Number(b.dataset.group);display()});
+all('[data-variant]').forEach(b=>b.onclick=()=>{variant=Number(b.dataset.variant);display()});
+fields.forEach(field=>get(field).onchange=check);
+get('reset').onclick=()=>{group=1;variant=1;display()};
+get('show').onclick=()=>reveal(get('explain').hidden);
+get('solve').onclick=()=>seed(true);
+get('mistake').onclick=()=>seed(false);
+display();
+})();
+</script></body></html>

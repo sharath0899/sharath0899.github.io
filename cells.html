@@ -1,1 +1,225 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cell Yield Imbalance in Lung Cancer scRNA-seq Data | Sharath Kasula</title><meta name="description" content="I linked 58 samples to 44 patients and found that samples contributed between 1,070 and 5,798 cells. Larger samples carry more weight when all cells are pooled."><meta property="og:title" content="Cell Yield Imbalance in Lung Cancer scRNA-seq Data | Sharath Kasula"><meta property="og:description" content="I linked 58 samples to 44 patients and found that samples contributed between 1,070 and 5,798 cells. Larger samples carry more weight when all cells are pooled."><meta property="og:type" content="website"><meta property="og:image" content="https://sharath0899.github.io/social.jpg"><meta property="og:url" content="https://sharath0899.github.io/cells.html"><link rel="canonical" href="https://sharath0899.github.io/cells.html"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Cell Yield Imbalance in Lung Cancer scRNA-seq Data", "description": "I linked 58 samples to 44 patients and found that samples contributed between 1,070 and 5,798 cells. Larger samples carry more weight when all cells are pooled.", "creator": {"@type": "Person", "name": "Sharath Kasula"}}</script></head><body><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="index.html" class="brand"><span class="mark" aria-hidden="true">S<i>K</i></span>Sharath Kasula</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="software.html">Software</a><a href="publications.html">Publications</a><a href="others.html">Others</a><a href="contact.html" class="contact">Get in touch <span class="arrow">↗</span></a></nav></div></header><main id="main" tabindex="-1"><div class="wrap page case"><a class="textlink" href="research.html">Back to research <span aria-hidden="true">↗</span></a><div class="tag">Oncology · February 2026 · Exploratory analysis</div><h1>Cell Yield Imbalance in Lung Cancer scRNA-seq Data</h1><p class="lead">If I pool cells from multiple patients, which samples contribute most to the analysis?</p><p class="answer">I linked 58 samples to 44 patients and found that samples contributed between 1,070 and 5,798 cells. Larger samples carry more weight when all cells are pooled.</p><h2>My contribution</h2><p>I cleaned lung adenocarcinoma metadata from GEO series GSE131907 in pandas, standardized age and cell counts and summarized smoking history.</p><details><summary>Data and methods</summary><p>I plotted cell counts by cancer stage with Matplotlib. The notebook’s original depth label refers to cells per sample. I did not analyze reads or molecular counts per cell.</p></details><h2>Limits and next steps</h2><p>Cell yield alone cannot establish technical bias. I would compare pooled estimates with estimates that give each patient equal weight.</p><div class="actions"><a class="textlink" href="https://github.com/sharath0899/projects/blob/main/Lung_Cancer_scRNA_seq.ipynb">Code on GitHub <span aria-hidden="true">↗</span></a></div><div class="more"><div class="eyebrow">Next project</div><a class="row" href="dashboard.html" data-kind=""><span class="tag">Research informatics · January – May 2026</span><h3>Research Output Tracking Dashboard</h3><span aria-hidden="true">↗</span><p>I led six students at SLU in building a Streamlit dashboard and Excel workbook for HCOR and the AHEAD Institute. We handed off 681 outputs linked to 12 of 15 profiles.</p></a></div></div></main><footer><div class="wrap foot"><a href="index.html">© 2026 Sharath Kasula</a><a href="about.html#timeline">Education &amp; Experience</a><a href="skills.html">Skills &amp; Certifications</a><a href="about.html#beyond">Beyond Research</a><a href="contact.html">Contact ↗</a></div></footer><script src="app.js"></script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cell Yield Imbalance in Lung Cancer scRNA-seq Data | Sharath Kasula</title><meta name="description" content="I checked 58 lung adenocarcinoma samples from 44 patients. Explore how a group’s share changes when I count patients, samples and cells."><meta property="og:title" content="Cell Yield Imbalance in Lung Cancer scRNA-seq Data | Sharath Kasula"><meta property="og:description" content="I checked 58 lung adenocarcinoma samples from 44 patients. Explore how a group’s share changes when I count patients, samples and cells."><meta property="og:type" content="website"><meta property="og:image" content="https://sharath0899.github.io/social.jpg"><meta property="og:url" content="https://sharath0899.github.io/cells.html"><link rel="canonical" href="https://sharath0899.github.io/cells.html"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><style>:root{--sea:#20615d;--pale:#e8efea;--deep:#112b40;--accent:#f0d195;--lcd:#f1f1ea;--milk:#fffefa;--wire:#d0d6ce}
+.vopen{display:grid;grid-template-columns:1.07fr 1fr;gap:6.5%;align-items:center;padding:42px 0 65px}
+.vback{font-size:14px;border-bottom:1px solid #b49769;display:inline-block;line-height:1.9}
+.vstory .eyebrow{margin:36px 0 17px}
+.vstory h1{font-size:clamp(53px,5.55vw,85px);line-height:1.02;letter-spacing:-.05em}
+.vstory .vlead{font:clamp(22px,1.75vw,28px)/1.35 var(--serif);color:#775522;letter-spacing:-.012em;margin-top:24px}
+.vstory p+p{font-size:16px;line-height:1.65;max-width:58ch}.vstory .actions{gap:12px 24px}
+.chartfiles{margin-top:32px;padding:clamp(23px,2.85vw,44px);background:var(--deep);color:#fff}
+.chartfiles figcaption,.filekey,.vbar,.vpaneltop,.vflowhead,.vbandlabel,.vmore>div,.vchap>div,.vrefactions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chartfiles figcaption{text-transform:uppercase;color:var(--accent);font-size:11px;line-height:1.45;font-weight:600;letter-spacing:1.55px;padding-bottom:17px;border-bottom:1px solid #547083}
+.chartfiles figcaption span{color:#d5e2e8;font-weight:400;letter-spacing:.9px}
+nav.vchap{display:block;border-block:1px solid var(--line);padding:18px 0}.vchap>div{flex-wrap:wrap;gap:10px 24px}
+.vchap a{font-size:14px;color:#344d62}.vchap a:hover{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.vboardbg,.vtint{background:var(--lcd)}.vboard{padding:72px 0 60px;font-variant-numeric:tabular-nums}
+.vbar{align-items:flex-end;flex-wrap:wrap;gap:16px}.vbar h2,.vleft h2{margin-top:13px;line-height:1.04;letter-spacing:-.036em}
+.vlink{font-size:14px;color:var(--sea);text-decoration:underline;text-underline-offset:4px;font-weight:550}
+.vboard .method{margin:10px 0 0;border:0}.method summary,.vright summary{font:500 15px/1.45 Inter,Arial,sans-serif;color:var(--sea);padding:16px 0}
+.vsector{display:grid;grid-template-columns:31% minmax(0,1fr);gap:9%;padding:84px 0;align-items:start}
+.vleft h2{font-size:clamp(36px,3.25vw,53px)}.vleft aside{border-top:1px solid #baa27c;margin-top:32px;padding-top:20px}
+.vleft aside h3{font:600 14px/1.4 Inter,Arial,sans-serif;letter-spacing:0;margin:0 0 6px}.vleft aside p,.vref p,.vflow p{font-size:14px}
+.vleft aside p+h3{margin-top:18px}.vright p{max-width:78ch}
+.vright .vintro{font:clamp(23px,1.96vw,30px)/1.34 var(--serif);color:var(--ink);letter-spacing:-.014em;margin-bottom:20px}
+.vperiods{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin:32px 0}
+.vperiods>div{border-top:2px solid var(--sea);padding-top:15px}
+.vperiods>div:first-child{border-color:var(--gold)}.vperiods small{font-size:13px;color:var(--sea);font-weight:600}.vperiods>div:first-child small{color:var(--gold)}
+.vperiods strong{display:block;margin:10px 0;font:clamp(21px,1.95vw,29px)/1.14 var(--serif);letter-spacing:-.023em}
+.vperiods p{font-size:14px}.vright h3,.vflow figcaption{font:clamp(25px,2vw,31px)/1.18 var(--serif);letter-spacing:-.018em;color:var(--ink);margin:29px 0 12px}
+.vright button.vlink{margin-top:18px}.vright details{margin:28px 0 0}.vright details p{font-size:15px}.vnext{border-left:2px solid #b29059;padding-left:22px;margin-top:32px}.vref{border-top:1px solid var(--line);margin-top:38px;padding-top:30px}.vref h3{margin-top:16px;font-size:25px;line-height:1.23}
+.vrefactions{justify-content:flex-start;gap:15px 26px;flex-wrap:wrap;margin-top:24px}
+.vmore{border-block:1px solid var(--line)}.vmore>div{padding:35px 0;flex-wrap:wrap;gap:22px}.vmore a>span+span{display:block;margin-top:11px;font:26px/1.15 var(--serif)}
+@media(max-width:1100px){
+ .vopen{gap:5%;grid-template-columns:1.06fr 1fr}.chartfiles{padding:26px}.vstory h1{font-size:clamp(43px,5.5vw,61px)}.vstory .vlead{font-size:22px}.vstory p+p{font-size:15px}.vstory .actions{gap:14px}.vstory .textlink{font-size:13px}.vsector{gap:6%;grid-template-columns:32% minmax(0,1fr)}
+ .vswitch button{padding:10px 5px}.vpanebody{grid-template-columns:1.3fr 1fr}
+}
+@media(max-width:900px){
+ .vopen{gap:4%}.chartfiles{padding:22px}.vstory .eyebrow{font-size:10px;letter-spacing:1.15px}.vstory .vlead{font-size:21px}.vstory h1{font-size:clamp(40px,5.35vw,50px)}.vstory .btn{font-size:13px;padding:10px}
+ .vswitch button,.filekey span{font-size:12px}.vchap a{font-size:13px}.vchap>div{gap:10px 15px}.vsector{display:block;padding:55px 0}.vleft{margin-bottom:24px}.vleft aside{border:none;margin-top:16px;padding:0}.vleft aside p{max-width:60ch}.vleft h2{font-size:40px}
+ .vboard{padding:52px 0 35px}.vpaneltop,.vsource{padding:16px 20px}.vtopics{gap:12px 17px}.vtopics button{font-size:14px}.vchoices button{font-size:13px;padding:10px}.vunit button{font-size:13px;padding:8px}.vpanebody{grid-template-columns:1.18fr 1fr}.vfocus,.vplot{padding:22px}
+}
+@media(max-width:740px){
+ .vopen{display:block;padding:27px 0 40px}.vstory .eyebrow{margin:26px 0 12px}.vstory h1{font-size:clamp(42px,11.9vw,68px)}.vstory .vlead{margin-top:20px;font-size:22px}.vstory .actions{margin-top:23px;gap:12px 18px}.vstory .btn{padding:12px}
+ .chartfiles{margin:28px 0 0;padding:23px}.filestatus{margin:15px 0}.filestatus p{font-size:14px}.filestatus>div{font-size:31px}
+ .filematrix{gap:10px 3%;margin:19px 0 16px}.vchap>div{display:grid;grid-template-columns:auto auto;gap:9px 13px}.vchap a{padding:0}.vchap a:nth-child(even){text-align:right}
+ .vbar{gap:11px}.vbar h2{font-size:clamp(35px,9.1vw,46px)}.vboard{padding:40px 0 24px}.vtopics{margin-top:18px;gap:6px 16px;border:0;justify-content:flex-start}
+ .vtopics button{border-bottom-width:2px;font-size:14px;padding:8px 0}.vpanel{margin-top:17px}.vpaneltop{align-items:flex-start;padding:16px;gap:13px}.vchoices{gap:7px}.vchoices button{padding:8px 9px}.vunit button{padding:7px 12px;font-size:12px}
+ .vpanebody,.vtables{display:block}.vplot,.vfocus{padding:21px 17px}.vfocus{border-left:0;border-top:1px solid var(--wire)}.vfocus p{font-size:14px;margin-top:14px;padding-top:11px}
+ .vfrac{font-size:25px;margin:3px 0}.vfd{font-size:14px}.vsource{display:grid;padding:15px 17px;gap:5px}
+ .vplot h3{font-size:25px}.vrow{font-size:14px;padding:9px 9px 12px}.method summary,.vright summary{font-size:14px}.method table{font-size:13px}
+ .vsector{padding:46px 0}.vleft h2{font-size:37px}.vright p{font-size:15px}.vright .vintro{font-size:23px}.vperiods{margin:24px 0}.vflow{padding:18px;margin:24px 0}.vperiods p,.vref p,.vflow p{font-size:14px}.vnext{padding-left:17px}.vref h3{font-size:23px}.vmore a>span+span{font-size:23px}.vflowhead,.vbandlabel{font-size:12px}
+}
+@media(max-width:520px){.vperiods{display:block}.vperiods>div+div{margin-top:24px}.vperiods strong{font-size:26px}}
+@media(max-width:380px){.vstory h1{font-size:38px}.vstory .vlead{font-size:21px}.eyebrow:before{width:23px}.vstory .actions{gap:10px}.vstory .btn{font-size:12px;padding:10px;gap:7px}.vstory .textlink{font-size:12px}.chartfiles{padding:18px 15px}.chartfiles figcaption{font-size:10px}.filekey span{font-size:11px}.filekey{gap:10px}.vswitch button{font-size:11px}.vchap a{font-size:12px}.vleft h2{font-size:32px}.vboard h2{font-size:32px}.vflow{padding:15px}.vflowhead,.vbandlabel{font-size:11px}.vrow{font-size:13px}.vtopics button{font-size:13px}.vtopics{gap:6px 11px}.method td,.method th{font-size:11px}.vref .eyebrow{font-size:10px;letter-spacing:1.3px}}
+@media print{header,footer,.vchap,.vmore,.vback,.actions,.vlink,.vswitch,.vtopics,.vpaneltop,.method{display:none}*{print-color-adjust:exact}.vopen,.vsector{display:block;padding:24px 0}.chartfiles,.vpanel,.vflow,.vperiods{break-inside:avoid}}
+
+.keep{white-space:nowrap}.vstory h1{font-size:clamp(45px,4.85vw,69px);text-wrap:pretty;line-height:1.05}
+.chartfiles{font-variant-numeric:tabular-nums}.chartfiles p{color:#d9e6eb;font-size:14px;line-height:1.56}
+.bigfigure,.ends,.cap,.sharetrack>div,.groups,.statrange,.barlabels,.sglegend,.minihead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.bigfigure{margin:24px 0 12px;color:#c6dade;font-size:15px;gap:8px 15px}
+.bigfigure b,.ends span,.observation strong{font:400 clamp(42px,4.3vw,70px)/1.08 var(--serif);color:white;letter-spacing:-.034em}
+.ends,.statrange,.barlabels,.minihead{justify-content:space-between}.ends span{font-size:25px;letter-spacing:-.015em}
+.ends span:last-child{text-align:right}.ends small{display:block;color:#c6dade;font:12px/1.6 Inter,sans-serif;letter-spacing:.01em;margin-top:3px}
+.sticks{height:clamp(145px,13vw,210px);display:flex;align-items:flex-end;gap:.46%;margin:22px 0 12px;position:relative;border-bottom:1px solid #8298a5}
+.sticks i{flex:1;background:#85c6bb}.sticks i:first-child,.sticks i:last-of-type{background:var(--accent)}
+.midline{position:absolute;bottom:58.13333%;width:100%;border-bottom:2px dashed var(--accent);filter:drop-shadow(0 1px 1px #163248)}
+.cap{border-top:1px solid #506879;padding-top:18px;margin-top:22px}
+.subtitle{margin:17px 0 28px;max-width:77ch}.choices,#picks{display:flex;flex-wrap:wrap;gap:6px 24px}
+.choices button{font-size:15px;line-height:1.35;padding:9px 0 13px;border-bottom:3px solid transparent;color:#415061}
+.choices button[aria-pressed=true],.choices button:hover{color:var(--sea);border-color:var(--sea)}
+.choices button[aria-pressed=true]{font-weight:620}
+.pane{background:var(--milk);border:1px solid var(--wire)}
+.groups{align-items:center;padding:17px 30px;border-bottom:1px solid var(--wire);gap:14px 22px}
+.groups>span,.kicker,.sglegend{font-size:12px;font-weight:600;color:#485965}
+#picks{gap:8px}#picks button{border:1px solid #aec1be;font-size:14px;padding:7px 15px;min-height:38px}
+#picks button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}
+#picks button:hover{box-shadow:0 0 0 1px var(--sea)}
+.split{display:grid;grid-template-columns:1.78fr 1fr}
+.plot,.observation{padding:clamp(26px,3.1vw,48px)}.plot h3{margin-bottom:26px;font-size:clamp(26px,2.25vw,34px)}
+.sharetrack{font-size:15px}.sharetrack+.sharetrack{margin-top:24px}.sharetrack div{justify-content:space-between}
+.sharetrack b,.sharetrack strong{font-weight:580}.sharetrack span{margin-left:auto;font-size:14px;color:var(--muted)}.sharetrack strong{min-width:4em;text-align:right}
+.sharetrack i,.sharetrack em,.comparison i,.comparison b{display:block;background:#e3eae6}
+.sharetrack i{margin-top:6px;height:15px}.sharetrack em,.comparison b{height:100%;background:var(--sea)}
+.sharetrack:nth-child(2) em{background:#a2793e}.sharetrack:nth-child(3) em{background:#183d57}
+.observation{background:var(--pale);border-left:1px solid var(--wire)}.observation strong{display:block;color:var(--sea);margin:8px 0 14px}
+.observation p{font-size:16px;color:var(--ink);line-height:1.54}.observation p+p{border-top:1px solid #bccdc6;font-size:14px;color:var(--muted);padding-top:14px}
+.kicker{letter-spacing:1.44px;color:var(--sea);text-transform:uppercase;font-size:11px}
+.legend,.vright p.note{font-size:13px;color:var(--muted);line-height:1.6}.legend{padding:14px 30px;border-top:1px solid var(--wire)}
+table.numbers{font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:15px;margin:0 0 15px}
+.numbers td,.numbers th{padding:11px 12px;text-align:right;border-bottom:1px solid #cdd5ce;line-height:1.5;font-weight:400;color:var(--ink);font-size:inherit}
+.numbers th:first-child{text-align:left;padding-left:0}.numbers td:last-child,.numbers th:last-child{padding-right:0}
+.numbers thead th{font-size:13px;color:var(--sea);border-color:#99afa5;font-weight:600}.numbers tfoot>* *{font-weight:620}
+.grad caption{text-align:left;margin:32px 0 10px;font:25px/1.2 var(--serif);letter-spacing:-.02em}
+.vlink:hover{color:#583e15}.vmore a span+span{max-width:28ch}.vstory .eyebrow{letter-spacing:1.34px}
+@media(max-width:1050px){.vstory h1{font-size:clamp(36px,4.85vw,51px)}.split{grid-template-columns:1.5fr 1fr}.bigfigure{font-size:14px}.chartfiles{margin-top:12px}.vstory .eyebrow{font-size:10px;letter-spacing:1.02px}.vstory h1 .keep{white-space:normal}.plot,.observation{padding:24px}}
+@media(max-width:900px){.split{grid-template-columns:1.4fr 1fr}.vstory .eyebrow:before{width:21px}.plot,.observation{padding:22px}.sharetrack,.sharetrack span{font-size:13px}.sharetrack div{gap:6px}.chartfiles p,.observation p+p{font-size:13px}.observation p{font-size:15px}.choices{gap:8px 16px}.choices button{font-size:14px}.vstory .actions{gap:10px 15px}.groups{padding:16px 21px}.legend{padding:12px 21px}}
+@media(max-width:740px){.vstory h1{font-size:clamp(39px,9.8vw,56px);max-width:17ch}.chartfiles{margin-top:32px}.vstory h1 .keep{white-space:nowrap}.sticks{height:150px}.bigfigure b{font-size:46px}.split{display:block}.observation{border-left:0;border-top:1px solid var(--wire)}.observation strong{font-size:40px}.choices{gap:4px 14px;margin:0 0 16px}.choices button{padding:6px 0;border-bottom-width:2px}.groups{display:block}.groups>span{display:block;margin-bottom:10px}.plot h3{margin-bottom:20px}.sharetrack+.sharetrack{margin-top:18px}table.numbers{font-size:13px}.numbers th,.numbers td{padding:10px 4px}.numbers thead th{font-size:12px}.subtitle{font-size:15px;margin:14px 0 18px}.grad caption{font-size:22px}.vboard .method{margin:7px 0 0}.vchap a{font-size:12px}.vrefactions{gap:12px 20px}#picks button{padding:6px 10px;font-size:13px}}
+@media(max-width:410px){.vstory h1{font-size:clamp(34px,10.2vw,41px)}.vstory .eyebrow{letter-spacing:.86px;font-size:9px}.chartfiles figcaption{letter-spacing:.84px}.bigfigure{margin:18px 0 0}.bigfigure b{font-size:38px}.ends span{font-size:21px}.plot,.observation,.groups,.legend{padding:16px}.choices button{font-size:13px}.sharetrack span{font-size:12px}.sharetrack strong{min-width:auto}#picks{gap:5px}#picks button{font-size:12px;padding:7px 8px}.vchap>div{gap:8px}.vchap a{font-size:11px}.numbers td,.numbers th,.numbers thead th{font-size:11px;padding:9px 3px}.kicker{font-size:10px}.plot h3{font-size:23px}.legend{font-size:12px}}
+@media(max-width:540px){#explore .choices{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 15px}#explore .choices button{text-align:left;min-height:38px;font-size:13px}.sharetrack span{margin-left:0}.sharetrack div{gap:5px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Cell Yield Imbalance in Lung Cancer scRNA-seq Data", "description": "I checked 58 lung adenocarcinoma samples from 44 patients. Explore how a group’s share changes when I count patients, samples and cells.", "creator": {"@type": "Person", "name": "Sharath Kasula"}}</script></head><body><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="index.html" class="brand"><span class="mark" aria-hidden="true">S<i>K</i></span>Sharath Kasula</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="software.html">Software</a><a href="publications.html">Publications</a><a href="others.html">Others</a><a href="contact.html" class="contact">Get in touch <span class="arrow">↗</span></a></nav></div></header><main id="main" tabindex="-1">
+<div class="wrap vopen">
+ <div class="vstory">
+  <a class="vback" href="research.html">← &nbsp; All research</a>
+  <div class="eyebrow">Single-cell RNA sequencing &nbsp; / &nbsp; Feb 2026</div>
+  <h1>Cell Yield Imbalance in Lung Cancer <span class="keep">scRNA-seq</span> Data</h1>
+  <p class="vlead">Whose samples contribute the most when I pool all the cells?</p>
+  <p>I linked 58 lung adenocarcinoma samples to 44 patients. Fourteen people contributed two samples each. Together, their samples accounted for just over half of all 208,506 cells.</p>
+  <div class="actions"><a class="btn" href="#explore">Explore the data <span aria-hidden="true">↓</span></a><a class="textlink" href="GSE131907_Case_Study.pdf" download="GSE131907_Case_Study.pdf">Case study PDF ↓</a></div>
+ </div>
+ <figure class="chartfiles">
+  <figcaption>Cells per sample <span>GSE131907</span></figcaption>
+  <div class="bigfigure"><b>3,488</b> median cell yield</div>
+  <div class="yield" role="img" aria-label="58 samples sorted by increasing cell yield. Counts range from 1,070 to 5,798 cells. A dashed line marks the median of 3,488.">
+   <div aria-hidden="true" class="sticks"><i style="height:17.83333%"></i><i style="height:18.41667%"></i><i style="height:21.95000%"></i><i style="height:29.58333%"></i><i style="height:31.73333%"></i><i style="height:35.20000%"></i><i style="height:38.38333%"></i><i style="height:38.55000%"></i><i style="height:40.15000%"></i><i style="height:42.13333%"></i><i style="height:46.88333%"></i><i style="height:47.31667%"></i><i style="height:48.93333%"></i><i style="height:49.05000%"></i><i style="height:49.83333%"></i><i style="height:50.21667%"></i><i style="height:51.45000%"></i><i style="height:51.53333%"></i><i style="height:51.91667%"></i><i style="height:52.96667%"></i><i style="height:52.96667%"></i><i style="height:53.03333%"></i><i style="height:53.23333%"></i><i style="height:54.58333%"></i><i style="height:54.66667%"></i><i style="height:55.00000%"></i><i style="height:56.33333%"></i><i style="height:56.85000%"></i><i style="height:57.10000%"></i><i style="height:59.16667%"></i><i style="height:60.43333%"></i><i style="height:61.75000%"></i><i style="height:62.75000%"></i><i style="height:63.13333%"></i><i style="height:63.53333%"></i><i style="height:64.00000%"></i><i style="height:64.50000%"></i><i style="height:64.73333%"></i><i style="height:67.01667%"></i><i style="height:68.23333%"></i><i style="height:70.40000%"></i><i style="height:70.68333%"></i><i style="height:72.68333%"></i><i style="height:72.90000%"></i><i style="height:73.25000%"></i><i style="height:74.01667%"></i><i style="height:76.96667%"></i><i style="height:77.13333%"></i><i style="height:78.41667%"></i><i style="height:80.75000%"></i><i style="height:81.40000%"></i><i style="height:85.73333%"></i><i style="height:86.36667%"></i><i style="height:87.03333%"></i><i style="height:92.96667%"></i><i style="height:95.21667%"></i><i style="height:95.50000%"></i><i style="height:96.63333%"></i><div class="midline"></div></div>
+  </div>
+  <div class="ends"><span>1,070 <small>Lowest</small></span><span>5,798 <small>Highest</small></span></div>
+  <p class="cap">Each bar represents one sample. The dashed line marks the median across all 58 samples.</p>
+ </figure>
+</div>
+<nav class="vchap" aria-label="Case study sections"><div class="wrap">
+ <a href="#explore">Interactive results</a><a href="#methods">01 &nbsp; Data checks</a><a href="#stages">02 &nbsp; Stage comparison</a><a href="#sources">03 &nbsp; Sources</a>
+</div></nav>
+<section class="vboardbg" id="explore" tabindex="-1" aria-labelledby="boardname">
+ <div class="wrap vboard">
+  <div class="vbar"><div><div class="eyebrow">Follow-up analysis</div><h2 id="boardname">Patients, samples or cells?</h2></div><button class="vlink" id="savecsv">Download counts ↓</button></div>
+  <p class="subtitle">Choose a group to see its share of each total. A patient can contribute two samples, and cell counts vary from sample to sample.</p>
+  <div class="choices" role="group" aria-label="Group records by"><button data-v="0" aria-pressed="true">Samples per person</button><button data-v="1" aria-pressed="false">Cancer stage</button><button data-v="2" aria-pressed="false">Smoking history</button><button data-v="3" aria-pressed="false">Sex</button></div>
+  <div class="pane">
+   <div class="groups"><span id="field">Samples per person</span><div id="picks" role="group" aria-labelledby="field"></div></div>
+   <div class="split">
+    <div class="plot">
+     <h3 id="plottitle">Two samples per person</h3>
+     <div id="tracks"></div>
+    </div>
+    <div class="observation" aria-live="polite" aria-atomic="true"><span class="kicker">Share of pooled cells</span><strong id="pooled">52.4%</strong><p id="diff"></p><p id="context"></p></div>
+   </div>
+   <div class="legend">Each bar runs from 0 to 100%. The coloured portion shows the selected group. The rest represents everyone else.</div>
+  </div>
+  <details class="method"><summary>View all counts for this comparison</summary><table class="numbers"><thead><tr><th id="tgroup" scope="col">Group</th><th scope="col">Patients</th><th scope="col">Samples</th><th scope="col">Cells</th></tr></thead><tbody id="bodydata"></tbody><tfoot><tr><th scope="row">Total</th><td>44</td><td>58</td><td>208,506</td></tr></tfoot></table></details>
+  <noscript><p>Open the case study PDF for the full comparisons, or enable JavaScript to use this chart.</p></noscript>
+ </div>
+</section>
+<section class="wrap vsector" id="methods">
+ <div class="vleft"><div class="eyebrow">01 &nbsp; / &nbsp; Data checks</div><h2>What did the spreadsheet count?</h2>
+ <aside><h3>My role</h3><p>I cleaned the sample metadata and compared cell counts across groups in Python.</p><h3>Tools</h3><p>Google Colab, pandas and Matplotlib</p></aside></div>
+ <div class="vright">
+  <p class="vintro">My cleaned CSV had 59 rows. The last one was a key to the tissue codes.</p>
+  <p>In the original notebook, I fixed the column headings, converted age and cell counts to numbers and summarised sex, smoking history and cancer stage. I plotted the cell counts as a histogram and compared their spread across stages.</p>
+  <p>For this follow-up, I excluded the key and compared the remaining 58 rows with the original CSV and Excel workbook. All 58 matched. Grouping by patient ID showed why I needed to count people separately.</p>
+  <div class="vperiods"><div><small>30 people with one sample</small><strong>99,292 cells</strong><p>The median was 3,180 cells per sample.</p></div><div><small>14 people with two samples</small><strong>109,214 cells</strong><p>The median was 3,855 cells per sample.</p></div></div>
+  <p>Each pair came from two tissue sources. In ten pairs, the same person contributed both normal lung tissue and a lung tumour sample. Those samples answer different questions, so dropping one as a duplicate would lose information.</p>
+ </div>
+</section>
+<div class="vtint"><section class="wrap vsector" id="stages">
+ <div class="vleft"><div class="eyebrow">02 &nbsp; / &nbsp; Stage comparison</div><h2>Same sample count, different cell totals</h2></div>
+ <div class="vright">
+  <p class="vintro">Stage I and stage IV each had 24 samples. Stage I had fewer patients but contributed 14,154 more cells.</p>
+  <p>The 17 patients in stage I contributed 94,648 cells. The 20 patients in stage IV contributed 80,494. The two groups also supplied different tissue types, so this comparison cannot isolate a stage effect.</p>
+  <table class="numbers grad"><caption>Cell yield by stage</caption><thead><tr><th scope="col">Stage</th><th scope="col">Samples</th><th scope="col">Cells per sample</th><th scope="col">Median</th></tr></thead><tbody><tr><th scope="row">I</th><td>24</td><td>2,839–5,798</td><td>3,829</td></tr><tr><th scope="row">II</th><td>4</td><td>2,528–3,840</td><td>3,319.5</td></tr><tr><th scope="row">III</th><td>6</td><td>1,105–5,578</td><td>3,826</td></tr><tr><th scope="row">IV</th><td>24</td><td>1,070–5,730</td><td>3,180</td></tr></tbody></table>
+  <p class="note">Stage I includes IA, IA2, IA3 and IB. Stage II combines IIA and IIB. All stage III samples were IIIA.</p>
+  <button class="vlink" id="gostage">Compare stage I and IV in the chart ↑</button>
+  <h3>Where I’d take this next</h3>
+  <p>With cell-type annotations, I’d compare the pooled fraction of each cell type with the average of each patient’s fractions within the same tissue. That would tell me how much the choice of denominator changes an estimate.</p>
+ </div>
+</section></div>
+<section class="wrap vsector" id="sources">
+ <div class="vleft"><div class="eyebrow">03 &nbsp; / &nbsp; Sources</div><h2>Cell yield and sequencing depth</h2></div>
+ <div class="vright">
+  <p class="vintro">The spreadsheet tells me how many cells came from each sample. It doesn’t tell me how many reads each cell received.</p>
+  <p>I used “sequencing depth” in an early chart title. The measure shown there is <strong>cell yield</strong>. I used sample metadata for this analysis. I didn’t analyse gene expression or test whether a technical issue caused the variation.</p>
+  <div class="vref"><div class="eyebrow">NCBI Gene Expression Omnibus</div><h3>GSE131907 · Single cell RNA sequencing of lung adenocarcinoma</h3>
+  <p>The notebook contains the original plots. I added the patient and cell share comparisons for this case study.</p>
+  <div class="vrefactions"><a class="textlink" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131907">GEO study ↗</a><a class="textlink" href="https://github.com/sharath0899/projects/blob/main/Lung_Cancer_scRNA_seq.ipynb">Original notebook ↗</a><a class="textlink" href="GSE131907_Case_Study.pdf" download="GSE131907_Case_Study.pdf">Case study PDF ↓</a></div></div>
+ </div>
+</section>
+<div class="vmore"><div class="wrap"><a href="research.html" class="vback">← &nbsp; All research</a><a href="dashboard.html"><span class="tag">Next project &nbsp; ↗</span><span>Research Output Tracking Dashboard</span></a></div></div>
+</main>
+<footer><div class="wrap foot"><a href="index.html">© 2026 Sharath Kasula</a><a href="about.html#timeline">Education &amp; Experience</a><a href="skills.html">Skills &amp; Certifications</a><a href="about.html#beyond">Beyond Research</a><a href="contact.html">Contact ↗</a></div></footer><script>(()=>{
+'use strict';
+const get=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s)),press=(el,val)=>el.setAttribute('aria-pressed',String(val));
+const nav=get('nav'),menu=document.querySelector('.menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',String(nav.classList.toggle('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu.click();menu.focus()}});
+const fmt=n=>n.toLocaleString('en-US'),pct=(x,n=1)=>(100*x/n).toFixed(1)+'%',put=(id,v)=>{get(id).textContent=v};
+const data=[[["Two samples",14,28,109214],["One sample",30,30,99292]],[["Stage I",17,24,94648],["Stage II",3,4,13007],["Stage III",4,6,20357],["Stage IV",20,24,80494]],[["Never",19,24,82512],["Former",14,18,69117],["Current",11,16,56877]],[["Female",17,20,67089],["Male",27,38,141417]]],totals=[44,58,208506],units=['Patients','Samples','Cells'];
+const topics=all('[data-v]'), notes=[
+ 'Each of the 14 pairs came from two different tissue sources.',
+ 'The stage I and IV groups each contributed 24 samples, with different tissue types in each group.',
+ 'I counted smoking history once per person, then checked how many samples and cells came from each group.',
+ 'I used the sex recorded in the source table. Each person’s samples had a consistent value.'
+];
+let view=0;
+function pick(i){
+ const row=data[view][i],name=row[0];
+ all('#picks button').forEach((b,j)=>press(b,j===i));
+ const title=[name+' per person',name,name==='Never'?'Never smoked':name+' smokers',name][view];
+ put('plottitle',title);
+ get('tracks').innerHTML=units.map((u,k)=>{
+  const share=pct(row[k+1],totals[k]);
+  return '<div class="sharetrack"><div><b>'+u+'</b><span>'+fmt(row[k+1])+' of '+fmt(totals[k])+'</span><strong>'+share+'</strong></div><i aria-hidden="true"><em style="width:'+share+'"></em></i></div>';
+ }).join('');
+ const share=row[3]/totals[2], base=row[1]/totals[0], diff=100*(share-base);
+ put('pooled',pct(share));
+ put('diff',title+' · '+pct(base)+' of patients. The cell share is '+Math.abs(diff).toFixed(1)+' percentage points '+(diff>0?'higher.':'lower.'));
+ put('context',notes[view]);
+}
+function show(v){
+ view=v;topics.forEach((t,j)=>press(t,j===v));put('field',topics[v].textContent);
+ const picks=get('picks');picks.replaceChildren();
+ data[v].forEach(([name],j)=>{
+  const b=document.createElement('button');b.textContent=name;b.onclick=()=>pick(j);picks.appendChild(b);
+ });
+ put('tgroup',topics[v].textContent);
+ get('bodydata').innerHTML=data[v].map(([n,...a])=>'<tr><th scope="row">'+n+'</th>'+a.map(z=>'<td>'+fmt(z)+'</td>').join('')+'</tr>').join('');
+ pick(0);
+}
+topics.forEach((b,v)=>b.onclick=()=>show(v));
+get('gostage').onclick=()=>{show(1);get('explore').scrollIntoView();topics[1].focus({preventScroll:true})};
+get('savecsv').onclick=()=>{
+ const lines=[['Grouping','Category','Patients','Samples','Cells','Patients (%)','Samples (%)','Cells (%)']];
+ data.forEach((d,v)=>d.forEach(([name,...counts])=>lines.push([topics[v].textContent,name,...counts,...counts.map((n,k)=>(100*n/totals[k]).toFixed(2))])));
+ const blob=new Blob([lines.map(line=>line.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='GSE131907_group_counts.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500);
+};
+show(0);
+})();
+</script></body></html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Treatment Burden in Synthetic Lung Cancer Data | Sharath Kasula</title><meta name="description" content="I grouped 187,913 synthetic lung cancer records using a weighted treatment score. See how the rule shapes the differences between groups."><meta property="og:title" content="Treatment Burden in Synthetic Lung Cancer Data | Sharath Kasula"><meta property="og:description" content="I grouped 187,913 synthetic lung cancer records using a weighted treatment score. See how the rule shapes the differences between groups."><meta property="og:type" content="website"><meta property="og:image" content="https://sharath0899.github.io/social.jpg"><meta property="og:url" content="https://sharath0899.github.io/treatment.html"><link rel="canonical" href="https://sharath0899.github.io/treatment.html"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><style>:root{--sea:#20615d;--pale:#e8efea;--deep:#112b40;--accent:#f0d195;--lcd:#f1f1ea;--milk:#fffefa;--wire:#d0d6ce}
+.vopen{display:grid;grid-template-columns:1.07fr 1fr;gap:6.5%;align-items:center;padding:42px 0 65px}
+.vback{font-size:14px;border-bottom:1px solid #b49769;display:inline-block;line-height:1.9}
+.vstory .eyebrow{margin:36px 0 17px}
+.vstory h1{font-size:clamp(53px,5.55vw,85px);line-height:1.02;letter-spacing:-.05em}
+.vstory .vlead{font:clamp(22px,1.75vw,28px)/1.35 var(--serif);color:#775522;letter-spacing:-.012em;margin-top:24px}
+.vstory p+p{font-size:16px;line-height:1.65;max-width:58ch}.vstory .actions{gap:12px 24px}
+.chartfiles{margin-top:32px;padding:clamp(23px,2.85vw,44px);background:var(--deep);color:#fff}
+.chartfiles figcaption,.filekey,.vbar,.vpaneltop,.vflowhead,.vbandlabel,.vmore>div,.vchap>div,.vrefactions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chartfiles figcaption{text-transform:uppercase;color:var(--accent);font-size:11px;line-height:1.45;font-weight:600;letter-spacing:1.55px;padding-bottom:17px;border-bottom:1px solid #547083}
+.chartfiles figcaption span{color:#d5e2e8;font-weight:400;letter-spacing:.9px}
+nav.vchap{display:block;border-block:1px solid var(--line);padding:18px 0}.vchap>div{flex-wrap:wrap;gap:10px 24px}
+.vchap a{font-size:14px;color:#344d62}.vchap a:hover{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.vboardbg,.vtint{background:var(--lcd)}.vboard{padding:72px 0 60px;font-variant-numeric:tabular-nums}
+.vbar{align-items:flex-end;flex-wrap:wrap;gap:16px}.vbar h2,.vleft h2{margin-top:13px;line-height:1.04;letter-spacing:-.036em}
+.vlink{font-size:14px;color:var(--sea);text-decoration:underline;text-underline-offset:4px;font-weight:550}
+.vboard .method{margin:10px 0 0;border:0}.method summary,.vright summary{font:500 15px/1.45 Inter,Arial,sans-serif;color:var(--sea);padding:16px 0}
+.vsector{display:grid;grid-template-columns:31% minmax(0,1fr);gap:9%;padding:84px 0;align-items:start}
+.vleft h2{font-size:clamp(36px,3.25vw,53px)}.vleft aside{border-top:1px solid #baa27c;margin-top:32px;padding-top:20px}
+.vleft aside h3{font:600 14px/1.4 Inter,Arial,sans-serif;letter-spacing:0;margin:0 0 6px}.vleft aside p,.vref p,.vflow p{font-size:14px}
+.vleft aside p+h3{margin-top:18px}.vright p{max-width:78ch}
+.vright .vintro{font:clamp(23px,1.96vw,30px)/1.34 var(--serif);color:var(--ink);letter-spacing:-.014em;margin-bottom:20px}
+.vperiods{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin:32px 0}
+.vperiods>div{border-top:2px solid var(--sea);padding-top:15px}
+.vperiods>div:first-child{border-color:var(--gold)}.vperiods small{font-size:13px;color:var(--sea);font-weight:600}.vperiods>div:first-child small{color:var(--gold)}
+.vperiods strong{display:block;margin:10px 0;font:clamp(21px,1.95vw,29px)/1.14 var(--serif);letter-spacing:-.023em}
+.vperiods p{font-size:14px}.vright h3,.vflow figcaption{font:clamp(25px,2vw,31px)/1.18 var(--serif);letter-spacing:-.018em;color:var(--ink);margin:29px 0 12px}
+.vright button.vlink{margin-top:18px}.vright details{margin:28px 0 0}.vright details p{font-size:15px}.vnext{border-left:2px solid #b29059;padding-left:22px;margin-top:32px}.vref{border-top:1px solid var(--line);margin-top:38px;padding-top:30px}.vref h3{margin-top:16px;font-size:25px;line-height:1.23}
+.vrefactions{justify-content:flex-start;gap:15px 26px;flex-wrap:wrap;margin-top:24px}
+.vmore{border-block:1px solid var(--line)}.vmore>div{padding:35px 0;flex-wrap:wrap;gap:22px}.vmore a>span+span{display:block;margin-top:11px;font:26px/1.15 var(--serif)}
+@media(max-width:1100px){
+ .vopen{gap:5%;grid-template-columns:1.06fr 1fr}.chartfiles{padding:26px}.vstory h1{font-size:clamp(43px,5.5vw,61px)}.vstory .vlead{font-size:22px}.vstory p+p{font-size:15px}.vstory .actions{gap:14px}.vstory .textlink{font-size:13px}.vsector{gap:6%;grid-template-columns:32% minmax(0,1fr)}
+ .vswitch button{padding:10px 5px}.vpanebody{grid-template-columns:1.3fr 1fr}
+}
+@media(max-width:900px){
+ .vopen{gap:4%}.chartfiles{padding:22px}.vstory .eyebrow{font-size:10px;letter-spacing:1.15px}.vstory .vlead{font-size:21px}.vstory h1{font-size:clamp(40px,5.35vw,50px)}.vstory .btn{font-size:13px;padding:10px}
+ .vswitch button,.filekey span{font-size:12px}.vchap a{font-size:13px}.vchap>div{gap:10px 15px}.vsector{display:block;padding:55px 0}.vleft{margin-bottom:24px}.vleft aside{border:none;margin-top:16px;padding:0}.vleft aside p{max-width:60ch}.vleft h2{font-size:40px}
+ .vboard{padding:52px 0 35px}.vpaneltop,.vsource{padding:16px 20px}.vtopics{gap:12px 17px}.vtopics button{font-size:14px}.vchoices button{font-size:13px;padding:10px}.vunit button{font-size:13px;padding:8px}.vpanebody{grid-template-columns:1.18fr 1fr}.vfocus,.vplot{padding:22px}
+}
+@media(max-width:740px){
+ .vopen{display:block;padding:27px 0 40px}.vstory .eyebrow{margin:26px 0 12px}.vstory h1{font-size:clamp(42px,11.9vw,68px)}.vstory .vlead{margin-top:20px;font-size:22px}.vstory .actions{margin-top:23px;gap:12px 18px}.vstory .btn{padding:12px}
+ .chartfiles{margin:28px 0 0;padding:23px}.filestatus{margin:15px 0}.filestatus p{font-size:14px}.filestatus>div{font-size:31px}
+ .filematrix{gap:10px 3%;margin:19px 0 16px}.vchap>div{display:grid;grid-template-columns:auto auto;gap:9px 13px}.vchap a{padding:0}.vchap a:nth-child(even){text-align:right}
+ .vbar{gap:11px}.vbar h2{font-size:clamp(35px,9.1vw,46px)}.vboard{padding:40px 0 24px}.vtopics{margin-top:18px;gap:6px 16px;border:0;justify-content:flex-start}
+ .vtopics button{border-bottom-width:2px;font-size:14px;padding:8px 0}.vpanel{margin-top:17px}.vpaneltop{align-items:flex-start;padding:16px;gap:13px}.vchoices{gap:7px}.vchoices button{padding:8px 9px}.vunit button{padding:7px 12px;font-size:12px}
+ .vpanebody,.vtables{display:block}.vplot,.vfocus{padding:21px 17px}.vfocus{border-left:0;border-top:1px solid var(--wire)}.vfocus p{font-size:14px;margin-top:14px;padding-top:11px}
+ .vfrac{font-size:25px;margin:3px 0}.vfd{font-size:14px}.vsource{display:grid;padding:15px 17px;gap:5px}
+ .vplot h3{font-size:25px}.vrow{font-size:14px;padding:9px 9px 12px}.method summary,.vright summary{font-size:14px}.method table{font-size:13px}
+ .vsector{padding:46px 0}.vleft h2{font-size:37px}.vright p{font-size:15px}.vright .vintro{font-size:23px}.vperiods{margin:24px 0}.vflow{padding:18px;margin:24px 0}.vperiods p,.vref p,.vflow p{font-size:14px}.vnext{padding-left:17px}.vref h3{font-size:23px}.vmore a>span+span{font-size:23px}.vflowhead,.vbandlabel{font-size:12px}
+}
+@media(max-width:520px){.vperiods{display:block}.vperiods>div+div{margin-top:24px}.vperiods strong{font-size:26px}}
+@media(max-width:380px){.vstory h1{font-size:38px}.vstory .vlead{font-size:21px}.eyebrow:before{width:23px}.vstory .actions{gap:10px}.vstory .btn{font-size:12px;padding:10px;gap:7px}.vstory .textlink{font-size:12px}.chartfiles{padding:18px 15px}.chartfiles figcaption{font-size:10px}.filekey span{font-size:11px}.filekey{gap:10px}.vswitch button{font-size:11px}.vchap a{font-size:12px}.vleft h2{font-size:32px}.vboard h2{font-size:32px}.vflow{padding:15px}.vflowhead,.vbandlabel{font-size:11px}.vrow{font-size:13px}.vtopics button{font-size:13px}.vtopics{gap:6px 11px}.method td,.method th{font-size:11px}.vref .eyebrow{font-size:10px;letter-spacing:1.3px}}
+@media print{header,footer,.vchap,.vmore,.vback,.actions,.vlink,.vswitch,.vtopics,.vpaneltop,.method{display:none}*{print-color-adjust:exact}.vopen,.vsector{display:block;padding:24px 0}.chartfiles,.vpanel,.vflow,.vperiods{break-inside:avoid}}
+
+.keep{white-space:nowrap}.vstory h1{font-size:clamp(45px,4.85vw,69px);text-wrap:pretty;line-height:1.05}
+.chartfiles{font-variant-numeric:tabular-nums}.chartfiles p{color:#d9e6eb;font-size:14px;line-height:1.56}
+.bigfigure,.ends,.cap,.sharetrack>div,.groups,.statrange,.barlabels,.sglegend,.minihead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.bigfigure{margin:24px 0 12px;color:#c6dade;font-size:15px;gap:8px 15px}
+.bigfigure b,.ends span,.observation strong{font:400 clamp(42px,4.3vw,70px)/1.08 var(--serif);color:white;letter-spacing:-.034em}
+.ends,.statrange,.barlabels,.minihead{justify-content:space-between}.ends span{font-size:25px;letter-spacing:-.015em}
+.ends span:last-child{text-align:right}.ends small{display:block;color:#c6dade;font:12px/1.6 Inter,sans-serif;letter-spacing:.01em;margin-top:3px}
+.sticks{height:clamp(145px,13vw,210px);display:flex;align-items:flex-end;gap:.46%;margin:22px 0 12px;position:relative;border-bottom:1px solid #8298a5}
+.sticks i{flex:1;background:#85c6bb}.sticks i:first-child,.sticks i:last-of-type{background:var(--accent)}
+.midline{position:absolute;bottom:58.13333%;width:100%;border-bottom:2px dashed var(--accent);filter:drop-shadow(0 1px 1px #163248)}
+.cap{border-top:1px solid #506879;padding-top:18px;margin-top:22px}
+.subtitle{margin:17px 0 28px;max-width:77ch}.choices,#picks{display:flex;flex-wrap:wrap;gap:6px 24px}
+.choices button{font-size:15px;line-height:1.35;padding:9px 0 13px;border-bottom:3px solid transparent;color:#415061}
+.choices button[aria-pressed=true],.choices button:hover{color:var(--sea);border-color:var(--sea)}
+.choices button[aria-pressed=true]{font-weight:620}
+.pane{background:var(--milk);border:1px solid var(--wire)}
+.groups{align-items:center;padding:17px 30px;border-bottom:1px solid var(--wire);gap:14px 22px}
+.groups>span,.kicker,.sglegend{font-size:12px;font-weight:600;color:#485965}
+#picks{gap:8px}#picks button{border:1px solid #aec1be;font-size:14px;padding:7px 15px;min-height:38px}
+#picks button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}
+#picks button:hover{box-shadow:0 0 0 1px var(--sea)}
+.split{display:grid;grid-template-columns:1.78fr 1fr}
+.plot,.observation{padding:clamp(26px,3.1vw,48px)}.plot h3{margin-bottom:26px;font-size:clamp(26px,2.25vw,34px)}
+.sharetrack{font-size:15px}.sharetrack+.sharetrack{margin-top:24px}.sharetrack div{justify-content:space-between}
+.sharetrack b,.sharetrack strong{font-weight:580}.sharetrack span{margin-left:auto;font-size:14px;color:var(--muted)}.sharetrack strong{min-width:4em;text-align:right}
+.sharetrack i,.sharetrack em,.comparison i,.comparison b{display:block;background:#e3eae6}
+.sharetrack i{margin-top:6px;height:15px}.sharetrack em,.comparison b{height:100%;background:var(--sea)}
+.sharetrack:nth-child(2) em{background:#a2793e}.sharetrack:nth-child(3) em{background:#183d57}
+.observation{background:var(--pale);border-left:1px solid var(--wire)}.observation strong{display:block;color:var(--sea);margin:8px 0 14px}
+.observation p{font-size:16px;color:var(--ink);line-height:1.54}.observation p+p{border-top:1px solid #bccdc6;font-size:14px;color:var(--muted);padding-top:14px}
+.kicker{letter-spacing:1.44px;color:var(--sea);text-transform:uppercase;font-size:11px}
+.legend,.vright p.note{font-size:13px;color:var(--muted);line-height:1.6}.legend{padding:14px 30px;border-top:1px solid var(--wire)}
+table.numbers{font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:15px;margin:0 0 15px}
+.numbers td,.numbers th{padding:11px 12px;text-align:right;border-bottom:1px solid #cdd5ce;line-height:1.5;font-weight:400;color:var(--ink);font-size:inherit}
+.numbers th:first-child{text-align:left;padding-left:0}.numbers td:last-child,.numbers th:last-child{padding-right:0}
+.numbers thead th{font-size:13px;color:var(--sea);border-color:#99afa5;font-weight:600}.numbers tfoot>* *{font-weight:620}
+.grad caption{text-align:left;margin:32px 0 10px;font:25px/1.2 var(--serif);letter-spacing:-.02em}
+.vlink:hover{color:#583e15}.vmore a span+span{max-width:28ch}.vstory .eyebrow{letter-spacing:1.34px}
+@media(max-width:1050px){.vstory h1{font-size:clamp(36px,4.85vw,51px)}.split{grid-template-columns:1.5fr 1fr}.bigfigure{font-size:14px}.chartfiles{margin-top:12px}.vstory .eyebrow{font-size:10px;letter-spacing:1.02px}.vstory h1 .keep{white-space:normal}.plot,.observation{padding:24px}}
+@media(max-width:900px){.split{grid-template-columns:1.4fr 1fr}.vstory .eyebrow:before{width:21px}.plot,.observation{padding:22px}.sharetrack,.sharetrack span{font-size:13px}.sharetrack div{gap:6px}.chartfiles p,.observation p+p{font-size:13px}.observation p{font-size:15px}.choices{gap:8px 16px}.choices button{font-size:14px}.vstory .actions{gap:10px 15px}.groups{padding:16px 21px}.legend{padding:12px 21px}}
+@media(max-width:740px){.vstory h1{font-size:clamp(39px,9.8vw,56px);max-width:17ch}.chartfiles{margin-top:32px}.vstory h1 .keep{white-space:nowrap}.sticks{height:150px}.bigfigure b{font-size:46px}.split{display:block}.observation{border-left:0;border-top:1px solid var(--wire)}.observation strong{font-size:40px}.choices{gap:4px 14px;margin:0 0 16px}.choices button{padding:6px 0;border-bottom-width:2px}.groups{display:block}.groups>span{display:block;margin-bottom:10px}.plot h3{margin-bottom:20px}.sharetrack+.sharetrack{margin-top:18px}table.numbers{font-size:13px}.numbers th,.numbers td{padding:10px 4px}.numbers thead th{font-size:12px}.subtitle{font-size:15px;margin:14px 0 18px}.grad caption{font-size:22px}.vboard .method{margin:7px 0 0}.vchap a{font-size:12px}.vrefactions{gap:12px 20px}#picks button{padding:6px 10px;font-size:13px}}
+@media(max-width:410px){.vstory h1{font-size:clamp(34px,10.2vw,41px)}.vstory .eyebrow{letter-spacing:.86px;font-size:9px}.chartfiles figcaption{letter-spacing:.84px}.bigfigure{margin:18px 0 0}.bigfigure b{font-size:38px}.ends span{font-size:21px}.plot,.observation,.groups,.legend{padding:16px}.choices button{font-size:13px}.sharetrack span{font-size:12px}.sharetrack strong{min-width:auto}#picks{gap:5px}#picks button{font-size:12px;padding:7px 8px}.vchap>div{gap:8px}.vchap a{font-size:11px}.numbers td,.numbers th,.numbers thead th{font-size:11px;padding:9px 3px}.kicker{font-size:10px}.plot h3{font-size:23px}.legend{font-size:12px}}
+@media(max-width:540px){#explore .choices{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 15px}#explore .choices button{text-align:left;min-height:38px;font-size:13px}.sharetrack span{margin-left:0}.sharetrack div{gap:5px}}
+
+.distribution{display:grid;grid-template-columns:55% 1fr;align-items:center;gap:9%;margin:36px 0}
+.donut{border-radius:50%;aspect-ratio:1;background:conic-gradient(var(--accent) 0 25.14514696%,#6db5ad 25.14514696%);display:grid;place-items:center}
+.donut>div{background:var(--deep);border-radius:50%;width:78%;height:78%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut span,.twostats small{color:#d4e5e7;font-size:13px;line-height:1.5}
+.donut strong,.twostats b{font:clamp(42px,4.2vw,70px)/1.07 var(--serif);letter-spacing:-.04em}
+.twostats b{display:block;font-size:clamp(35px,3.1vw,51px);margin:7px 0 3px}.twostats span{color:var(--accent);font-size:14px;font-weight:550}
+.twostats>div+div{margin-top:24px;padding-top:16px;border-top:1px solid #536774}.twostats>div+div span{color:#92d6cb}
+.sglegend{padding:18px 30px;border-bottom:1px solid var(--wire);gap:10px 26px;font-size:14px;font-weight:500}
+.sglegend span:before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;background:#896328}.sglegend span+span:before{background:var(--sea)}
+.tlab{font-size:14px;font-weight:600;margin-bottom:6px}.pairedset+.pairedset{margin-top:19px}.pairbar{display:grid;grid-template-columns:76px 1fr 54px;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.pairbar strong{text-align:right;color:var(--ink);font-weight:550}.pairbar i{height:11px;background:#e7ebe6}.pairbar b{display:block;height:100%;background:#896328}.pairbar+.pairbar b{background:var(--sea)}
+.pairbar+.pairbar{margin-top:5px}.logic{background:var(--milk);border:1px solid var(--wire);padding:28px;margin-top:28px}
+.logic p{font-size:14px;margin:8px 0 16px}.logic label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:15px;padding:10px 0}
+.logic input{margin:3px 0 0;width:19px;height:19px;accent-color:var(--sea);flex:none}
+.verdict{border-top:1px solid var(--wire);padding-top:18px;margin-top:12px}.verdict b{font:28px var(--serif);color:var(--sea)}.verdict p{margin:4px 0 0}
+.vright code{font-size:.9em;overflow-wrap:anywhere;color:var(--ink)}
+@media(max-width:1100px){.distribution{gap:6%}.donut strong{font-size:4.1vw}.twostats b{font-size:3.1vw}.twostats span,.twostats small,.donut span{font-size:12px}.sglegend{padding:15px 22px}}
+@media(max-width:900px){.twostats b{font-size:3vw}.twostats small{font-size:11px}.twostats>div+div{margin-top:15px;padding-top:12px}.distribution{margin:26px 0}}
+@media(max-width:740px){.donut strong{font-size:8vw}.twostats b{font-size:6.5vw}.twostats span,.sglegend{font-size:13px}.twostats small{font-size:12px}.logic{padding:20px}.logic label{font-size:14px}}
+@media(max-width:460px){.twostats small{display:none}.distribution{grid-template-columns:54% 1fr}.donut span{font-size:11px}.sglegend{gap:6px 14px;padding:14px 16px;font-size:11px}.sglegend span:before{width:9px;height:9px;margin-right:5px}.pairbar{grid-template-columns:66px 1fr 45px;gap:6px;font-size:12px}.twostats b{font-size:7vw}.twostats span{font-size:12px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Treatment Burden in Synthetic Lung Cancer Data", "description": "I grouped 187,913 synthetic lung cancer records using a weighted treatment score. See how the rule shapes the differences between groups.", "creator": {"@type": "Person", "name": "Sharath Kasula"}}</script></head><body><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="index.html" class="brand"><span class="mark" aria-hidden="true">S<i>K</i></span>Sharath Kasula</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="software.html">Software</a><a href="publications.html">Publications</a><a href="others.html">Others</a><a href="contact.html" class="contact">Get in touch <span class="arrow">↗</span></a></nav></div></header><main id="main" tabindex="-1">
+<div class="wrap vopen">
+ <div class="vstory">
+  <a class="vback" href="projects.html">← &nbsp; All projects</a>
+  <div class="eyebrow">LungCanC2024 &nbsp; / &nbsp; Exploratory analysis</div>
+  <h1>Treatment Burden in Synthetic Lung Cancer Data</h1>
+  <p class="vlead">How much of the difference between two groups comes from the rule I used to create them?</p>
+  <p>I combined four treatment indicators into a score and used it to group 187,913 synthetic records. The rule required a minimum score in one group, so I looked at how that choice shaped the comparison.</p>
+  <div class="actions"><a class="btn" href="#explore">Compare groups <span aria-hidden="true">↓</span></a><a class="textlink" href="Synthetic_Treatment_Burden.pdf" download="Synthetic_Treatment_Burden.pdf">Research note PDF ↓</a></div>
+ </div>
+ <figure class="chartfiles">
+  <figcaption>Rule results <span>Synthetic records</span></figcaption>
+  <div class="distribution">
+   <div class="donut" aria-hidden="true"><div><strong>25.1%</strong><span>flagged</span></div></div>
+   <div class="twostats"><div><span>Flagged</span><b>47,251</b><small>25.1% of records</small></div><div><span>Unflagged</span><b>140,662</b><small>74.9% of records</small></div></div>
+  </div>
+  <p class="cap">A flag means the record met the conditions I set. I didn’t use a later treatment change or a patient outcome to assign it.</p>
+ </figure>
+</div>
+<nav class="vchap" aria-label="Project sections"><div class="wrap">
+ <a href="#explore">Compare groups</a><a href="#rule">01 &nbsp; The rule</a><a href="#checks">02 &nbsp; Data checks</a><a href="#lessons">03 &nbsp; What I learnt</a>
+</div></nav>
+<section class="vboardbg" id="explore" tabindex="-1" aria-labelledby="boardname">
+ <div class="wrap vboard">
+  <div class="vbar"><div><div class="eyebrow">Saved notebook results</div><h2 id="boardname">What did the two groups look like?</h2></div></div>
+  <p class="subtitle">Compare the percentage of records listing each therapy, the average number of therapy types, or the average treatment score. A record can list more than one therapy.</p>
+  <div class="choices" role="group" aria-label="Measure"><button data-v="0" aria-pressed="true">Therapy use</button><button data-v="1" aria-pressed="false">Therapy count</button><button data-v="2" aria-pressed="false">Treatment score</button><button data-v="3" aria-pressed="false">Stage III or IV</button></div>
+  <div class="pane">
+   <div class="sglegend"><span>Flagged · 47,251</span><span>Unflagged · 140,662</span></div>
+   <div class="split">
+    <div class="plot"><h3 id="plottitle">Share of records listing each therapy</h3><div id="paired"></div></div>
+    <div class="observation" aria-live="polite" aria-atomic="true"><span class="kicker" id="metric">Chemotherapy</span><strong id="pooled">77.5%</strong><p id="diff"></p><p id="context"></p></div>
+   </div>
+   <div class="legend" id="range">Each bar shows the share of records within its own group, from 0 to 100%.</div>
+  </div>
+  <details class="method"><summary>View the saved group summary</summary><table class="numbers"><thead><tr><th scope="col">Measure</th><th scope="col">Flagged</th><th scope="col">Unflagged</th></tr></thead><tbody id="bodydata"></tbody></table></details>
+  <noscript><p>Open the research note PDF for these comparisons, or enable JavaScript to use the chart.</p></noscript>
+ </div>
+</section>
+<section class="wrap vsector" id="rule">
+ <div class="vleft"><div class="eyebrow">01 &nbsp; / &nbsp; The rule</div><h2>How I grouped the records</h2>
+ <aside><h3>Tools</h3><p>Python, pandas, NumPy and Matplotlib</p><h3>Scope</h3><p>An exploratory exercise using synthetic data. The weights were choices I made for this notebook.</p></aside></div>
+ <div class="vright">
+  <p class="vintro">Counting therapies gave every treatment the same weight. I wanted to see what would change if I assigned different weights.</p>
+  <div class="vperiods"><div><small>Simple count</small><strong>0 to 4 types</strong><p>I counted chemotherapy, radiation, immunotherapy and targeted therapy once each when present.</p></div><div><small>Weighted score</small><strong>0 to 7 points</strong><p>I gave radiation one point and each of the other three therapies two points.</p></div></div>
+  <p>I also combined nodule size, PET SUVmax, tumour mutational burden and PD-L1 expression. I replaced missing values with each variable’s median, standardised the four variables, then averaged their z-scores.</p>
+  <h3>Which records qualified?</h3>
+  <p>I required a treatment score of at least three. The record also had to show stage III or IV, a combined feature score at or above the 75th percentile, or both.</p>
+  <div class="logic">
+   <div class="kicker">Try the rule on an example</div>
+   <p>Change a condition to see which part of the rule matters. The example leaves the saved results unchanged.</p>
+   <label><input type="checkbox" id="weight" checked> Treatment score of 3 or more</label>
+   <label><input type="checkbox" id="features"> Combined score at or above the 75th percentile</label>
+   <label><input type="checkbox" id="stage" checked> Tumour stage III or IV</label>
+   <div class="verdict" aria-live="polite" aria-atomic="true"><b id="status">Flagged</b><p id="why">The treatment score meets the minimum and the stage condition is met.</p></div>
+  </div>
+  <details><summary>How I set the cut-offs</summary><p>Both thresholds came from the 75th percentile of the filtered data. The treatment score threshold was 3. The combined feature threshold was about 0.290. Several records can share the same score, so a percentile cut-off needn’t select exactly one quarter of the records.</p></details>
+ </div>
+</section>
+<div class="vtint"><section class="wrap vsector" id="checks">
+ <div class="vleft"><div class="eyebrow">02 &nbsp; / &nbsp; Data checks</div><h2>Which rows did I keep?</h2></div>
+ <div class="vright">
+  <p class="vintro">Filtering on the cancer indicator alone left contradictory labels in the data.</p>
+  <p>I kept records where <code>cancer_presence</code> equalled 1. The notebook preview still showed “No Cancer” in some subtype or stage fields. The rule used <code>tumor_stage</code>, while the preview included a separate <code>cancer_stage</code> field. I’d check those fields against the data dictionary before using either one to define a study group.</p>
+  <p>This exercise used the full filtered set of 187,913 records. My survival capstone used additional eligibility checks, so the two analyses have different denominators.</p>
+  <h3>What I could verify</h3>
+  <p>The charting code used manually entered values. I checked them against the notebook’s saved group summary. They matched at the reported precision. I didn’t have the original CSV to rerun the analysis.</p>
+ </div>
+</section></div>
+<section class="wrap vsector" id="lessons">
+ <div class="vleft"><div class="eyebrow">03 &nbsp; / &nbsp; What I learnt</div><h2>The difference was partly built in</h2></div>
+ <div class="vright">
+  <p class="vintro">Every flagged record had to score at least three points. A higher average in that group was therefore unsurprising.</p>
+  <p>In my original notebook I called the groups “high risk” and “low risk”. I now use “flagged” and “unflagged” because I never tested the rule against a later outcome. These numbers alone cannot show a gap in care or predict a change in treatment.</p>
+  <div class="vnext"><p>To test a question about future treatment, I’d first define a later event, check the order of dates and use only information available before that event.</p></div>
+  <div class="vref"><div class="eyebrow">Original notebook</div><h3>Visualizing a Hidden Gap in Lung Cancer Care with Health Data Science</h3><p>Source for the charts and tables on this page · LungCanC2024 synthetic data, saved Python outputs.</p><div class="vrefactions"><a class="textlink" href="Synthetic_Treatment_Burden.pdf" download="Synthetic_Treatment_Burden.pdf">Research note PDF ↓</a></div></div>
+ </div>
+</section>
+<div class="vmore"><div class="wrap"><a href="projects.html" class="vback">← &nbsp; All projects</a><a href="lung.html"><span class="tag">Separate project &nbsp; ↗</span><span>Lung cancer survival capstone</span></a></div></div>
+</main>
+<footer><div class="wrap foot"><a href="index.html">© 2026 Sharath Kasula</a><a href="about.html#timeline">Education &amp; Experience</a><a href="skills.html">Skills &amp; Certifications</a><a href="about.html#beyond">Beyond Research</a><a href="contact.html">Contact ↗</a></div></footer><script>(()=>{
+'use strict';
+const get=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s)),press=(el,val)=>el.setAttribute('aria-pressed',String(val));
+const nav=get('nav'),menu=document.querySelector('.menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',String(nav.classList.toggle('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu.click();menu.focus()}});
+const fmt=n=>n.toLocaleString('en-US'),pct=(x,n=1)=>(100*x/n).toFixed(1)+'%',put=(id,v)=>{get(id).textContent=v};
+const saved=[[140662.0, 1.35, 0.794, 0.341, 0.124, 0.09, 0.239, 0.633, 3.918, 7.836, 4.89], [47251.0, 3.754, 2.216, 0.775, 0.432, 0.332, 0.678, 0.903, 4.272, 8.562, 5.307]];
+const names=['Records','Mean treatment score','Mean therapy count','Chemotherapy','Immunotherapy','Targeted therapy','Radiation','Stage III or IV','Mean PET SUVmax','Mean nodule size (mm)','Mean tumour mutational burden'];
+const charts=[
+ [[3,6,4,5],1,'Share of records listing each therapy','This was the share of flagged records listing chemotherapy. The unflagged share was 34.1%.','All four therapies contributed to the score. A record can appear in several categories.','Each bar shows the share of records within its own group, from 0 to 100%.'],
+ [[2],4,'Average therapy types per record','Flagged records averaged 2.216 therapy types. Unflagged records averaged 0.794.','The maximum score for a single therapy was two, so a record needed at least two therapy types to reach three points.','The scale runs from 0 to 4 therapy types. Each type counts once.'],
+ [[1],7,'Average treatment score','This was the average for flagged records. Unflagged records averaged 1.350 points.','The three-point minimum was part of the rule. A record could still be unflagged above that minimum if neither of the other conditions applied.','The scale runs from 0 to 7 points. The treatment score contributes to the flag.'],
+ [[7],1,'Share with tumour stage III or IV','This was the share of flagged records meeting the stage condition. The unflagged share was 63.3%.','A record could qualify through the combined feature score even if it did not meet the stage condition.','Each bar runs from 0 to 100% of its group. The notebook used the tumour stage field.']
+];
+const display=(d,i)=>i===0?fmt(d[i]):i>=3&&i<=7?pct(d[i]):d[i].toFixed(3);
+const titles=['Unflagged','Flagged'];
+get('bodydata').innerHTML=names.map((n,i)=>'<tr><th scope="row">'+n+'</th><td>'+display(saved[1],i)+'</td><td>'+display(saved[0],i)+'</td></tr>').join('');
+function show(k){
+ const [indices,max,title,what,note,scale]=charts[k];
+ all('[data-v]').forEach((b,j)=>press(b,j===k));
+ put('plottitle',title);
+ const metric=indices[0];
+ put('metric',names[metric]);put('pooled',display(saved[1],metric));put('diff',what);put('context',note);put('range',scale);
+ get('paired').innerHTML=indices.map(i=>'<div class="pairedset">'+(indices.length>1?'<div class="tlab">'+names[i]+'</div>':'')+
+ [1,0].map(t=>'<div class="pairbar"><span>'+titles[t]+'</span><i aria-hidden="true"><b style="width:'+pct(saved[t][i],max)+'"></b></i><strong>'+display(saved[t],i)+'</strong></div>').join('')+'</div>').join('');
+}
+all('[data-v]').forEach((b,j)=>b.onclick=()=>show(j));
+function toggle(){
+ const [w,f,s]=['weight','features','stage'].map(id=>get(id).checked);
+ const flag=w&&(f||s);put('status',flag?'Flagged':'Unflagged');
+ const words=!w?'A score below three fails the first condition, regardless of the other two.':
+ !f&&!s?'The treatment score qualifies, but the example also needs the feature or stage condition.':
+ f&&s?'The treatment score qualifies and both additional conditions are met.':
+ 'The treatment score qualifies. The '+(s?'stage':'feature')+' condition is enough to complete the rule.';
+ put('why',words);
+}
+all('.logic input').forEach(b=>b.onchange=toggle);
+show(0);toggle();
+})();
+</script></body></html>

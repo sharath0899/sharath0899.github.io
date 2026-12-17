@@ -1,0 +1,197 @@
+---
+title: "Understanding Diabetes Risk: The Role of Diet and Lifestyle"
+subtitle: "Checking the tables and model summaries from a group project"
+author: "Sharath Kasula · Saint Louis University · Group 3"
+date: "May 2024 coursework · December 2026 portfolio review"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    self_contained: true
+---
+
+I worked on the data analysis for this group project. I revisited two questions. How often was diabetes recorded in each diet group? How did the errors change when we added three variables to a logistic regression?
+
+**Scope.** The outcome is the recorded diagnosis, with 309 yes and 98 no labels. I used our 52-slide presentation, *Understanding Diabetes Risk*, and the written results in `Diabetes_Diagnosis.Rmd`. The source CSV was unavailable for this review. I can check the arithmetic from the summaries. I cannot verify individual records, refit the models or estimate performance on new data.
+
+**Run the checks.** Run the chunks in order using base R and its standard packages. All inputs are below. Slide numbers refer to PDF pages. Line numbers refer to the original group R Markdown file.
+
+## 1. Start with the denominator
+
+I transcribed the diet and family history counts from slides 28 and 27. I kept the category labels from the slides. Each row is a subgroup and each column is a diagnosis label.
+
+```{r direct-tables}
+totals <- c(Yes = 309L, No = 98L)
+n <- sum(totals)
+diet <- rbind(Poor = c(Yes = 219, No = 13),
+              Healthy = c(Yes = 90, No = 85))
+family <- rbind(Present = c(Yes = 261, No = 27),
+                Absent = c(Yes = 48, No = 71))
+stopifnot(n == 407, all(colSums(diet) == totals),
+          all(colSums(family) == totals))
+print(addmargins(diet))
+print(addmargins(family))
+
+within_diet <- 100 * diet[, "Yes"] / rowSums(diet)
+gap <- unname(within_diet["Poor"] - within_diet["Healthy"])
+among_diagnosed <- 100 * diet["Poor", "Yes"] / totals[["Yes"]]
+print(round(within_diet, 1))
+cat(sprintf("Difference in percentage points    %.1f\n", gap))
+cat(sprintf("Poor diet among diagnosed records  %.1f%%\n", among_diagnosed))
+```
+
+The same 219 records appear in two fractions. In the poor diet group, 219 of 232 (94.4%) had a diagnosis. Among all diagnosed records, 219 of 309 (70.9%) were in the poor diet group. For the first question, the comparison is **94.4% versus 51.4%** (90 of 175), a gap of **43.0 percentage points**. The groups differ in other ways, so this gap alone cannot tell us what caused the diagnoses.
+
+## 2. Recover counts from rounded percentages
+
+For exercise, gender and smoking, the written results give percentages **within each diagnosis column** (lines 1393–1422). I tried every possible integer and kept the count only if exactly one value rounded to the printed percentage. I checked the second row independently and matched the group sizes on slide 5. These are separate tables for the same 407 records. They cannot identify combinations such as diet and smoking for one person.
+
+```{r rounded-counts}
+unique_count <- function(total, reported, scale = 100, digits = 1L) {
+  candidates <- 0:total
+  matches <- candidates[round(scale * candidates / total, digits) == reported]
+  stopifnot(length(matches) == 1L)
+  matches[[1]]
+}
+recover <- function(percent, expected) {
+  counts <- percent
+  for (j in colnames(percent)) {
+    counts[, j] <- vapply(percent[, j], function(p) {
+      unique_count(totals[[j]], p)
+    }, integer(1))
+  }
+  stopifnot(all(rowSums(counts) == expected), all(colSums(counts) == totals))
+  counts
+}
+exercise <- recover(rbind(No = c(Yes = 82.5, No = 45.9),
+                          Regular = c(Yes = 17.5, No = 54.1)), c(300, 107))
+gender <- recover(rbind(Male = c(Yes = 73.1, No = 34.7),
+                        Female = c(Yes = 26.9, No = 65.3)), c(260, 147))
+smoking <- recover(rbind(Yes = c(Yes = 91.6, No = 29.6),
+                         No = c(Yes = 8.4, No = 70.4)), c(312, 95))
+tables <- list(Diet = diet, Family = family, Exercise = exercise,
+               Gender = gender, Smoking = smoking)
+summary_rows <- do.call(rbind, lapply(names(tables), function(key) {
+  x <- tables[[key]]
+  data.frame(Factor = key, Group = rownames(x), Diagnosed = x[, "Yes"],
+             Total = rowSums(x), Percent = round(100 * x[, "Yes"] / rowSums(x), 1))
+}))
+print(summary_rows, row.names = FALSE)
+```
+
+```{r group-plot, fig.width=8.4, fig.height=4.5, fig.alt="Diagnosis shares for the two categories of each factor, with a reference line at 75.9 percent."}
+shares <- vapply(tables, function(x) unname(100 * x[, "Yes"] / rowSums(x)),
+                 numeric(2))
+y <- rev(seq_along(tables))
+par(mar = c(4.2, 5.5, 1, 1.3))
+plot(0, 0, type = "n", xlim = c(0, 100), ylim = c(0.5, 5.5),
+     xlab = "Records with a diabetes diagnosis (%)", ylab = "",
+     axes = FALSE, xaxs = "i")
+axis(1, at = seq(0, 100, by = 20))
+axis(2, at = y, labels = names(tables), las = 1, tick = FALSE, cex.axis = .8)
+abline(v = 100 * totals[["Yes"]] / n, lty = 3, col = "#75848A")
+segments(shares[1, ], y, shares[2, ], y, lwd = 2, col = "#BCCDC9")
+for (i in 1:2) {
+  colour <- c("#165F59", "#824C1B")[i]
+  points(shares[i, ], y, pch = 19, cex = 1.3, col = colour)
+  labels <- vapply(tables, function(x) rownames(x)[i], character(1))
+  text(shares[i, ], y, labels, pos = if (i == 1) 1 else 3,
+       col = colour, cex = .8, offset = .45)
+}
+```
+
+The dotted line marks the sample average of 75.9%. For exercise, “No” means no regular exercise. The family categories refer to family history of diabetes.
+
+## 3. Check the association tests
+
+I matched the four Yates-corrected chi-square statistics on slides 22–25. The effect sizes on slides 29–32 use the corrected statistic too. For clarity I show both versions of the diet test. Smoking appears in the descriptive table above, outside the four tests on those slides.
+
+```{r association-tests}
+reported <- c(Gender = 46.011, Diet = 98.409, Exercise = 49.577, Family = 113.76)
+digits <- c(3L, 3L, 3L, 2L)
+tests <- lapply(tables[names(reported)], chisq.test, correct = TRUE)
+x2 <- vapply(tests, function(x) unname(x$statistic), numeric(1))
+p <- vapply(tests, function(x) x$p.value, numeric(1))
+v <- sqrt(x2 / n)
+stopifnot(all(round(x2, digits) == reported),
+          all(vapply(tests, function(x) x$parameter == 1, logical(1))),
+          all(round(v, 7) == c(.3362261, .4917221, .3490149, .5286776)))
+print(data.frame(Chi_square = round(x2, 4), P = signif(p, 4),
+                 V_as_reported = round(v, 4)))
+print(chisq.test(diet, correct = FALSE)$statistic)
+```
+
+For diet, 98.409 includes the continuity correction and 100.746 omits it. Both use the same counts. The exercise test gives approximately $1.91 \times 10^{-12}$, correcting the exponent in line 663. Each table has one degree of freedom.
+
+## 4. Check the fasting blood sugar comparisons
+
+The Welch test on slide 16 prints the difference as no diagnosis minus diagnosis. I reversed its sign and the interval endpoints to show the diagnosed group first. The Tukey output on slide 34 answers a different question about diet within each family history group. These are reported contrasts in mg/dL.
+
+```{r glucose}
+means <- c(Yes = 124.91586, No = 78.83673)
+yes_minus_no <- unname(means["Yes"] - means["No"])
+welch_ci <- -rev(c(-50.28922, -41.86902))
+contrasts <- rbind(
+  "Diagnosis yes minus no" = c(yes_minus_no, welch_ci),
+  "Poor minus healthy, history absent" = c(18.200579, 2.551184, 33.84997),
+  "Poor minus healthy, history present" = c(41.135567, 31.924543, 50.34659)
+)
+colnames(contrasts) <- c("Difference", "Lower_95", "Upper_95")
+print(round(contrasts, 2))
+# 57.332394 compares Poor:Yes with Healthy:No. Subtract the change in
+# family history within Healthy to get Poor:Yes minus Healthy:Yes.
+stopifnot(abs(57.332394 - 16.196827 - contrasts[3, 1]) < 1e-5)
+print(round(contrasts[3, 1] - contrasts[2, 1], 2))
+```
+
+The mean fasting blood sugar difference between diet groups was 18.20 mg/dL without family history and 41.14 mg/dL with family history. The original narrative at line 883 used a contrast that changed **both** factors. I used the rows that hold family history fixed.
+
+The two-way ANOVA on slide 33 reports an interaction of $F(1,403)=10.62$ with $p=0.00122$. The original caption overstated its significance. The residual plots and Levene test raised concerns about normality and unequal variance (slides 35–36). I treat these comparisons as exploratory. The analysis of ranked fasting blood sugar on slide 37 also showed an interaction ($p=0.00541$). Its outcome was fasting blood sugar rank, separate from diagnosis.
+
+Fasting blood sugar and HbA1c moved together. The original output gives Pearson’s $r=0.881$ and Spearman’s $\rho=0.829$ (slides 40 and 46). The latter rounds to 0.83. I used the output for the original measurements and left out the transformation that treated fasting blood sugar divided by 100 as a proportion.
+
+## 5. Compare errors on the records used to fit both models
+
+Our first logistic regression included age, gender, family history and exercise. The second added HbA1c, smoking and diet together. The original R Markdown reports the first model’s counts (lines 1497–1507). I recovered the second model’s counts from the sensitivity and specificity printed to seven decimal places (lines 1609–1616 and slide 51). The null degrees of freedom on slides 48 and 50 are consistent with 407 observations.
+
+```{r classification}
+tp <- unique_count(totals[["Yes"]], .9676375, scale = 1, digits = 7)
+tn <- unique_count(totals[["No"]], .8877551, scale = 1, digits = 7)
+counts <- rbind(
+  Model_1 = c(TP = 294, FN = 15, TN = 49, FP = 49),
+  Model_2 = c(TP = tp, FN = 309 - tp, TN = tn, FP = 98 - tn)
+)
+stopifnot(all(counts[, "TP"] + counts[, "FN"] == totals[["Yes"]]),
+          all(counts[, "TN"] + counts[, "FP"] == totals[["No"]]))
+rates <- with(as.data.frame(counts), cbind(
+  Accuracy = (TP + TN) / n, Sensitivity = TP / (TP + FN),
+  Specificity = TN / (TN + FP)
+))
+stopifnot(all(round(100 * rates[, 1], 5) == c(84.27518, 94.84029)))
+print(cbind(counts, round(100 * rates, 2)))
+```
+
+The biggest difference was among the 98 records without a diabetes diagnosis. False positives fell from 49 to 11. Missed diagnoses fell from 15 to 10. Three variables changed at once, so I cannot isolate what diet contributed. These are in-sample results. The project materials show no separate test set or cross-validation.
+
+## 6. Check how the coefficients changed
+
+I exponentiated the reported log-odds coefficients from slides 48 and 50. The intervals below come directly from the original model summaries (lines 1523–1527 and 1596–1607). The comparisons are family history present versus absent, regular exercise versus none, and poor versus healthy diet.
+
+```{r odds-ratios}
+effects <- data.frame(
+  Factor = c("Family history", "Exercise", "Family history", "Exercise", "Diet"),
+  Model = c(1, 1, 2, 2, 2),
+  Beta = c(2.39988, -1.09923, -1.846562, 2.126758, 4.632438),
+  Lower = c(5.23872002, .14949391, .02231375, 1.746232, 15.12575),
+  Upper = c(24.5546926, .7319016, .8205753, 58.74018, 1176.348)
+)
+effects$OR <- exp(effects$Beta)
+stopifnot(all(effects$Lower < effects$OR & effects$OR < effects$Upper),
+          all(round(effects$OR, 2) == c(11.02, .33, .16, 8.39, 102.76)))
+print(data.frame(effects[1:2], round(effects[c("OR", "Lower", "Upper")], 2)),
+      row.names = FALSE)
+```
+
+Family history and exercise changed direction between models. The second family history interval lies entirely below 1, correcting the description in line 1597. For diet the adjusted odds ratio was 102.76, with a 95% interval from 15.13 to 1,176.35. That interval is too wide for a precise estimate. The odds ratio does not describe a change in someone’s probability of developing diabetes.
+
+Before using either model on new data, I would check how and when the diagnosis and HbA1c were recorded, inspect sparse combinations of predictors and evaluate the model on records kept out of training.

@@ -1,1 +1,321 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Predictive Modeling of Chronic Kidney Disease (CKD) | Sharath Kasula</title><meta name="description" content="My random forest classified 50 of 52 holdout records correctly. Both errors were missed CKD cases."><meta property="og:title" content="Predictive Modeling of Chronic Kidney Disease (CKD) | Sharath Kasula"><meta property="og:description" content="My random forest classified 50 of 52 holdout records correctly. Both errors were missed CKD cases."><meta property="og:type" content="website"><meta property="og:image" content="https://sharath0899.github.io/social.jpg"><meta property="og:url" content="https://sharath0899.github.io/kidney.html"><link rel="canonical" href="https://sharath0899.github.io/kidney.html"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Predictive Modeling of Chronic Kidney Disease (CKD)", "description": "My random forest classified 50 of 52 holdout records correctly. Both errors were missed CKD cases.", "creator": {"@type": "Person", "name": "Sharath Kasula"}}</script></head><body><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="index.html" class="brand"><span class="mark" aria-hidden="true">S<i>K</i></span>Sharath Kasula</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="software.html">Software</a><a href="publications.html">Publications</a><a href="others.html">Others</a><a href="contact.html" class="contact">Get in touch <span class="arrow">↗</span></a></nav></div></header><main id="main" tabindex="-1"><div class="wrap page case"><a class="textlink" href="research.html">Back to research <span aria-hidden="true">↗</span></a><div class="tag">Clinical modeling · Graduate coursework · Internal validation</div><h1>Predictive Modeling of Chronic Kidney Disease (CKD)</h1><p class="lead">How well could I classify kidney disease with three measurements available in the training file?</p><p class="answer">My random forest classified 50 of 52 holdout records correctly. Both errors were missed CKD cases.</p><div class="panel" data-study="kidney"><h3>Check the holdout results</h3><div class="tabs"></div><div aria-live="polite"></div><noscript>Enable JavaScript to explore the results.</noscript></div><h2>My contribution</h2><p>I used the CoLearning Lounge Chronic Kidney Disease Dataset on Kaggle. Of 400 rows, I set aside 120 unlabeled records. I cleaned the labels and kept 256 of 280 labeled records with complete predictors.</p><details><summary>Data and methods</summary><p>I used only age, blood pressure and serum creatinine. I trained a 100-tree scikit-learn random forest on 204 records and tested on a single random 20% holdout with seed 42.</p></details><h2>Limits and next steps</h2><p>A single small split gives an uncertain estimate. I would repeat validation and investigate the impact of missing data before testing elsewhere. This is a classroom model.</p><div class="actions"></div><div class="more"><div class="eyebrow">Next project</div><a class="row" href="covid.html" data-kind=""><span class="tag">Population health · 2024</span><h3>COVID-19 Clinical &amp; Population Health Analysis</h3><span aria-hidden="true">↗</span><p>I built interactive dashboards, time series and heat maps to explore global mortality and weekly US cases and deaths.</p></a></div></div></main><footer><div class="wrap foot"><a href="index.html">© 2026 Sharath Kasula</a><a href="about.html#timeline">Education &amp; Experience</a><a href="skills.html">Skills &amp; Certifications</a><a href="about.html#beyond">Beyond Research</a><a href="contact.html">Contact ↗</a></div></footer><script src="app.js"></script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Predictive Modeling of Chronic Kidney Disease (CKD) | Sharath Kasula</title><meta name="description" content="Explore how a three-input random forest classified 50 of 52 records in a course project, then see how it performed on a separate group from the same CKD dataset."><meta property="og:title" content="Predictive Modeling of Chronic Kidney Disease (CKD) | Sharath Kasula"><meta property="og:description" content="Explore how a three-input random forest classified 50 of 52 records in a course project, then see how it performed on a separate group from the same CKD dataset."><meta property="og:type" content="website"><meta property="og:image" content="https://sharath0899.github.io/social.jpg"><meta property="og:url" content="https://sharath0899.github.io/kidney.html"><link rel="canonical" href="https://sharath0899.github.io/kidney.html"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><style>:root{--sea:#20615d;--pale:#e8efea;--deep:#112b40;--accent:#f0d195;--lcd:#f1f1ea;--milk:#fffefa;--wire:#d0d6ce}
+.vopen{display:grid;grid-template-columns:1.07fr 1fr;gap:6.5%;align-items:center;padding:42px 0 65px}
+.vback{font-size:14px;border-bottom:1px solid #b49769;display:inline-block;line-height:1.9}
+.vstory .eyebrow{margin:36px 0 17px}
+.vstory h1{font-size:clamp(53px,5.55vw,85px);line-height:1.02;letter-spacing:-.05em}
+.vstory .vlead{font:clamp(22px,1.75vw,28px)/1.35 var(--serif);color:#775522;letter-spacing:-.012em;margin-top:24px}
+.vstory p+p{font-size:16px;line-height:1.65;max-width:58ch}.vstory .actions{gap:12px 24px}
+.chartfiles{margin-top:32px;padding:clamp(23px,2.85vw,44px);background:var(--deep);color:#fff}
+.chartfiles figcaption,.filekey,.vbar,.vpaneltop,.vflowhead,.vbandlabel,.vmore>div,.vchap>div,.vrefactions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chartfiles figcaption{text-transform:uppercase;color:var(--accent);font-size:11px;line-height:1.45;font-weight:600;letter-spacing:1.55px;padding-bottom:17px;border-bottom:1px solid #547083}
+.chartfiles figcaption span{color:#d5e2e8;font-weight:400;letter-spacing:.9px}
+nav.vchap{display:block;border-block:1px solid var(--line);padding:18px 0}.vchap>div{flex-wrap:wrap;gap:10px 24px}
+.vchap a{font-size:14px;color:#344d62}.vchap a:hover{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.vboardbg,.vtint{background:var(--lcd)}.vboard{padding:72px 0 60px;font-variant-numeric:tabular-nums}
+.vbar{align-items:flex-end;flex-wrap:wrap;gap:16px}.vbar h2,.vleft h2{margin-top:13px;line-height:1.04;letter-spacing:-.036em}
+.vlink{font-size:14px;color:var(--sea);text-decoration:underline;text-underline-offset:4px;font-weight:550}
+.vboard .method{margin:10px 0 0;border:0}.method summary,.vright summary{font:500 15px/1.45 Inter,Arial,sans-serif;color:var(--sea);padding:16px 0}
+.vsector{display:grid;grid-template-columns:31% minmax(0,1fr);gap:9%;padding:84px 0;align-items:start}
+.vleft h2{font-size:clamp(36px,3.25vw,53px)}.vleft aside{border-top:1px solid #baa27c;margin-top:32px;padding-top:20px}
+.vleft aside h3{font:600 14px/1.4 Inter,Arial,sans-serif;letter-spacing:0;margin:0 0 6px}.vleft aside p,.vref p,.vflow p{font-size:14px}
+.vleft aside p+h3{margin-top:18px}.vright p{max-width:78ch}
+.vright .vintro{font:clamp(23px,1.96vw,30px)/1.34 var(--serif);color:var(--ink);letter-spacing:-.014em;margin-bottom:20px}
+.vperiods{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin:32px 0}
+.vperiods>div{border-top:2px solid var(--sea);padding-top:15px}
+.vperiods>div:first-child{border-color:var(--gold)}.vperiods small{font-size:13px;color:var(--sea);font-weight:600}.vperiods>div:first-child small{color:var(--gold)}
+.vperiods strong{display:block;margin:10px 0;font:clamp(21px,1.95vw,29px)/1.14 var(--serif);letter-spacing:-.023em}
+.vperiods p{font-size:14px}.vright h3,.vflow figcaption{font:clamp(25px,2vw,31px)/1.18 var(--serif);letter-spacing:-.018em;color:var(--ink);margin:29px 0 12px}
+.vright button.vlink{margin-top:18px}.vright details{margin:28px 0 0}.vright details p{font-size:15px}.vnext{border-left:2px solid #b29059;padding-left:22px;margin-top:32px}.vref{border-top:1px solid var(--line);margin-top:38px;padding-top:30px}.vref h3{margin-top:16px;font-size:25px;line-height:1.23}
+.vrefactions{justify-content:flex-start;gap:15px 26px;flex-wrap:wrap;margin-top:24px}
+.vmore{border-block:1px solid var(--line)}.vmore>div{padding:35px 0;flex-wrap:wrap;gap:22px}.vmore a>span+span{display:block;margin-top:11px;font:26px/1.15 var(--serif)}
+@media(max-width:1100px){
+ .vopen{gap:5%;grid-template-columns:1.06fr 1fr}.chartfiles{padding:26px}.vstory h1{font-size:clamp(43px,5.5vw,61px)}.vstory .vlead{font-size:22px}.vstory p+p{font-size:15px}.vstory .actions{gap:14px}.vstory .textlink{font-size:13px}.vsector{gap:6%;grid-template-columns:32% minmax(0,1fr)}
+ .vswitch button{padding:10px 5px}.vpanebody{grid-template-columns:1.3fr 1fr}
+}
+@media(max-width:900px){
+ .vopen{gap:4%}.chartfiles{padding:22px}.vstory .eyebrow{font-size:10px;letter-spacing:1.15px}.vstory .vlead{font-size:21px}.vstory h1{font-size:clamp(40px,5.35vw,50px)}.vstory .btn{font-size:13px;padding:10px}
+ .vswitch button,.filekey span{font-size:12px}.vchap a{font-size:13px}.vchap>div{gap:10px 15px}.vsector{display:block;padding:55px 0}.vleft{margin-bottom:24px}.vleft aside{border:none;margin-top:16px;padding:0}.vleft aside p{max-width:60ch}.vleft h2{font-size:40px}
+ .vboard{padding:52px 0 35px}.vpaneltop,.vsource{padding:16px 20px}.vtopics{gap:12px 17px}.vtopics button{font-size:14px}.vchoices button{font-size:13px;padding:10px}.vunit button{font-size:13px;padding:8px}.vpanebody{grid-template-columns:1.18fr 1fr}.vfocus,.vplot{padding:22px}
+}
+@media(max-width:740px){
+ .vopen{display:block;padding:27px 0 40px}.vstory .eyebrow{margin:26px 0 12px}.vstory h1{font-size:clamp(42px,11.9vw,68px)}.vstory .vlead{margin-top:20px;font-size:22px}.vstory .actions{margin-top:23px;gap:12px 18px}.vstory .btn{padding:12px}
+ .chartfiles{margin:28px 0 0;padding:23px}.filestatus{margin:15px 0}.filestatus p{font-size:14px}.filestatus>div{font-size:31px}
+ .filematrix{gap:10px 3%;margin:19px 0 16px}.vchap>div{display:grid;grid-template-columns:auto auto;gap:9px 13px}.vchap a{padding:0}.vchap a:nth-child(even){text-align:right}
+ .vbar{gap:11px}.vbar h2{font-size:clamp(35px,9.1vw,46px)}.vboard{padding:40px 0 24px}.vtopics{margin-top:18px;gap:6px 16px;border:0;justify-content:flex-start}
+ .vtopics button{border-bottom-width:2px;font-size:14px;padding:8px 0}.vpanel{margin-top:17px}.vpaneltop{align-items:flex-start;padding:16px;gap:13px}.vchoices{gap:7px}.vchoices button{padding:8px 9px}.vunit button{padding:7px 12px;font-size:12px}
+ .vpanebody,.vtables{display:block}.vplot,.vfocus{padding:21px 17px}.vfocus{border-left:0;border-top:1px solid var(--wire)}.vfocus p{font-size:14px;margin-top:14px;padding-top:11px}
+ .vfrac{font-size:25px;margin:3px 0}.vfd{font-size:14px}.vsource{display:grid;padding:15px 17px;gap:5px}
+ .vplot h3{font-size:25px}.vrow{font-size:14px;padding:9px 9px 12px}.method summary,.vright summary{font-size:14px}.method table{font-size:13px}
+ .vsector{padding:46px 0}.vleft h2{font-size:37px}.vright p{font-size:15px}.vright .vintro{font-size:23px}.vperiods{margin:24px 0}.vflow{padding:18px;margin:24px 0}.vperiods p,.vref p,.vflow p{font-size:14px}.vnext{padding-left:17px}.vref h3{font-size:23px}.vmore a>span+span{font-size:23px}.vflowhead,.vbandlabel{font-size:12px}
+}
+@media(max-width:520px){.vperiods{display:block}.vperiods>div+div{margin-top:24px}.vperiods strong{font-size:26px}}
+@media(max-width:380px){.vstory h1{font-size:38px}.vstory .vlead{font-size:21px}.eyebrow:before{width:23px}.vstory .actions{gap:10px}.vstory .btn{font-size:12px;padding:10px;gap:7px}.vstory .textlink{font-size:12px}.chartfiles{padding:18px 15px}.chartfiles figcaption{font-size:10px}.filekey span{font-size:11px}.filekey{gap:10px}.vswitch button{font-size:11px}.vchap a{font-size:12px}.vleft h2{font-size:32px}.vboard h2{font-size:32px}.vflow{padding:15px}.vflowhead,.vbandlabel{font-size:11px}.vrow{font-size:13px}.vtopics button{font-size:13px}.vtopics{gap:6px 11px}.method td,.method th{font-size:11px}.vref .eyebrow{font-size:10px;letter-spacing:1.3px}}
+@media print{header,footer,.vchap,.vmore,.vback,.actions,.vlink,.vswitch,.vtopics,.vpaneltop,.method{display:none}*{print-color-adjust:exact}.vopen,.vsector{display:block;padding:24px 0}.chartfiles,.vpanel,.vflow,.vperiods{break-inside:avoid}}
+
+.keep{white-space:nowrap}.vstory h1{font-size:clamp(45px,4.85vw,69px);text-wrap:pretty;line-height:1.05}
+.chartfiles{font-variant-numeric:tabular-nums}.chartfiles p{color:#d9e6eb;font-size:14px;line-height:1.56}
+.bigfigure,.ends,.cap,.sharetrack>div,.groups,.statrange,.barlabels,.sglegend,.minihead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.bigfigure{margin:24px 0 12px;color:#c6dade;font-size:15px;gap:8px 15px}
+.bigfigure b,.ends span,.observation strong{font:400 clamp(42px,4.3vw,70px)/1.08 var(--serif);color:white;letter-spacing:-.034em}
+.ends,.statrange,.barlabels,.minihead{justify-content:space-between}.ends span{font-size:25px;letter-spacing:-.015em}
+.ends span:last-child{text-align:right}.ends small{display:block;color:#c6dade;font:12px/1.6 Inter,sans-serif;letter-spacing:.01em;margin-top:3px}
+.sticks{height:clamp(145px,13vw,210px);display:flex;align-items:flex-end;gap:.46%;margin:22px 0 12px;position:relative;border-bottom:1px solid #8298a5}
+.sticks i{flex:1;background:#85c6bb}.sticks i:first-child,.sticks i:last-of-type{background:var(--accent)}
+.midline{position:absolute;bottom:58.13333%;width:100%;border-bottom:2px dashed var(--accent);filter:drop-shadow(0 1px 1px #163248)}
+.cap{border-top:1px solid #506879;padding-top:18px;margin-top:22px}
+.subtitle{margin:17px 0 28px;max-width:77ch}.choices,#picks{display:flex;flex-wrap:wrap;gap:6px 24px}
+.choices button{font-size:15px;line-height:1.35;padding:9px 0 13px;border-bottom:3px solid transparent;color:#415061}
+.choices button[aria-pressed=true],.choices button:hover{color:var(--sea);border-color:var(--sea)}
+.choices button[aria-pressed=true]{font-weight:620}
+.pane{background:var(--milk);border:1px solid var(--wire)}
+.groups{align-items:center;padding:17px 30px;border-bottom:1px solid var(--wire);gap:14px 22px}
+.groups>span,.kicker,.sglegend{font-size:12px;font-weight:600;color:#485965}
+#picks{gap:8px}#picks button{border:1px solid #aec1be;font-size:14px;padding:7px 15px;min-height:38px}
+#picks button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}
+#picks button:hover{box-shadow:0 0 0 1px var(--sea)}
+.split{display:grid;grid-template-columns:1.78fr 1fr}
+.plot,.observation{padding:clamp(26px,3.1vw,48px)}.plot h3{margin-bottom:26px;font-size:clamp(26px,2.25vw,34px)}
+.sharetrack{font-size:15px}.sharetrack+.sharetrack{margin-top:24px}.sharetrack div{justify-content:space-between}
+.sharetrack b,.sharetrack strong{font-weight:580}.sharetrack span{margin-left:auto;font-size:14px;color:var(--muted)}.sharetrack strong{min-width:4em;text-align:right}
+.sharetrack i,.sharetrack em,.comparison i,.comparison b{display:block;background:#e3eae6}
+.sharetrack i{margin-top:6px;height:15px}.sharetrack em,.comparison b{height:100%;background:var(--sea)}
+.sharetrack:nth-child(2) em{background:#a2793e}.sharetrack:nth-child(3) em{background:#183d57}
+.observation{background:var(--pale);border-left:1px solid var(--wire)}.observation strong{display:block;color:var(--sea);margin:8px 0 14px}
+.observation p{font-size:16px;color:var(--ink);line-height:1.54}.observation p+p{border-top:1px solid #bccdc6;font-size:14px;color:var(--muted);padding-top:14px}
+.kicker{letter-spacing:1.44px;color:var(--sea);text-transform:uppercase;font-size:11px}
+.legend,.vright p.note{font-size:13px;color:var(--muted);line-height:1.6}.legend{padding:14px 30px;border-top:1px solid var(--wire)}
+table.numbers{font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:15px;margin:0 0 15px}
+.numbers td,.numbers th{padding:11px 12px;text-align:right;border-bottom:1px solid #cdd5ce;line-height:1.5;font-weight:400;color:var(--ink);font-size:inherit}
+.numbers th:first-child{text-align:left;padding-left:0}.numbers td:last-child,.numbers th:last-child{padding-right:0}
+.numbers thead th{font-size:13px;color:var(--sea);border-color:#99afa5;font-weight:600}.numbers tfoot>* *{font-weight:620}
+.grad caption{text-align:left;margin:32px 0 10px;font:25px/1.2 var(--serif);letter-spacing:-.02em}
+.vlink:hover{color:#583e15}.vmore a span+span{max-width:28ch}.vstory .eyebrow{letter-spacing:1.34px}
+@media(max-width:1050px){.vstory h1{font-size:clamp(36px,4.85vw,51px)}.split{grid-template-columns:1.5fr 1fr}.bigfigure{font-size:14px}.chartfiles{margin-top:12px}.vstory .eyebrow{font-size:10px;letter-spacing:1.02px}.vstory h1 .keep{white-space:normal}.plot,.observation{padding:24px}}
+@media(max-width:900px){.split{grid-template-columns:1.4fr 1fr}.vstory .eyebrow:before{width:21px}.plot,.observation{padding:22px}.sharetrack,.sharetrack span{font-size:13px}.sharetrack div{gap:6px}.chartfiles p,.observation p+p{font-size:13px}.observation p{font-size:15px}.choices{gap:8px 16px}.choices button{font-size:14px}.vstory .actions{gap:10px 15px}.groups{padding:16px 21px}.legend{padding:12px 21px}}
+@media(max-width:740px){.vstory h1{font-size:clamp(39px,9.8vw,56px);max-width:17ch}.chartfiles{margin-top:32px}.vstory h1 .keep{white-space:nowrap}.sticks{height:150px}.bigfigure b{font-size:46px}.split{display:block}.observation{border-left:0;border-top:1px solid var(--wire)}.observation strong{font-size:40px}.choices{gap:4px 14px;margin:0 0 16px}.choices button{padding:6px 0;border-bottom-width:2px}.groups{display:block}.groups>span{display:block;margin-bottom:10px}.plot h3{margin-bottom:20px}.sharetrack+.sharetrack{margin-top:18px}table.numbers{font-size:13px}.numbers th,.numbers td{padding:10px 4px}.numbers thead th{font-size:12px}.subtitle{font-size:15px;margin:14px 0 18px}.grad caption{font-size:22px}.vboard .method{margin:7px 0 0}.vchap a{font-size:12px}.vrefactions{gap:12px 20px}#picks button{padding:6px 10px;font-size:13px}}
+@media(max-width:410px){.vstory h1{font-size:clamp(34px,10.2vw,41px)}.vstory .eyebrow{letter-spacing:.86px;font-size:9px}.chartfiles figcaption{letter-spacing:.84px}.bigfigure{margin:18px 0 0}.bigfigure b{font-size:38px}.ends span{font-size:21px}.plot,.observation,.groups,.legend{padding:16px}.choices button{font-size:13px}.sharetrack span{font-size:12px}.sharetrack strong{min-width:auto}#picks{gap:5px}#picks button{font-size:12px;padding:7px 8px}.vchap>div{gap:8px}.vchap a{font-size:11px}.numbers td,.numbers th,.numbers thead th{font-size:11px;padding:9px 3px}.kicker{font-size:10px}.plot h3{font-size:23px}.legend{font-size:12px}}
+@media(max-width:540px){#explore .choices{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 15px}#explore .choices button{text-align:left;min-height:38px;font-size:13px}.sharetrack span{margin-left:0}.sharetrack div{gap:5px}}
+
+body{font-variant-numeric:tabular-nums}.vstory h1{font-size:clamp(42px,4.88vw,70px);text-wrap:balance}
+.bigfigure em{font-style:normal;color:#c5dcd9;font-size:.68em;letter-spacing:-.01em}.bigfigure{margin:28px 0 24px}.classlabel{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:3px 10px;font-size:14px;margin:24px 0 12px}
+.classlabel b{font-weight:550}.classlabel span{font-size:13px;color:#d6e2ea}
+.dots{display:grid;grid-template-columns:repeat(15,1fr);gap:clamp(4px,.5vw,9px)}
+.dots i{display:block;background:#8ed1c0;aspect-ratio:1;border-radius:2px;position:relative}
+.dots i.no{background:#a6c8e0}.dots i.missed{background:var(--accent)}.dots .missed:before,.dots .missed:after{position:absolute;content:"";width:69%;height:2px;top:calc(50% - 1px);left:15.5%;background:#57411d;transform:rotate(45deg)}.dots .missed:after{transform:rotate(-45deg)}
+.chartfiles .cap{margin-top:28px;font-size:14px}.vchap{position:static}.vbar h2{max-width:23ch}.vboard .subtitle{max-width:76ch}
+.resultbar{display:flex;justify-content:space-between;gap:8px 24px;padding:18px 33px;align-items:baseline;flex-wrap:wrap;color:var(--muted);font-size:14px;border-bottom:1px solid var(--wire)}
+.resultbar b{font-weight:600;color:var(--ink)}.matrix{border-collapse:separate;border-spacing:7px;table-layout:fixed;margin:auto;text-align:center}
+.matrix th,.matrix td{border:0;padding:0;font-size:14px;line-height:1.42;text-align:center;font-weight:560}
+.matrix th:first-child{text-align:left;width:24%}.matrix thead th{color:var(--muted);font-size:13px;font-weight:510;padding-bottom:4px;vertical-align:bottom}.matrix th small{font-size:13px;font-weight:400;color:#536271;display:block;margin-top:5px}
+.matrix button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:105px;padding:13px 5px;width:100%;border:2px solid transparent;line-height:1.35}.matrix button b{font:clamp(30px,2.7vw,44px)/1.06 var(--serif);letter-spacing:-.04em}
+.matrix .hit{background:#dcece6;color:#17554e}.matrix .miss{background:#f6ecda;color:#805714}
+.matrix button[aria-pressed=true]{border-color:var(--deep);background:var(--deep);color:#fff}
+.matrix button:hover{border-color:#265960}.matrix button:focus-visible{outline-offset:1px}
+.matrix button span{font-size:13px;font-weight:510}
+#explore .split{grid-template-columns:1.68fr 1fr}
+#explore .plot{display:flex;align-items:center;padding:clamp(14px,2vw,31px)}
+#explore .observation strong{font-size:clamp(36px,3.95vw,60px)}
+.stats,.definitions{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--wire)}
+.stats>div{padding:20px 14%;display:flex;flex-direction:column;gap:6px}
+.stats>div+div{border-left:1px solid var(--wire)}.stats b{font:clamp(27px,2.5vw,39px)/1.08 var(--serif);letter-spacing:-.028em}
+.stats span,.definitions dt{font-size:14px;color:var(--sea);font-weight:580}.stats small{font-size:13px;color:var(--muted)}
+.definitions{margin:0;padding:18px 0;gap:16px 25px}.definitions dd{margin:5px 0 0;color:var(--muted);font-size:14px;line-height:1.58}
+.flow,.importance{border:1px solid var(--wire);background:var(--milk);margin:32px 0;padding:clamp(20px,2.4vw,32px)}
+.flow h3,.importance figcaption{margin:0 0 20px;letter-spacing:-.021em;font:clamp(23px,1.87vw,29px)/1.19 var(--serif)}
+.flowrow{border-top:1px solid var(--wire);display:grid;grid-template-columns:20% 1fr;gap:12px;padding:20px 0}
+.flowrow>b,.divided strong{font:clamp(31px,3.25vw,44px)/1 var(--serif);color:var(--sea);letter-spacing:-.035em}
+.flowrow strong{font-size:15px;font-weight:600}.flowrow p{font-size:14px;margin-top:3px}
+.divided{display:grid;grid-template-columns:1.25fr 1fr;gap:3px}.divided>div{background:var(--sea);color:white;padding:16px 21px;font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.divided>div+div{background:var(--deep)}.divided strong{color:white;font-size:34px}
+.importance .sharetrack{margin:14px 0 0}.importance .sharetrack i{height:11px}.importance .sharetrack em{background:var(--sea)}
+.importance .sharetrack:nth-child(3) em{background:#1c465e}.importance .sharetrack:nth-child(4) em{background:#93703a}.importance p.note{margin:24px 0 0}
+.vref h3{max-width:36ch}
+@media(max-width:1050px){.vstory h1{font-size:clamp(38px,4.85vw,52px)}.bigfigure{font-size:14px}.classlabel{margin:20px 0 9px}.resultbar{padding:16px 22px}.stats>div{padding:20px 22px}.divided>div{padding:14px 15px}#explore .split{grid-template-columns:1.45fr 1fr}}
+@media(max-width:900px){.definitions{grid-template-columns:repeat(2,1fr)}.classlabel,.classlabel span{font-size:12px}.vstory h1{font-size:clamp(36px,4.9vw,44px)}.bigfigure{margin:21px 0 12px;gap:7px 12px}.bigfigure b{font-size:40px}.chartfiles .cap{font-size:13px;line-height:1.55}.matrix th,.matrix thead th,.matrix th small,.matrix button span{font-size:12px}.matrix button{min-height:92px}.matrix{border-spacing:5px}.matrix th:first-child{width:25%}#explore .plot{padding:12px}#explore .observation strong{font-size:37px}.stats>div{padding:17px 20px}.resultbar{gap:5px 14px;font-size:13px}}
+@media(max-width:740px){.vstory h1{font-size:clamp(37px,10vw,57px)}.bigfigure b{font-size:49px}.bigfigure{font-size:15px}.dots{gap:1.3%;row-gap:6px}.classlabel,.classlabel span{font-size:14px}#explore .split{display:block}.stats{grid-template-columns:1fr 1fr}.stats>div:nth-child(3){border-left:0}.stats>div:nth-child(n+3){border-top:1px solid var(--wire)}.resultbar{display:block;padding:16px 19px}.resultbar b{display:block;margin-bottom:3px}.matrix button{min-height:85px}.matrix button span{max-width:100%}.stats span,.definitions dt{font-size:13px}.stats small{font-size:12px}.stats b{font-size:30px}.flow,.importance{margin:24px 0}.importance .sharetrack{font-size:14px}.flowrow{grid-template-columns:19% 1fr;gap:12px}.flowrow strong{font-size:14px}.divided>div{display:block;font-size:13px;padding:15px}.divided strong{display:block;margin-bottom:6px}.divided{grid-template-columns:1fr 1fr}.definitions dd{font-size:13px}}
+@media(max-width:540px){#explore .choices{display:flex;flex-direction:column;gap:3px}#explore .choices button{display:flex;justify-content:space-between;width:100%;font-size:14px;border-bottom:1px solid #cbd2cb;align-items:center;padding:10px 0}#explore .choices button[aria-pressed=true]{border-bottom:3px solid var(--sea)}#explore .choices button span{font-size:13px}.matrix button span,.matrix th small,.matrix thead th{font-size:11px}.matrix th:first-child{width:23%}.matrix th{font-size:12px}.matrix button{padding:10px 2px}.vstory h1{font-size:clamp(34px,10vw,47px)}.classlabel,.classlabel span{font-size:13px}.vchap a{font-size:12px}.flowrow b{font-size:32px}.flowrow p{font-size:13px}.divided>div{padding:12px}.divided>div strong{font-size:30px}.bigfigure{font-size:14px}.bigfigure b{font-size:42px}.resultbar{font-size:12px}#explore .plot{padding:10px 8px 14px}.definitions{gap:16px}}
+@media(max-width:385px){.vchap a{font-size:11px}.matrix button span{font-size:10.5px}.matrix th:first-child{width:24%}.matrix th{font-size:11px}.matrix button{min-height:91px}.flowrow b{font-size:28px}.flow,.importance{padding:15px}.stats>div{padding:14px}.classlabel,.classlabel span{font-size:11px}.divided>div{font-size:12px;padding:9px}.bigfigure b{font-size:38px}.definitions{grid-template-columns:1fr}.chartfiles figcaption{font-size:10px;letter-spacing:.45px}.matrix{border-spacing:3px}}
+@media print{.flow,.importance,.matrix{break-inside:avoid}}
+.other caption{text-align:left;font-weight:550;margin:23px 0 6px}.numbers.other{font-size:14px}.vright details{padding-bottom:3px}.vright details[open]{padding-bottom:19px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Predictive Modeling of Chronic Kidney Disease (CKD)", "description": "Explore how a three-input random forest classified 50 of 52 records in a course project, then see how it performed on a separate group from the same CKD dataset.", "creator": {"@type": "Person", "name": "Sharath Kasula"}}</script></head><body><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="index.html" class="brand"><span class="mark" aria-hidden="true">S<i>K</i></span>Sharath Kasula</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="software.html">Software</a><a href="publications.html">Publications</a><a href="others.html">Others</a><a href="contact.html" class="contact">Get in touch <span class="arrow">↗</span></a></nav></div></header><main id="main" tabindex="-1">
+<div class="wrap vopen">
+ <div class="vstory">
+  <a class="vback" href="research.html">← &nbsp; All research</a>
+  <div class="eyebrow">Saint Louis University &nbsp; / &nbsp; HDS 5330</div>
+  <h1>Predictive Modeling of Chronic Kidney Disease (CKD)</h1>
+  <p class="vlead">Which records did our model get wrong?</p>
+  <p>We trained a random forest using age, blood pressure and serum creatinine. It classified 50 of 52 records correctly. It missed two of the 30 records labelled CKD.</p>
+  <div class="actions"><a class="btn" href="#explore">Explore results <span aria-hidden="true">↓</span></a><a class="textlink" href="CKD_Case_Study.pdf" download="CKD_Case_Study.pdf">Case study PDF ↓</a></div>
+ </div>
+ <figure class="chartfiles">
+  <figcaption>Random forest <span>Original holdout</span></figcaption>
+  <div class="bigfigure"><b>50 <em>/ 52</em></b> correctly classified</div>
+  <div class="classlabel"><b>30 CKD records</b><span>28 correct · 2 missed</span></div>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="missed"></i><i class="missed"></i></div>
+  <div class="classlabel"><b>22 non-CKD records</b><span>22 correct</span></div>
+  <div class="dots" aria-hidden="true"><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i></div>
+  <p class="cap"><span>Each square represents one holdout record. The two crosses show the missed CKD cases.</span></p>
+ </figure>
+</div>
+<nav class="vchap" aria-label="Project sections"><div class="wrap">
+ <a href="#explore">Model results</a><a href="#project">01 &nbsp; Team &amp; data</a><a href="#features">02 &nbsp; Model inputs</a><a href="#followup">03 &nbsp; Second check</a>
+</div></nav>
+<section class="vboardbg" id="explore" tabindex="-1" aria-labelledby="boardname">
+ <div class="wrap vboard">
+  <div class="vbar"><div><div class="eyebrow">Interactive results</div><h2 id="boardname">Look inside the accuracy score</h2></div><button class="vlink" id="csv">Download results ↓</button></div>
+  <p class="subtitle">Compare the two models on the same 52 records, or see how the original forest did on a separate set of 108. Select a cell in the confusion matrix to see what it counts.</p>
+  <div class="choices" role="group" aria-label="Model and evaluation set">
+   <button data-v="holdout" aria-pressed="true">Random forest <span>· 52</span></button>
+   <button data-v="baseline" aria-pressed="false">Logistic regression <span>· 52</span></button>
+   <button data-v="additional" aria-pressed="false">Forest follow-up <span>· 108</span></button>
+  </div>
+  <div class="pane">
+   <div id="resultbar" class="resultbar"><b id="settitle">Course project · Original holdout</b><span id="setdesc">52 records from the labelled training file</span></div>
+   <div class="split">
+    <div class="plot">
+     <table class="matrix" aria-label="Recorded labels compared with predictions">
+      <thead><tr><th scope="col">Recorded label</th><th scope="col">Predicted<br>CKD</th><th scope="col">Predicted<br>non-CKD</th></tr></thead>
+      <tbody>
+       <tr><th scope="row">CKD <small id="actual1">30 records</small></th><td><button data-cell="tp" class="hit"><b>28</b><span>True positive</span></button></td><td><button data-cell="fn" class="miss" aria-pressed="true"><b>2</b><span>False negative</span></button></td></tr>
+       <tr><th scope="row">Non-CKD <small id="actual0">22 records</small></th><td><button data-cell="fp" class="miss"><b>0</b><span>False positive</span></button></td><td><button data-cell="tn" class="hit"><b>22</b><span>True negative</span></button></td></tr>
+      </tbody>
+     </table>
+    </div>
+    <div class="observation" aria-live="polite" aria-atomic="true"><span id="why" class="kicker">Missed CKD cases</span><strong id="rate">2 of 30</strong><p id="detail">The model missed 6.7% of the records labelled CKD.</p><p id="note">These two records account for both mistakes in the original holdout.</p></div>
+   </div>
+   <div class="stats" id="stats" aria-label="Performance metrics"></div>
+   <div class="legend">CKD is the positive class. Each percentage below the matrix uses the counts shown with it. The follow-up uses a different set of records from the same source.</div>
+  </div>
+  <details class="method"><summary>How the four metrics are calculated</summary>
+   <dl class="definitions"><div><dt>Accuracy</dt><dd>Correct predictions divided by all records in that set.</dd></div><div><dt>CKD recall</dt><dd>Correct CKD predictions divided by all records labelled CKD.</dd></div><div><dt>Specificity</dt><dd>Correct non-CKD predictions divided by all records labelled non-CKD.</dd></div><div><dt>CKD precision</dt><dd>Correct CKD predictions divided by all predictions of CKD.</dd></div></dl>
+  </details>
+  <noscript><p>Open the case study PDF for the original and follow-up results, or enable JavaScript to use the matrix.</p></noscript>
+ </div>
+</section>
+<section class="wrap vsector" id="project">
+ <div class="vleft"><div class="eyebrow">01 &nbsp; / &nbsp; Team &amp; data</div><h2>Where the 52 records came from</h2>
+ <aside><h3>Course project</h3><p>Saint Louis University<br>HDS 5330-03 · Group 4 · Five students</p><h3>Tools</h3><p>Python, pandas, scikit-learn and Matplotlib</p></aside></div>
+ <div class="vright">
+  <p class="vintro">The dataset had 400 records. Our team started with the 280 that came with labels in the training file.</p>
+  <p>Rithwik Raj Suram and I helped define the question, cleaned the data and trained the random forest. We prepared its confusion matrix and feature importance plot, compiled the references and formatted the slides. All five of us explored the data, and our three teammates built the other classifiers.</p>
+  <div class="flow"><h3>From the training file to the holdout</h3>
+   <div class="flowrow"><b>280</b><div><strong>Labelled records</strong><p>We set aside the separate 120-row file. It lacked a classification column.</p></div></div>
+   <div class="flowrow"><b>256</b><div><strong>Complete records</strong><p>We kept 157 CKD and 99 non-CKD records with values for all three inputs.</p></div></div>
+   <div class="divided"><div><strong>204</strong> Model fitting</div><div><strong>52</strong> Internal holdout</div></div>
+  </div>
+  <p>We standardised the labels, converted the three inputs to numbers and used a single random 80/20 split without stratification. We set the random seed to 42 for both the split and the forest.</p>
+  <details><summary>Why 26 missing values affected 24 records</summary>
+   <p>Five records lacked age, nine lacked blood pressure and twelve lacked serum creatinine. Two records lacked both blood pressure and creatinine. We counted each excluded record once.</p>
+   <p>Of the 24 exclusions, 17 carried a CKD label and seven carried a non-CKD label. Our results cover only the records with complete inputs.</p>
+  </details>
+ </div>
+</section>
+<div class="vtint"><section class="wrap vsector" id="features">
+ <div class="vleft"><div class="eyebrow">02 &nbsp; / &nbsp; Model inputs</div><h2>What the forest used</h2></div>
+ <div class="vright">
+  <p class="vintro">We explored diabetes and hypertension in the project. The forest used just three measurements.</p>
+  <p>Of the 279 training records with both indicators available, 101 listed diabetes and 102 listed hypertension. We left those indicators out of the forest. Blood pressure was a numeric input.</p>
+  <figure class="importance"><figcaption>Feature importance in the 100-tree forest</figcaption><div class="sharetrack"><div><b>Serum creatinine</b><strong>60.35%</strong></div><i aria-hidden="true"><em style="width:60.35%"></em></i></div><div class="sharetrack"><div><b>Age</b><strong>25.28%</strong></div><i aria-hidden="true"><em style="width:25.28%"></em></i></div><div class="sharetrack"><div><b>Blood pressure</b><strong>14.37%</strong></div><i aria-hidden="true"><em style="width:14.37%"></em></i></div><p class="note">These percentages show each input’s share of the total reduction in Gini impurity. They describe how the trees split the training data.</p></figure>
+  <p>Serum creatinine accounted for the largest share. The model classified the CKD label already recorded in the data. We had no later measurement of disease progression to predict.</p>
+  <h3>Which models could we compare?</h3>
+  <p>The team’s logistic regression used the same three inputs and the same holdout. It classified 43 of 52 records correctly and missed five CKD cases. The forest missed two. A single split leaves uncertainty about how the two models would compare on new data.</p>
+  <button class="vlink" data-jump="baseline">Inspect logistic regression errors ↑</button>
+  <details><summary>Why other model scores are separate</summary>
+   <p>Our teammates also tested nearest neighbours, naïve Bayes and support vector machines. Those analyses used two inputs and different validation sets. A ranking by accuracy would mix changes in the model with changes in the data.</p>
+   <table class="numbers other"><caption>Team results from slides 23–31</caption><thead><tr><th scope="col">Classifier</th><th scope="col">Holdout</th><th scope="col">Accuracy</th></tr></thead><tbody>
+   <tr><th scope="row">5 nearest neighbours</th><td>53</td><td>92.5%</td></tr>
+   <tr><th scope="row">Gaussian naïve Bayes</th><td>53</td><td>86.8%</td></tr>
+   <tr><th scope="row">Linear SVM</th><td>79</td><td>79.7%</td></tr>
+   <tr><th scope="row">Polynomial SVM</th><td>79</td><td>70.9%</td></tr>
+   <tr><th scope="row">RBF SVM</th><td>79</td><td>75.9%</td></tr>
+   <tr><th scope="row">Sigmoid SVM</th><td>79</td><td>54.4%</td></tr>
+   </tbody></table><p class="note">These models used blood pressure and serum creatinine. The team stratified both splits by CKD label and held out 20% for nearest neighbours and naïve Bayes, and 30% for SVM.</p>
+  </details>
+ </div>
+</section></div>
+<section class="wrap vsector" id="followup">
+ <div class="vleft"><div class="eyebrow">03 &nbsp; / &nbsp; Portfolio follow-up</div><h2>A second check on the same dataset</h2><aside><h3>Added after the course project</h3><p>I kept the original forest fitted to 204 records. The extra records played no part in training it.</p></aside></div>
+ <div class="vright">
+  <p class="vintro">The forest missed seven CKD cases in the second group. How did I check that without labels in the test file?</p>
+  <p>I used the full 400-row CSV as a reference. The training and test files had no IDs in common. I matched the records by ID and checked all 24 data fields after trimming spaces and tabs. Every field matched.</p>
+  <p>Twelve of the 120 test records lacked at least one model input. I scored the remaining 108 and checked their predictions against the reference labels.</p>
+  <div class="vperiods"><div><small>Original holdout · 52 records</small><strong>50 correct · 96.2%</strong><p>Two of 30 CKD cases missed. No false positives among 22 non-CKD records.</p></div><div><small>Follow-up · 108 records</small><strong>100 correct · 92.6%</strong><p>Seven of 65 CKD cases missed. One false positive among 43 non-CKD records.</p></div></div>
+  <button class="vlink" data-jump="additional">Inspect the second set of results ↑</button>
+  <h3>What I checked for leakage</h3>
+  <p>The full file assigned the two classes separate ranges of IDs. Including the ID would have given the model a shortcut to the label. I used IDs only for matching records.</p>
+  <p>Five records in the first holdout and four in the follow-up shared all three input values with a training record. Three identical measurements alone cannot establish that two records belong to the same person.</p>
+  <div class="vnext"><p>Both checks used one data source. I’d repeat the analysis across several splits, compare ways of handling missing inputs and evaluate on an independent dataset before drawing wider conclusions.</p></div>
+  <div class="vref"><div class="eyebrow">Project materials</div><h3>Predictive Modeling of Chronic Kidney Disease Based on Diabetes and Hypertension Factors</h3>
+   <p>Our team presentation documents the dataset on slide 5, the two models on slides 18–19 and 34–35, and our contributions on slide 38. I reconstructed the analysis in a new notebook and added the second check.</p>
+   <div class="vrefactions"><a class="textlink" href="CKD_Analysis.ipynb" download="CKD_Analysis.ipynb">Python notebook ↓</a><a class="textlink" href="CKD_Case_Study.pdf" download="CKD_Case_Study.pdf">Case study PDF ↓</a><a class="textlink" href="https://www.kaggle.com/datasets/colearninglounge/chronic-kidney-disease">Kaggle dataset ↗</a></div>
+  </div>
+ </div>
+</section>
+<div class="vmore"><div class="wrap"><a href="research.html" class="vback">← &nbsp; All research</a><a href="covid.html"><span class="tag">Next project &nbsp; ↗</span><span>COVID-19 Clinical &amp; Population Health Analysis</span></a></div></div>
+</main>
+<footer><div class="wrap foot"><a href="index.html">© 2026 Sharath Kasula</a><a href="about.html#timeline">Education &amp; Experience</a><a href="skills.html">Skills &amp; Certifications</a><a href="about.html#beyond">Beyond Research</a><a href="contact.html">Contact ↗</a></div></footer><script>(()=>{
+'use strict';
+const get=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s)),press=(el,val)=>el.setAttribute('aria-pressed',String(val));
+const nav=get('nav'),menu=document.querySelector('.menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',String(nav.classList.toggle('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu.click();menu.focus()}});
+const fmt=n=>n.toLocaleString('en-US'),pct=(x,n=1)=>(100*x/n).toFixed(1)+'%',put=(id,v)=>{get(id).textContent=v};
+const data={"holdout": [[22, 0], [2, 28]], "baseline": [[18, 4], [5, 25]], "additional": [[42, 1], [7, 58]], "importance": {"bp": 0.14368608465907706, "sc": 0.6035319315908987, "age": 0.2527819837500243}};
+const configuration={
+ holdout:['Random forest','Course project · Original holdout','52 records from the labelled training file','The forest made two errors on this split. Both were missed CKD cases.'],
+ baseline:['Logistic regression','Course project · Original holdout','Same 52 records and three inputs as the original forest','The team’s logistic regression had five false negatives and four false positives on the original holdout.'],
+ additional:['Random forest','Portfolio follow-up · Same source','108 complete rows from the separate test file','This is the original forest without retraining. The reference labels came from the full 400-row file.']
+};
+const tabs=all('[data-v]'),cells=all('[data-cell]');
+let view='holdout',kind='fn';
+function calc(key){
+ const [[tn,fp],[fn,tp]]=data[key],n=tn+fp+fn+tp;
+ const metrics=[['Accuracy',tp+tn,n],['CKD recall',tp,tp+fn],['Specificity',tn,tn+fp],['CKD precision',tp,tp+fp]];
+ const hits={
+  tp:['CKD identified',tp,tp+fn,'correctly identified','CKD'],
+  fn:['Missed CKD cases',fn,tp+fn,'missed','CKD'],
+  fp:['False positives',fp,tn+fp,'incorrectly flagged as CKD','non-CKD'],
+  tn:['Non-CKD identified',tn,tn+fp,'correctly classified','non-CKD']
+ };
+ return {tn,fp,fn,tp,n,metrics,hits};
+}
+function select(key){
+ kind=key;
+ const info=calc(view);
+ for(const el of cells)press(el,el.dataset.cell===key);
+ const [tag,num,den,act,label]=info.hits[key];
+ put('why',tag);put('rate',num+' of '+den);
+ const who=view==='baseline'?'Logistic regression':'The forest';
+ put('detail',key==='fp'?(num===0?'The forest made no false positive predictions in this set.':who+' classified '+pct(num,den)+' of the non-CKD records as CKD.'):who+' '+act+' '+pct(num,den)+' of the records labelled '+label+'.');
+ put('note',configuration[view][3]);
+}
+function update(k){
+ view=k;
+ const info=calc(view);
+ tabs.forEach(btn=>press(btn,btn.dataset.v===k));
+ put('settitle',configuration[view][1]);put('setdesc',configuration[view][2]);
+ put('actual1',(info.tp+info.fn)+' records');put('actual0',(info.tn+info.fp)+' records');
+ for(const el of cells){
+  const [tag,num,den]=info.hits[el.dataset.cell];
+  el.querySelector('b').textContent=num;
+  el.setAttribute('aria-label',num+' '+el.querySelector('span').textContent.toLowerCase()+(num===1?'':'s')+' out of '+den+' '+(el.dataset.cell==='tp'||el.dataset.cell==='fn'?'CKD':'non-CKD')+' records');
+ }
+ get('stats').innerHTML=info.metrics.map(([tag,num,den])=>'<div><span>'+tag+'</span><b>'+pct(num,den)+'</b><small>'+num+' of '+den+'</small></div>').join('');
+ select(kind);
+}
+for(const el of tabs)el.onclick=()=>update(el.dataset.v);
+for(const el of cells)el.onclick=()=>select(el.dataset.cell);
+for(const el of all('[data-jump]'))el.onclick=()=>{
+ kind='fn';update(el.dataset.jump);get('explore').scrollIntoView();get('explore').focus({preventScroll:true});
+};
+get('csv').onclick=()=>{
+ const lines=[['Model','Evaluation set','Total','True positive','False negative','False positive','True negative','Accuracy (%)','CKD recall (%)','Specificity (%)','CKD precision (%)']];
+ for(const key of Object.keys(configuration)){
+  const obj=calc(key);
+  lines.push([configuration[key][0],key==='additional'?'Same-source portfolio follow-up':'Course holdout',obj.n,obj.tp,obj.fn,obj.fp,obj.tn,...obj.metrics.map(([,v,d])=>(100*v/d).toFixed(2))]);
+ }
+ const b=new Blob([lines.map(line=>line.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(b);link.download='CKD_model_results.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+update('holdout');
+})();
+</script></body></html>

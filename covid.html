@@ -1,1 +1,382 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>COVID-19 Clinical &amp; Population Health Analysis | Sharath Kasula</title><meta name="description" content="I built interactive dashboards, time series and heat maps to explore global mortality and weekly US cases and deaths."><meta property="og:title" content="COVID-19 Clinical &amp; Population Health Analysis | Sharath Kasula"><meta property="og:description" content="I built interactive dashboards, time series and heat maps to explore global mortality and weekly US cases and deaths."><meta property="og:type" content="website"><meta property="og:image" content="https://sharath0899.github.io/social.jpg"><meta property="og:url" content="https://sharath0899.github.io/covid.html"><link rel="canonical" href="https://sharath0899.github.io/covid.html"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "COVID-19 Clinical & Population Health Analysis", "description": "I built interactive dashboards, time series and heat maps to explore global mortality and weekly US cases and deaths.", "creator": {"@type": "Person", "name": "Sharath Kasula"}}</script></head><body><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="index.html" class="brand"><span class="mark" aria-hidden="true">S<i>K</i></span>Sharath Kasula</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="software.html">Software</a><a href="publications.html">Publications</a><a href="others.html">Others</a><a href="contact.html" class="contact">Get in touch <span class="arrow">↗</span></a></nav></div></header><main id="main" tabindex="-1"><div class="wrap page case"><a class="textlink" href="projects.html">Back to projects <span aria-hidden="true">↗</span></a><div class="tag">Population health · 2024 · HDS 5210 · Coursework</div><h1>COVID-19 Clinical &amp; Population Health Analysis</h1><p class="lead">During COVID-19 I wondered how separate health systems put their counts together. What could I learn by comparing weekly patterns?</p><p class="answer">I built interactive dashboards, time series and heat maps to explore global mortality and weekly US cases and deaths.</p><h2>My contribution</h2><p>I used pandas and SciPy to organize public COVID-19 summary tables for my HDS 5210 final project and compare distributions by age, sex and race or ethnicity.</p><details><summary>Data and methods</summary><p>I kept global trends separate from US subgroup views so each chart had a clear population and time unit.</p></details><h2>Limits and next steps</h2><p>Reported counts depend on coverage. I would check reporting changes and population denominators before comparing risk across groups.</p><div class="actions"><a class="textlink" href="https://github.com/sharath0899/hds5210/blob/a8b9dbcc3eb6a9385d5849e19584bfc9e6b88680/Final_Project.ipynb">Code on GitHub <span aria-hidden="true">↗</span></a></div><div class="more"><div class="eyebrow">Next project</div><a class="row" href="access.html" data-kind=""><span class="tag">Health services · Graduate coursework</span><h3>Missouri Mental Health Access</h3><span aria-hidden="true">↗</span><p>I built a way to compare sites by mean distance and the simulated population within 30 miles.</p></a></div></div></main><footer><div class="wrap foot"><a href="index.html">© 2026 Sharath Kasula</a><a href="about.html#timeline">Education &amp; Experience</a><a href="skills.html">Skills &amp; Certifications</a><a href="about.html#beyond">Beyond Research</a><a href="contact.html">Contact ↗</a></div></footer><script src="app.js"></script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>COVID-19 Clinical &amp; Population Health Analysis | Sharath Kasula</title><meta name="description" content="Compare reported COVID-19 deaths across 229 locations, explore 194 weeks of U.S. data and see how I corrected overlapping counts in my course analysis."><meta property="og:title" content="COVID-19 Clinical &amp; Population Health Analysis | Sharath Kasula"><meta property="og:description" content="Compare reported COVID-19 deaths across 229 locations, explore 194 weeks of U.S. data and see how I corrected overlapping counts in my course analysis."><meta property="og:type" content="website"><meta property="og:image" content="https://sharath0899.github.io/social.jpg"><meta property="og:url" content="https://sharath0899.github.io/covid.html"><link rel="canonical" href="https://sharath0899.github.io/covid.html"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><style>:root{--sea:#20615d;--pale:#e8efea;--deep:#112b40;--accent:#f0d195;--lcd:#f1f1ea;--milk:#fffefa;--wire:#d0d6ce}
+.vopen{display:grid;grid-template-columns:1.07fr 1fr;gap:6.5%;align-items:center;padding:42px 0 65px}
+.vback{font-size:14px;border-bottom:1px solid #b49769;display:inline-block;line-height:1.9}
+.vstory .eyebrow{margin:36px 0 17px}
+.vstory h1{font-size:clamp(53px,5.55vw,85px);line-height:1.02;letter-spacing:-.05em}
+.vstory .vlead{font:clamp(22px,1.75vw,28px)/1.35 var(--serif);color:#775522;letter-spacing:-.012em;margin-top:24px}
+.vstory p+p{font-size:16px;line-height:1.65;max-width:58ch}.vstory .actions{gap:12px 24px}
+.chartfiles{margin-top:32px;padding:clamp(23px,2.85vw,44px);background:var(--deep);color:#fff}
+.chartfiles figcaption,.filekey,.vbar,.vpaneltop,.vflowhead,.vbandlabel,.vmore>div,.vchap>div,.vrefactions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chartfiles figcaption{text-transform:uppercase;color:var(--accent);font-size:11px;line-height:1.45;font-weight:600;letter-spacing:1.55px;padding-bottom:17px;border-bottom:1px solid #547083}
+.chartfiles figcaption span{color:#d5e2e8;font-weight:400;letter-spacing:.9px}
+nav.vchap{display:block;border-block:1px solid var(--line);padding:18px 0}.vchap>div{flex-wrap:wrap;gap:10px 24px}
+.vchap a{font-size:14px;color:#344d62}.vchap a:hover{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.vboardbg,.vtint{background:var(--lcd)}.vboard{padding:72px 0 60px;font-variant-numeric:tabular-nums}
+.vbar{align-items:flex-end;flex-wrap:wrap;gap:16px}.vbar h2,.vleft h2{margin-top:13px;line-height:1.04;letter-spacing:-.036em}
+.vlink{font-size:14px;color:var(--sea);text-decoration:underline;text-underline-offset:4px;font-weight:550}
+.vboard .method{margin:10px 0 0;border:0}.method summary,.vright summary{font:500 15px/1.45 Inter,Arial,sans-serif;color:var(--sea);padding:16px 0}
+.vsector{display:grid;grid-template-columns:31% minmax(0,1fr);gap:9%;padding:84px 0;align-items:start}
+.vleft h2{font-size:clamp(36px,3.25vw,53px)}.vleft aside{border-top:1px solid #baa27c;margin-top:32px;padding-top:20px}
+.vleft aside h3{font:600 14px/1.4 Inter,Arial,sans-serif;letter-spacing:0;margin:0 0 6px}.vleft aside p,.vref p,.vflow p{font-size:14px}
+.vleft aside p+h3{margin-top:18px}.vright p{max-width:78ch}
+.vright .vintro{font:clamp(23px,1.96vw,30px)/1.34 var(--serif);color:var(--ink);letter-spacing:-.014em;margin-bottom:20px}
+.vperiods{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin:32px 0}
+.vperiods>div{border-top:2px solid var(--sea);padding-top:15px}
+.vperiods>div:first-child{border-color:var(--gold)}.vperiods small{font-size:13px;color:var(--sea);font-weight:600}.vperiods>div:first-child small{color:var(--gold)}
+.vperiods strong{display:block;margin:10px 0;font:clamp(21px,1.95vw,29px)/1.14 var(--serif);letter-spacing:-.023em}
+.vperiods p{font-size:14px}.vright h3,.vflow figcaption{font:clamp(25px,2vw,31px)/1.18 var(--serif);letter-spacing:-.018em;color:var(--ink);margin:29px 0 12px}
+.vright button.vlink{margin-top:18px}.vright details{margin:28px 0 0}.vright details p{font-size:15px}.vnext{border-left:2px solid #b29059;padding-left:22px;margin-top:32px}.vref{border-top:1px solid var(--line);margin-top:38px;padding-top:30px}.vref h3{margin-top:16px;font-size:25px;line-height:1.23}
+.vrefactions{justify-content:flex-start;gap:15px 26px;flex-wrap:wrap;margin-top:24px}
+.vmore{border-block:1px solid var(--line)}.vmore>div{padding:35px 0;flex-wrap:wrap;gap:22px}.vmore a>span+span{display:block;margin-top:11px;font:26px/1.15 var(--serif)}
+@media(max-width:1100px){
+ .vopen{gap:5%;grid-template-columns:1.06fr 1fr}.chartfiles{padding:26px}.vstory h1{font-size:clamp(43px,5.5vw,61px)}.vstory .vlead{font-size:22px}.vstory p+p{font-size:15px}.vstory .actions{gap:14px}.vstory .textlink{font-size:13px}.vsector{gap:6%;grid-template-columns:32% minmax(0,1fr)}
+ .vswitch button{padding:10px 5px}.vpanebody{grid-template-columns:1.3fr 1fr}
+}
+@media(max-width:900px){
+ .vopen{gap:4%}.chartfiles{padding:22px}.vstory .eyebrow{font-size:10px;letter-spacing:1.15px}.vstory .vlead{font-size:21px}.vstory h1{font-size:clamp(40px,5.35vw,50px)}.vstory .btn{font-size:13px;padding:10px}
+ .vswitch button,.filekey span{font-size:12px}.vchap a{font-size:13px}.vchap>div{gap:10px 15px}.vsector{display:block;padding:55px 0}.vleft{margin-bottom:24px}.vleft aside{border:none;margin-top:16px;padding:0}.vleft aside p{max-width:60ch}.vleft h2{font-size:40px}
+ .vboard{padding:52px 0 35px}.vpaneltop,.vsource{padding:16px 20px}.vtopics{gap:12px 17px}.vtopics button{font-size:14px}.vchoices button{font-size:13px;padding:10px}.vunit button{font-size:13px;padding:8px}.vpanebody{grid-template-columns:1.18fr 1fr}.vfocus,.vplot{padding:22px}
+}
+@media(max-width:740px){
+ .vopen{display:block;padding:27px 0 40px}.vstory .eyebrow{margin:26px 0 12px}.vstory h1{font-size:clamp(42px,11.9vw,68px)}.vstory .vlead{margin-top:20px;font-size:22px}.vstory .actions{margin-top:23px;gap:12px 18px}.vstory .btn{padding:12px}
+ .chartfiles{margin:28px 0 0;padding:23px}.filestatus{margin:15px 0}.filestatus p{font-size:14px}.filestatus>div{font-size:31px}
+ .filematrix{gap:10px 3%;margin:19px 0 16px}.vchap>div{display:grid;grid-template-columns:auto auto;gap:9px 13px}.vchap a{padding:0}.vchap a:nth-child(even){text-align:right}
+ .vbar{gap:11px}.vbar h2{font-size:clamp(35px,9.1vw,46px)}.vboard{padding:40px 0 24px}.vtopics{margin-top:18px;gap:6px 16px;border:0;justify-content:flex-start}
+ .vtopics button{border-bottom-width:2px;font-size:14px;padding:8px 0}.vpanel{margin-top:17px}.vpaneltop{align-items:flex-start;padding:16px;gap:13px}.vchoices{gap:7px}.vchoices button{padding:8px 9px}.vunit button{padding:7px 12px;font-size:12px}
+ .vpanebody,.vtables{display:block}.vplot,.vfocus{padding:21px 17px}.vfocus{border-left:0;border-top:1px solid var(--wire)}.vfocus p{font-size:14px;margin-top:14px;padding-top:11px}
+ .vfrac{font-size:25px;margin:3px 0}.vfd{font-size:14px}.vsource{display:grid;padding:15px 17px;gap:5px}
+ .vplot h3{font-size:25px}.vrow{font-size:14px;padding:9px 9px 12px}.method summary,.vright summary{font-size:14px}.method table{font-size:13px}
+ .vsector{padding:46px 0}.vleft h2{font-size:37px}.vright p{font-size:15px}.vright .vintro{font-size:23px}.vperiods{margin:24px 0}.vflow{padding:18px;margin:24px 0}.vperiods p,.vref p,.vflow p{font-size:14px}.vnext{padding-left:17px}.vref h3{font-size:23px}.vmore a>span+span{font-size:23px}.vflowhead,.vbandlabel{font-size:12px}
+}
+@media(max-width:520px){.vperiods{display:block}.vperiods>div+div{margin-top:24px}.vperiods strong{font-size:26px}}
+@media(max-width:380px){.vstory h1{font-size:38px}.vstory .vlead{font-size:21px}.eyebrow:before{width:23px}.vstory .actions{gap:10px}.vstory .btn{font-size:12px;padding:10px;gap:7px}.vstory .textlink{font-size:12px}.chartfiles{padding:18px 15px}.chartfiles figcaption{font-size:10px}.filekey span{font-size:11px}.filekey{gap:10px}.vswitch button{font-size:11px}.vchap a{font-size:12px}.vleft h2{font-size:32px}.vboard h2{font-size:32px}.vflow{padding:15px}.vflowhead,.vbandlabel{font-size:11px}.vrow{font-size:13px}.vtopics button{font-size:13px}.vtopics{gap:6px 11px}.method td,.method th{font-size:11px}.vref .eyebrow{font-size:10px;letter-spacing:1.3px}}
+@media print{header,footer,.vchap,.vmore,.vback,.actions,.vlink,.vswitch,.vtopics,.vpaneltop,.method{display:none}*{print-color-adjust:exact}.vopen,.vsector{display:block;padding:24px 0}.chartfiles,.vpanel,.vflow,.vperiods{break-inside:avoid}}
+
+[hidden]{display:none!important}.vstory h1{font-size:clamp(46px,4.8vw,69px);line-height:1.05;letter-spacing:-.048em}.vstory .eyebrow{letter-spacing:1.5px}
+.chartfiles,.vboard,.vperiods,.peaks{font-variant-numeric:tabular-nums}.chartfiles .cap{color:#d8e5ea;line-height:1.55;font-size:14px;margin-top:22px}
+.hero-group{padding:clamp(22px,2.25vw,32px) 0;border-bottom:1px solid #547083}
+.hero-group>div:first-child{font:clamp(22px,2vw,31px)/1.15 var(--serif);letter-spacing:-.02em;margin-bottom:18px}
+.barline{display:grid;grid-template-columns:3.2em 1fr 5.6em;align-items:center;font-size:15px;gap:13px;margin-top:12px}
+.barline strong{font-weight:520;text-align:right}.barline span{color:#d6e3e7}
+.barline i,.bpair i{display:block;height:14px;background:#2e475a}.barline b,.bpair b{display:block;height:100%;background:#86cec3}.barline+.barline b{background:var(--accent)}
+.vboard{padding:64px 0 48px}.modes,.options,.controls,.selectors,.under,.scrub,.peaks,.srcrow,.bpair>div,.aside dl>div,.shades{display:flex;align-items:center;gap:12px}
+.modes{gap:10px 30px;margin:30px 0 0;flex-wrap:wrap}.modes button{padding:9px 0 14px;font-size:15px;color:var(--muted);line-height:1.35;border-bottom:3px solid transparent}
+.modes button:hover,.modes button[aria-pressed=true]{border-color:var(--sea);color:var(--sea)}.modes button[aria-pressed=true]{font-weight:600}
+.pane{border:1px solid var(--wire);background:var(--milk)}.controls{justify-content:space-between;flex-wrap:wrap;padding:20px 30px;border-bottom:1px solid var(--wire)}
+.selectors{gap:20px;flex:1;max-width:780px}.selectors label{width:48%;flex:1;min-width:0}
+.controls label span,.kicker{display:block;font-size:12px;line-height:1.5;font-weight:600;margin-bottom:6px;color:var(--muted)}
+.controls select{font:500 15px/1.45 Inter,Arial,sans-serif;color:var(--ink);padding:9px 13px;background:white;min-height:43px;border-radius:0;border:1px solid #8d9c9c;width:100%;max-width:100%}
+.controls>label.metric{display:flex;flex-wrap:wrap;align-items:center;gap:5px 13px;min-width:0}.controls>label.metric span{margin:0}.metric select{width:auto}#reset{margin:22px 0 0 15px}
+.options{gap:8px;flex-wrap:wrap}.options button{font-size:14px;padding:9px 15px;color:var(--ink);border:1px solid #9db5b0;line-height:1.4;min-height:40px}
+.options button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}.options button:hover{box-shadow:0 0 0 1px var(--sea)}
+.pair,.timeline,.heat{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.plot,.aside,.chartarea{min-width:0;padding:clamp(25px,3vw,43px)}.plot>h3,.chartarea>h3{font-size:clamp(26px,2.24vw,35px);line-height:1.12;margin:0 0 26px}
+.blockbars+.blockbars{margin-top:24px;padding-top:20px;border-top:1px solid var(--wire)}.blockbars h4{margin:0 0 10px;font-size:15px;font-weight:600;line-height:1.4}
+.bpair{margin-top:10px}.bpair>div{font-size:14px;color:var(--muted);justify-content:space-between;gap:9px;line-height:1.4}.bpair strong{font-size:15px;color:var(--ink);font-weight:550}
+.bpair i{height:12px;background:#e6eae6;margin-top:5px}.bpair b{background:var(--sea)}.bpair+.bpair b{background:#9c7339}.bpair i.absent{background:repeating-linear-gradient(-45deg,#e6eae6,#e6eae6 4px,transparent 4px,transparent 8px)}
+.aside{background:#e8f0eb;border-left:1px solid var(--wire)}.kicker{text-transform:uppercase;color:var(--sea);letter-spacing:1.3px;font-size:11px}.aside h4{margin:20px 0 12px;font:clamp(23px,2.05vw,30px)/1.12 var(--serif);letter-spacing:-.02em}
+.aside dl>div{justify-content:space-between;gap:5px;flex-wrap:wrap;line-height:1.8}.aside dl{margin:0 0 22px;color:var(--muted);font-size:15px}
+.aside dd{margin:0;font-weight:520;color:var(--ink)}.aside #counts section+section{border-top:1px solid #bfcec8}
+.aside p{font-size:15px;line-height:1.56;color:#334b54}.aside p+p,#contrast,.live p{border-top:1px solid #bfcec8;padding-top:18px;margin-top:17px}
+.aside h3{font-size:clamp(32px,2.85vw,44px);margin:16px 0 22px;color:var(--sea);line-height:1.08}
+.legend,.smallnote,.hint,.vright .fineprint{font-size:13px;line-height:1.62;color:var(--muted)}.legend{border-top:1px solid var(--wire);padding:16px 30px}.under{margin:18px 0 0;justify-content:space-between;align-items:baseline}.smallnote{max-width:90ch}.under .vlink{flex:none}
+.weekblocks>div{margin:16px 0}.weekblocks span{display:block;font-size:14px;color:#3a515c}.weekblocks strong{font:clamp(29px,2.6vw,43px)/1.14 var(--serif);color:var(--ink);letter-spacing:-.017em}
+#trend{display:block;width:100%;overflow:visible;cursor:crosshair;touch-action:pan-y}#trend text{font:12px Inter,Arial;fill:#566373}#trend .gridline{stroke:#d0dad6;stroke-width:1}#trend .yearline{stroke:#d1d9d5;stroke-dasharray:3 4}
+.scrub{gap:17px;margin:10px 0 12px}.scrub button{border:1px solid #b6c2ba;font-size:20px;width:41px;height:41px;line-height:1;flex:none}
+.scrub button:disabled{cursor:default;color:#8d9799;border-color:var(--wire)}#week{min-width:0;flex:1;cursor:pointer;accent-color:var(--sea);margin:0;height:28px}.hint{margin-top:7px}
+#grid table{table-layout:fixed;width:100%;border-collapse:separate;border-spacing:3px;font-size:14px}
+#grid td,#grid th{border:none;font-size:inherit;line-height:1.3;padding:10px 12px;text-align:center}#grid th:first-child{text-align:left;padding-left:0}#grid th{font-weight:570}
+.tone0{background:#ecf3ef}.tone1{background:#c6e2d8}.tone2{background:#90c4b7}.tone3{background:#326f6c;color:#fff}.tone4{background:#154843;color:white}
+.shades{color:var(--muted);justify-content:flex-end;font-size:12px;margin-top:15px}.shades i{height:11px;width:126px;background:linear-gradient(to right,#ecf3ef 20%,#c6e2d8 20% 40%,#90c4b7 40% 60%,#326f6c 60% 80%,#154843 80%);border:1px solid #b4c8c1}
+.peaks{align-items:stretch;gap:3px;margin:30px 0}.peaks button{flex:1;background:var(--deep);color:white;text-align:left;padding:23px;min-width:0}.peaks button+button{background:#205c59}.peaks button:hover{background:#2d4d63}.peaks b{display:block;margin:13px 0;font:clamp(34px,3vw,45px)/1.07 var(--serif);letter-spacing:-.035em}.peaks span{font-size:13px;line-height:1.4;display:block}.peaks span:last-child{color:#f5dfb4}
+.srcrow{justify-content:space-between;border-bottom:1px solid var(--line);padding:20px 0;gap:20px;font:clamp(20px,1.75vw,27px)/1.22 var(--serif);letter-spacing:-.012em}
+.srcrow small{display:block;font:13px/1.5 Inter,Arial,sans-serif;letter-spacing:0;color:var(--muted);margin-top:7px}.srcrow>span:last-child{font-family:Inter;font-size:18px}
+@media(max-width:1100px){.vstory h1{font-size:clamp(42px,4.94vw,55px)}.vstory .eyebrow{letter-spacing:.95px}.chartfiles .cap{font-size:13px}.hero-group>div:first-child{font-size:24px}.barline{font-size:14px;gap:8px;grid-template-columns:2.5em 1fr 5.5em}.pair,.heat,.timeline{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.plot,.aside,.chartarea{padding:26px}.controls{padding:17px 24px}.vbar h2{font-size:41px}.legend{padding:16px 24px}.peaks button{padding:19px}.peaks b{font-size:35px}.options button,.controls select{font-size:14px}.aside dl{font-size:14px}}
+@media(max-width:900px){.vstory h1{font-size:clamp(38px,5.02vw,45px)}.vstory .eyebrow{letter-spacing:.75px}.vstory .eyebrow:before{width:19px}.vboard{padding:48px 0 34px}.controls{padding:17px 20px}.pair,.heat,.timeline{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.modes{gap:7px 20px;margin-top:22px}.modes button{font-size:14px}.controls select{padding:9px 7px}.selectors{gap:12px}.options button{padding:8px 12px;font-size:13px}.plot,.aside,.chartarea{padding:21px}.aside p,.bpair strong,.blockbars h4{font-size:14px}.aside dl{font-size:13px}.bpair>div{font-size:13px}#grid table{font-size:13px}#grid td,#grid th{padding:10px 5px}.legend{padding:14px 20px}.hero-group>div:first-child{font-size:22px}.chartfiles figcaption{letter-spacing:.87px}}
+@media(max-width:740px){.vstory h1{font-size:clamp(40px,9.65vw,58px)}.vstory .eyebrow{letter-spacing:1.1px}.vboard{padding:40px 0 28px}.hero-group>div:first-child{font-size:24px}.chartfiles figcaption{font-size:11px}.chartfiles .cap{font-size:14px}.vbar h2{font-size:clamp(35px,8vw,43px)}.modes{gap:5px 18px;margin:20px 0 13px}.modes button{padding:7px 0;border-bottom-width:2px}.pair,.heat,.timeline{display:block}.aside{border:0;border-top:1px solid var(--wire)}.aside h4{font-size:21px;margin:12px 0 8px}.aside dl{margin-bottom:13px}.aside h3{margin:9px 0 16px}.controls{gap:12px}#reset{margin:0;font-size:13px}.selectors{min-width:100%}.blockbars+.blockbars{margin-top:18px;padding-top:17px}.plot>h3,.chartarea>h3{margin:0 0 20px;font-size:25px}.under{flex-wrap:wrap}.weekblocks{display:flex;gap:25px;flex-wrap:wrap}.weekblocks>div{margin:0}.weekblocks span{font-size:13px}.entrynote,.legend{font-size:12px}.aside dl>div{font-size:14px}.aside .kicker{font-size:10px}#grid table{font-size:13px}.controls>label.metric{width:100%}.vchap a{font-size:12px}}
+@media(max-width:550px){.modes{display:grid;grid-template-columns:1fr;gap:3px}.modes button{width:100%;text-align:left;border-bottom:1px solid #c8d1c9;padding:10px 0;display:flex;justify-content:space-between;align-items:center}.modes button:after{content:"↘"}.modes button[aria-pressed=true]{border-bottom-width:2px}.modes button[aria-pressed=true]:after{content:"↓"}.peaks{display:block}.peaks button{width:100%;padding:22px}.peaks button+button{margin-top:3px}.controls select{font-size:16px}.selectors{display:grid;grid-template-columns:1fr;width:100%}.selectors label{width:100%}.vrefactions{gap:12px 18px}.vrefactions .btn{padding:11px 15px}.vrefactions .textlink{font-size:13px}.selectors label span{margin-bottom:3px}.plot,.aside,.chartarea{padding:20px 16px}.controls{padding:15px 16px}.options button{padding:9px 11px}.legend{padding:14px 16px}#grid table{font-size:12px}.barline{font-size:13px}.hero-group>div:first-child{font-size:22px}.vstory h1{font-size:clamp(36px,10vw,48px)}}
+@media(max-width:390px){.vchap a{font-size:11px}.entrynote,.legend{font-size:12px}.options{gap:6px}.options button{padding:8px;font-size:12px}.plot,.aside,.chartarea,.controls,.legend{padding:16px 13px}#grid td,#grid th{padding:9px 2px}#grid table{font-size:11px}.chartfiles figcaption{font-size:10px}.vstory .eyebrow{font-size:9px;letter-spacing:.68px}.vstory .actions{gap:10px 14px}.scrub{gap:9px}.weekblocks{gap:12px}.weekblocks span{font-size:12px}.weekblocks strong{font-size:26px}.vstory h1{font-size:clamp(33px,10.1vw,40px)}.vbar h2{font-size:33px}}
+@media print{.modes,.controls,.scrub,.under{display:none}.pane,.peaks,.chartfiles{break-inside:avoid}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "COVID-19 Clinical & Population Health Analysis", "description": "Compare reported COVID-19 deaths across 229 locations, explore 194 weeks of U.S. data and see how I corrected overlapping counts in my course analysis.", "creator": {"@type": "Person", "name": "Sharath Kasula"}}</script></head><body><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="index.html" class="brand"><span class="mark" aria-hidden="true">S<i>K</i></span>Sharath Kasula</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="software.html">Software</a><a href="publications.html">Publications</a><a href="others.html">Others</a><a href="contact.html" class="contact">Get in touch <span class="arrow">↗</span></a></nav></div></header><main id="main" tabindex="-1">
+<div class="wrap vopen">
+ <div class="vstory">
+  <a class="vback" href="projects.html">← &nbsp; All projects</a>
+  <div class="eyebrow">Saint Louis University &nbsp; / &nbsp; Fall 2024</div>
+  <h1>COVID-19 Clinical &amp; Population Health Analysis</h1>
+  <p class="vlead">What changes when I count deaths per million people?</p>
+  <p>The U.S. reported more deaths than Peru in the worldwide file. When I divided each count by the listed population, the comparison reversed. That made me look more closely at what each row represented.</p>
+  <div class="actions"><a class="btn" href="#explore">Explore the data <span aria-hidden="true">↓</span></a><a class="textlink" href="COVID19_Case_Study.pdf" download="COVID19_Case_Study.pdf">Case study PDF ↓</a></div>
+ </div>
+ <figure class="chartfiles">
+  <figcaption>U.S. and Peru <span>Worldwide snapshot</span></figcaption>
+  <div class="hero-group"><div>Reported deaths</div>
+   <div class="barline"><span>U.S.</span><i><b style="width:100%"></b></i><strong>1,132,935</strong></div>
+   <div class="barline"><span>Peru</span><i><b style="width:19.324%"></b></i><strong>218,931</strong></div>
+  </div>
+  <div class="hero-group"><div>Deaths per million residents</div>
+   <div class="barline"><span>U.S.</span><i><b style="width:52.063%"></b></i><strong>3,383.9</strong></div>
+   <div class="barline"><span>Peru</span><i><b style="width:100%"></b></i><strong>6,499.5</strong></div>
+  </div>
+  <p class="cap">Each pair uses its own scale. The source gives cumulative counts without a reporting date.</p>
+ </figure>
+</div>
+<nav class="vchap" aria-label="Project sections"><div class="wrap">
+ <a href="#explore">Interactive results</a><a href="#project">01 &nbsp; Data checks</a><a href="#correction">02 &nbsp; U.S. correction</a><a href="#sources">03 &nbsp; Sources</a>
+</div></nav>
+<section class="vboardbg" id="explore" tabindex="-1" aria-labelledby="boardname">
+ <div class="wrap vboard">
+  <div class="vbar"><div><div class="eyebrow">Portfolio reanalysis</div><h2 id="boardname">Three ways to look at the data</h2></div><button class="vlink" id="save">Download comparison ↓</button></div>
+  <div class="modes" role="group" aria-label="Choose an analysis">
+   <button data-mode="world" aria-pressed="true">Compare locations</button>
+   <button data-mode="weekly" aria-pressed="false">U.S. weekly counts</button>
+   <button data-mode="groups" aria-pressed="false">U.S. demographics</button>
+  </div>
+  <div class="pane">
+   <section id="world" aria-label="Worldwide location comparison">
+    <div class="controls"><div class="selectors">
+     <label><span>First location</span><select id="first"></select></label>
+     <label><span>Second location</span><select id="second"></select></label></div>
+     <button class="vlink" id="reset">Reset pair ↺</button>
+    </div>
+    <div class="pair">
+     <div class="plot"><h3>How the comparison changes</h3><div id="paircharts"></div></div>
+     <div class="aside"><div class="kicker">Underlying counts</div><div id="counts"></div><p id="contrast" aria-live="polite"></p></div>
+    </div>
+    <div class="legend">The longer bar in each pair represents the larger value. “Missing” means a required field is unavailable. The deaths-to-cases percentage uses reported cases, so it cannot tell us the chance of dying after infection.</div>
+   </section>
+   <section id="weekly" aria-label="U.S. national weekly time series" hidden>
+    <div class="controls"><div class="options" role="group" aria-label="Weekly measure">
+     <button data-series="1" aria-pressed="true">Reported cases</button><button data-series="2" aria-pressed="false">Reported deaths</button></div>
+     <button class="vlink" id="peak">Show highest week</button>
+    </div>
+    <div class="timeline">
+     <div class="chartarea">
+      <h3 id="weekly-heading">Weekly U.S. cases</h3>
+      <svg id="trend" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Weekly counts"></svg>
+      <div class="scrub"><button id="prev" aria-label="Previous week">←</button><input id="week" type="range" min="0" max="193" step="1" value="0" aria-label="Select week"><button id="next" aria-label="Next week">→</button></div>
+      <p class="hint">Select a point on the line or move the slider one week at a time.</p>
+     </div>
+     <div class="aside live">
+      <div class="kicker">Week ending</div>
+      <div aria-live="polite" aria-atomic="true"><h3 id="when"></h3>
+       <div class="weekblocks"><div><span>Reported cases</span><strong id="wc"></strong></div><div><span>Reported deaths</span><strong id="wd"></strong></div></div>
+       <p id="weeknote"></p>
+      </div>
+     </div>
+    </div>
+    <div class="legend">CDC archive · 194 weeks from 7 March 2020 to 18 November 2023. Each point uses one national row. The dates refer to CDC reporting weeks. Reporting coverage changed during this period.</div>
+   </section>
+   <section id="groups" aria-label="U.S. demographic counts and data availability" hidden>
+    <div class="controls">
+     <div class="options" role="group" aria-label="Choose a demographic grouping"><button data-group="ages" aria-pressed="true">Age and sex</button><button data-group="races" aria-pressed="false">Race and ethnicity</button></div>
+     <label class="metric"><span>Measure</span><select id="measure"><option value="cases">Reported cases</option><option value="cover">Weeks with a death count</option></select></label>
+    </div>
+    <div class="heat">
+     <div class="plot"><h3 id="heatheading">Reported cases by age and sex</h3><div id="grid"></div><div class="shades"><span>Lower</span><i aria-hidden="true"></i><span>Higher</span></div></div>
+     <div class="aside" id="explanation" aria-live="polite"></div>
+    </div>
+    <div class="legend" id="heatnote"></div>
+   </section>
+  </div>
+  <div class="under"><p class="smallnote" id="boardnote">The worldwide file contains 229 geographic entries after excluding two ships. I keep its totals separate from the dated CDC series.</p><a href="#sources" class="vlink">See sources ↓</a></div>
+  <noscript><p>Read the PDF for the key charts, or enable JavaScript to use the dashboard.</p></noscript>
+ </div>
+</section>
+<section class="wrap vsector" id="project">
+ <div class="vleft"><div class="eyebrow">01 &nbsp; / &nbsp; Data checks</div><h2>What counts as one observation?</h2>
+ <aside><h3>Course project</h3><p>HDS 5210 · Programming for Health Data Scientists<br>Saint Louis University · Fall 2024</p><h3>Tools</h3><p>Python, pandas, NumPy, SciPy, Matplotlib and Seaborn</p></aside></div>
+ <div class="vright">
+  <p class="vintro">During the pandemic, I wondered how separate health systems put their counts together. My final project gave me two very different tables to work with.</p>
+  <p>I used the worldwide file to calculate deaths per million residents and compare testing and case counts. In the U.S. file, I grouped records by reporting week and used pivot tables to draw heat maps by age and sex.</p>
+  <p>When I revisited the files, I found two ships among the 231 worldwide entries. I excluded Diamond Princess and MS Zaandam from geographic comparisons and kept missing values separate from zero.</p>
+  <div class="vperiods"><div><small>229 locations</small><strong>223 with death counts</strong><p>Six entries had no death count. I kept them available for comparisons that only need case counts.</p></div><div><small>222 comparable rows</small><strong>Deaths per million</strong><p>China had a death count but no population value in this file. I left its population-based measure blank.</p></div></div>
+  <h3>Why two averages differ</h3>
+  <p>Across the 223 locations with both counts, the mean of the individual deaths-to-cases percentages was <strong>1.34%</strong>. Pooling 6,762,985 reported deaths and 675,310,861 reported cases gave <strong>1.00%</strong>. The first calculation gives each location equal weight. The second gives more weight to places reporting more cases.</p>
+  <details><summary>How this differs from my original notebook</summary>
+   <p>The original mean of 1.44% included both ships. One, MS Zaandam, had two deaths among nine reported cases. A small denominator can have a large effect when each row counts equally.</p>
+   <p>I also found that the notebook took the first five entries above the 75th percentile and called them the top five. I dropped that ranking. The dashboard compares the places you select.</p>
+   <p>For the 212 locations with testing, case and death counts, I checked the correlation between tests per case and deaths per 100 reported cases. Pearson’s r was −0.023. Both ratios share a denominator, and the snapshot cannot show how testing affected deaths.</p>
+  </details>
+ </div>
+</section>
+<div class="vtint"><section class="wrap vsector" id="correction">
+ <div class="vleft"><div class="eyebrow">02 &nbsp; / &nbsp; U.S. correction</div><h2>Counting each week once</h2></div>
+ <div class="vright">
+  <p class="vintro">The archived CDC table has 407,126 rows, including national totals, regional totals and demographic breakdowns. Some rows count the same people.</p>
+  <p>In my original notebook I summed all rows for each date. That counted cases and deaths more than once. I corrected the weekly series by selecting the U.S. row with “Overall” for age, sex and race or ethnicity. That left one row for each of 194 weeks.</p>
+  <div class="peaks"><button data-jump="cases"><span>Highest reported case count</span><b>4,928,296</b><span>Week ending 8 Jan 2022 ↗</span></button><button data-jump="deaths"><span>Highest reported death count</span><b>23,109</b><span>Week ending 2 Jan 2021 ↗</span></button></div>
+  <p>These are separate peaks in the archived data. The deaths recorded in one week cannot be linked to the cases recorded in that same week.</p>
+  <h3>Why the heat map shows coverage</h3>
+  <p>All 20 age and sex combinations had published case counts for every week. Death counts were often withheld. For example, the archive had no published weekly death counts for females aged 16–17. That does not mean there were zero deaths.</p>
+  <button class="vlink" data-jump="cover">Explore the weeks with published counts ↑</button>
+  <details><summary>Why I kept the two datasets separate</summary><p>The worldwide file uses country and territory names. The CDC file uses “US” and ten regional codes. None matched the worldwide names exactly. Even after fixing a name, the cumulative global testing total would be the wrong denominator for a weekly U.S. subgroup, so I removed that calculation.</p></details>
+ </div>
+</section></div>
+<section class="wrap vsector" id="sources">
+ <div class="vleft"><div class="eyebrow">03 &nbsp; / &nbsp; Sources</div><h2>Data and code</h2></div>
+ <div class="vright">
+  <p class="vintro">The course notebook records what I did in 2024. The new notebook shows how I checked and corrected the analysis for this page.</p>
+  <p>The worldwide table has no snapshot date. The archived CDC series includes changes in reporting and suppresses counts of five or fewer. I use these data to explore historical reporting patterns.</p>
+  <div class="vrefactions"><a class="btn" href="COVID19_Analysis.ipynb" download="COVID19_Analysis.ipynb">Updated notebook ↓</a><a class="textlink" href="COVID19_Case_Study.pdf" download="COVID19_Case_Study.pdf">Case study PDF ↓</a></div>
+  <div class="vref"><div class="eyebrow">Source files</div>
+   <a class="srcrow" href="https://www.kaggle.com/datasets/themrityunjaypathak/covid-cases-and-deaths-worldwide"><span>Covid Cases and Deaths WorldWide<small>Kaggle · Worldwide totals</small></span><span aria-hidden="true">↗</span></a>
+   <a class="srcrow" href="https://data.cdc.gov/Public-Health-Surveillance/COVID-19-Weekly-Cases-and-Deaths-by-Age-Race-Ethni/hrdz-jaxc/about_data"><span>COVID-19 Weekly Cases and Deaths by Age, Race/Ethnicity, and Sex<small>CDC · Archived dataset hrdz-jaxc</small></span><span aria-hidden="true">↗</span></a>
+   <a class="srcrow" href="https://github.com/sharath0899/hds5210/blob/a8b9dbcc3eb6a9385d5849e19584bfc9e6b88680/Final_Project.ipynb"><span>Original HDS 5210 notebook<small>GitHub · December 2024 · Superseded weekly calculations</small></span><span aria-hidden="true">↗</span></a>
+  </div>
+ </div>
+</section>
+<div class="vmore"><div class="wrap"><a href="projects.html" class="vback">← &nbsp; All projects</a><a href="access.html"><span class="tag">Next project &nbsp; ↗</span><span>Missouri Mental Health Access</span></a></div></div>
+</main>
+<footer><div class="wrap foot"><a href="index.html">© 2026 Sharath Kasula</a><a href="about.html#timeline">Education &amp; Experience</a><a href="skills.html">Skills &amp; Certifications</a><a href="about.html#beyond">Beyond Research</a><a href="contact.html">Contact ↗</a></div></footer><script>(()=>{
+'use strict';
+const get=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s)),press=(el,val)=>el.setAttribute('aria-pressed',String(val));
+const nav=get('nav'),menu=document.querySelector('.menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',String(nav.classList.toggle('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu.click();menu.focus()}});
+const fmt=n=>n.toLocaleString('en-US'),pct=(x,n=1)=>(100*x/n).toFixed(1)+'%',put=(id,v)=>{get(id).textContent=v};
+const {world,weeks,ages,races}={"world":[["Afghanistan",208545,7882,40754388,186088,14575,1188898],["Albania",334167,3595,2866374,328951,1621,1941032],["Algeria",271378,6881,45350148,182749,81748,230861],["Andorra",47839,165,77463,47563,111,249838],["Angola",105184,1931,35027343,103216,37,1499795],["Anguilla",3904,12,15230,3879,13,51382],["Antigua and Barbuda",9106,146,99509,8954,6,18901],["Argentina",10037135,130421,46010234,9877032,29682,35716069],["Armenia",446008,8717,2971966,435162,2129,3242901],["Aruba",43993,236,107609,42438,1319,177885],["Australia",11295446,18615,26068792,11235771,41060,78835048],["Austria",5780229,21689,9066710,5730189,28351,211273524],["Azerbaijan",827944,10085,10300205,817654,205,7487550],["Bahamas",37491,833,400516,36366,292,257839],["Bahrain",700452,1543,1783983,698400,509,10682444],["Bangladesh",2037556,29442,167885689,1992694,15420,15247014],["Barbados",106157,571,288023,105570,16,790354],["Belarus",994037,7118,9432800,985592,1327,13646641],["Belgium",4691499,33557,11668278,4644681,13261,36548544],["Belize",70660,688,412190,69949,23,576016],["Benin",27989,163,12784726,27823,3,604310],["Bermuda",18766,157,61939,18593,16,1024947],["Bhutan",62605,21,787941,61564,1020,2303734],["Bolivia",1187986,22346,11992656,1146143,19497,2705422],["Bosnia and Herzegovina",401384,16255,3249317,379084,6045,1884721],["Botswana",329227,2800,2441162,325934,493,2026898],["Brazil",36824580,697074,215353593,35919372,208134,63776166],["British Virgin Islands",7305,64,30596,null,null,107339],["Brunei",275220,225,445431,243601,31394,717784],["Bulgaria",1295426,38179,6844597,1254491,2756,10987749],["Burkina Faso",22025,396,22102838,21596,33,248995],["Burundi",53492,38,12624840,53394,60,345742],["Cabo Verde",63229,413,567678,62756,60,401622],["Cambodia",138693,3056,17168639,135624,13,3091420],["Cameroon",123993,1965,27911548,118616,3412,1751774],["Canada",4550256,50380,38388419,4444013,55863,66343123],["CAR",15368,113,5016678,15200,55,81294],["Caribbean Netherlands",11661,38,26647,10476,1147,30126],["Cayman Islands",31472,37,67277,8553,22882,222773],["Chad",7652,194,17413580,4874,2584,191341],["Channel Islands",101116,223,176463,100778,115,1252808],["Chile",5118981,63812,19250195,5051555,3614,48127301],["China",503302,5272,null,379053,118977,160000000],["Colombia",6356309,142486,51512762,6179501,34322,36951507],["Comoros",8992,161,907419,8827,4,null],["Congo",25375,386,5797805,24006,983,347815],["Cook Islands",7011,2,17571,6993,16,19690],["Costa Rica",1186176,9158,5182354,860711,316307,4659757],["Croatia",1267580,17877,4059286,1249168,535,5476183],["Cuba",1112438,8530,11305652,1103799,109,14298479],["Curaçao",45986,295,165529,44720,971,496693],["Cyprus",642663,1287,1223387,633422,7954,9640118],["Czechia",4590019,42312,10736784,4538304,9403,56893223],["Denmark",3173247,8145,5834950,3163849,1253,129144754],["Djibouti",15690,189,1016097,15427,74,305941],["Dominica",15760,74,72344,15673,13,229344],["Dominican Republic",660095,4384,11056370,644785,10926,3740928],["DPRK",4772813,74,25990679,4772739,0,null],["DRC",95514,1463,95240792,84264,9787,846704],["Ecuador",1051239,35942,18113361,1011682,3615,3082403],["Egypt",515645,24613,106156692,442182,48850,3693367],["El Salvador",201785,4230,6550389,179410,18145,2610114],["Equatorial Guinea",17190,183,1496662,16883,124,365697],["Eritrea",10189,103,3662244,10086,0,23693],["Estonia",613891,2912,1321910,524990,85989,3659157],["Eswatini",74133,1422,1184817,72676,35,1048704],["Ethiopia",499531,7572,120812698,486531,5428,5459809],["Faeroe Islands",34658,28,49233,null,null,778000],["Falkland Islands",1930,null,3539,1930,0,8632],["Fiji",68820,883,909466,66780,1157,667715],["Finland",1458619,8639,5554960,1447569,2411,12017711],["France",39524311,164233,65584518,39264546,95532,271490188],["French Guiana",98028,420,314169,11254,86354,651257],["French Polynesia",77957,649,284164,null,null,null],["Gabon",48981,306,2331533,48674,1,1621909],["Gambia",12586,372,2558482,12189,25,155686],["Georgia",1814180,16926,3968738,1776548,20706,16920079],["Germany",37779833,165711,83883596,37398100,216022,122332384],["Ghana",171112,1462,32395450,169636,14,2527319],["Gibraltar",20399,111,33704,16579,3709,534283],["Greece",5708301,35630,10316637,5662212,10459,102228365],["Greenland",11971,21,56973,2761,9189,164926],["Grenada",19680,238,113475,19358,84,182981],["Guadeloupe",201394,1007,399794,null,null,938039],["Guatemala",1227853,20106,18584039,1204545,3202,6757892],["Guinea",38240,467,13865691,37757,16,660107],["Guinea-Bissau",8947,176,2063367,8656,115,145231],["Guyana",72950,1294,794045,71357,299,717867],["Haiti",34076,860,11680283,33033,183,132422],["Honduras",470757,11104,10221247,null,null,1619676],["Hong Kong",2877280,13358,7604299,2509483,354439,76123870],["Hungary",2192447,48677,9606259,2139857,3913,11394556],["Iceland",208688,229,345393,null,null,1996384],["India",44682784,530740,1406631776,44150289,1755,915265788],["Indonesia",6730289,160817,279134505,6565208,4264,114158919],["Iran",7564350,144749,86022837,7337549,82052,54420785],["Iraq",2465545,25375,42164965,2439497,673,19544451],["Ireland",1700253,8462,5020199,1685183,6608,12984257],["Isle of Man",38008,116,85732,null,null,150753],["Israel",4786189,12193,9326000,4768242,5754,41373364],["Italy",25453789,186833,60262770,25014986,251970,265478247],["Ivory Coast",87982,833,27742298,87138,11,1671684],["Jamaica",153407,3480,2985094,102212,47715,1183986],["Japan",32588442,68399,125584838,21567425,10952618,92144639],["Jordan",1746997,14122,10300869,1731007,1868,17201885],["Kazakhstan",1405917,13695,19205043,1383020,9202,11575012],["Kenya",342810,5688,56215221,337040,82,3967062],["Kiribati",5008,18,123419,2703,2287,null],["Kuwait",662858,2570,4380326,660237,51,8455743],["Kyrgyzstan",206592,2991,6728271,196406,7195,1907195],["Laos",217973,758,7481023,null,null,1233207],["Latvia",975355,6218,1848837,968830,307,7858319],["Lebanon",1228639,10790,6684849,1087587,130262,4795578],["Lesotho",34790,723,2175699,25980,8087,431221],["Liberia",8062,294,5305117,7766,2,139824],["Libya",507162,6437,7040745,500721,4,2483446],["Liechtenstein",21340,89,38387,21237,14,112457],["Lithuania",1296865,9545,2661708,1282528,4792,10350770],["Luxembourg",297757,1133,642371,288991,7633,4412567],["Macao",3488,120,667490,3357,11,7850],["Madagascar",67827,1419,29178077,66370,38,524209],["Malawi",88559,2686,20180839,85369,504,624784],["Malaysia",5036593,36942,33181072,4989861,9790,67665089],["Maldives",185715,311,540985,163687,21717,2213831],["Mali",32783,743,21473764,31957,83,789342],["Malta",117062,824,444033,115623,615,2109235],["Marshall Islands",15584,17,60057,15528,39,null],["Martinique",229687,1097,374087,null,null,828928],["Mauritania",63665,997,4901981,62437,231,1009957],["Mauritius",41652,1043,1274727,39943,666,358675],["Mayotte",42002,188,286259,null,null,176919],["Mexico",7368252,332198,131562772,6606633,429421,19356195],["Micronesia",22676,58,117489,null,null,54967],["Moldova",598673,11953,4013171,504142,82578,3216305],["Monaco",16056,65,39783,15982,9,78646],["Mongolia",1007871,2179,3378078,1005658,34,4030048],["Montenegro",286355,2797,627950,283210,348,2697814],["Montserrat",1403,8,4965,1376,19,17762],["Morocco",1272240,16296,37772756,1255881,63,12930733],["Mozambique",231994,2233,33089461,228805,956,1371127],["Myanmar",633820,19490,55227143,614299,31,9941945],["Namibia",170741,4088,2633874,166452,201,1062663],["Nauru",4621,1,10903,4609,11,20509],["Nepal",1001102,12020,30225582,989064,18,6003944],["Netherlands",8582500,22989,17211447,8547771,11740,25984435],["New Caledonia",79845,314,290915,79526,5,98964],["New Zealand",2182355,3781,4898203,2169320,9254,7710637],["Nicaragua",18491,225,6779100,4225,14041,null],["Niger",9931,312,26083660,8890,729,254538],["Nigeria",266463,3155,216746934,259850,3458,5708974],["Niue",747,null,1622,746,1,null],["North Macedonia",346428,9638,2081304,336623,167,2216193],["Norway",1477856,5112,5511370,1471835,909,11002430],["Oman",399449,4628,5323993,384669,10152,25000000],["Pakistan",1576313,30640,229488994,1538689,6984,30570862],["Palau",5986,9,18233,5976,1,68820],["Palestine",621008,5404,5345541,615445,159,3078533],["Panama",1029701,8596,4446964,1020206,899,7475016],["Papua New Guinea",46750,670,9292169,43982,2098,249149],["Paraguay",806256,19820,7305843,null,null,2657506],["Peru",4481621,218931,33684208,4258688,4002,37754603],["Philippines",4073454,65802,112508994,3998048,9604,34343332],["Poland",6380225,118736,37739785,5335940,925549,38118630],["Portugal",5563907,26022,10140570,5532366,5519,45915651],["Qatar",492534,686,2979915,491585,263,4065369],["Romania",3325006,67576,19031335,3252104,5326,26389988],["Russia",21958696,395108,145805947,21356008,207580,273400000],["Rwanda",133090,1468,13600464,131559,63,5959042],["Réunion",485895,919,908061,418572,66404,1603660],["S. Korea",30197066,33486,51329899,29740877,422703,15804065],["Saint Helena",2166,null,6115,2,2164,null],["Saint Kitts and Nevis",6592,46,53871,6537,9,126903],["Saint Lucia",29803,409,185113,29095,299,210983],["Saint Martin",12233,63,39730,1399,10771,112382],["Saint Pierre Miquelon",3452,2,5759,2449,1001,25400],["Samoa",16087,29,202239,1605,14453,187397],["San Marino",23427,122,34085,23276,29,157634],["Sao Tome and Principe",6280,77,227679,6202,1,29036],["Saudi Arabia",827962,9574,35844909,815528,2860,45048008],["Senegal",88902,1971,17653671,86929,2,1146543],["Serbia",2471198,17701,8653016,2440527,12970,12154486],["Seychelles",50665,172,99426,50440,53,null],["Sierra Leone",7760,126,8306436,null,null,259958],["Singapore",2217110,1722,5943546,2144490,70898,24756666],["Sint Maarten",11010,89,43966,10905,16,62056],["Slovakia",1860893,20946,5460193,1839309,638,7390781],["Slovenia",1321852,7056,2078034,1311159,3637,2824843],["Solomon Islands",24575,153,721159,null,null,null],["Somalia",27318,1361,16841795,13182,12775,400466],["South Africa",4055966,102595,60756135,3912506,40865,26473049],["South Sudan",18368,138,11618511,18115,115,410280],["Spain",13731478,118434,46719142,13557699,55345,471036328],["Sri Lanka",671989,16828,21575842,655158,3,6486117],["St. Barth",5420,6,9945,null,null,78646],["St. Vincent Grenadines",9585,123,111551,9454,8,113504],["Sudan",63742,5001,45992020,58284,457,562941],["Suriname",82020,1398,596831,null,null,239603],["Sweden",2693458,23246,10218971,2658039,12173,19410527],["Switzerland",4385701,14452,8773637,4366770,4479,23318743],["Syria",57453,3164,19364809,54289,0,146269],["Taiwan",9569611,16356,23888595,9129766,423489,30207485],["Tajikistan",17786,125,9957464,17264,397,null],["Tanzania",42664,846,63298550,null,null,null],["Thailand",4726984,33865,70078203,4692636,483,17270775],["Timor-Leste",23415,138,1369429,23102,175,278529],["Togo",39354,290,8680837,39061,3,806803],["Tokelau",5,null,1378,null,5,null],["Tonga",16734,13,107749,15638,1083,535009],["Trinidad and Tobago",187908,4326,1406585,183264,318,888936],["Tunisia",1150356,29308,12046656,null,null,4997373],["Turkey",17042722,101492,85561976,null,null,162743369],["Turks and Caicos",6522,38,39741,6451,33,611527],["Tuvalu",2805,null,12066,null,2805,null],["UAE",1049409,2348,10081785,1032735,14326,198638806],["Uganda",170400,3630,48432863,100431,66339,3012408],["UK",24274361,204171,68497907,24020088,50102,522526476],["Ukraine",5370131,111020,43192122,5253302,5809,32603805],["Uruguay",1032710,7609,3496016,1023939,1162,6114822],["USA",104196861,1132935,334805269,101322779,1741147,1159832679],["Uzbekistan",250567,1637,34382084,241486,7444,1377915],["Vanuatu",12014,14,321832,11976,24,24976],["Vatican City",29,null,799,29,0,null],["Venezuela",551587,5845,29266991,545003,739,3359014],["Vietnam",11526508,43186,98953541,10612479,870843,85826548],["Wallis and Futuna",3427,7,10982,438,2982,20508],["Western Sahara",10,1,626161,9,0,null],["Yemen",11945,2159,31154867,9124,662,329592],["Zambia",340763,4047,19470234,335104,1612,3865993],["Zimbabwe",261606,5652,15331428,254951,1003,2525756]],"weeks":[["2020-03-07",7937,626],["2020-03-14",32250,1987],["2020-03-21",106939,6234],["2020-03-28",151945,12343],["2020-04-04",185856,17580],["2020-04-11",191354,19843],["2020-04-18",178616,16580],["2020-04-25",187515,13571],["2020-05-02",194256,10694],["2020-05-09",168742,7908],["2020-05-16",168486,6588],["2020-05-23",163716,5290],["2020-05-30",158290,4340],["2020-06-06",163412,3867],["2020-06-13",204324,3519],["2020-06-20",245974,3939],["2020-06-27",328473,4914],["2020-07-04",365699,5934],["2020-07-11",431399,7286],["2020-07-18",431924,7982],["2020-07-25",395249,7605],["2020-08-01",361938,6978],["2020-08-08",347468,6562],["2020-08-15",348184,6053],["2020-08-22",329979,5280],["2020-08-29",290148,4644],["2020-09-05",254880,4051],["2020-09-12",248752,3958],["2020-09-19",306931,4293],["2020-09-26",323532,4583],["2020-10-03",337457,5014],["2020-10-10",359978,5823],["2020-10-17",432489,6421],["2020-10-24",525050,7942],["2020-10-31",647107,9077],["2020-11-07",848880,11914],["2020-11-14",1019369,14372],["2020-11-21",1157286,16994],["2020-11-28",1096119,18235],["2020-12-05",1339457,20841],["2020-12-12",1344105,21917],["2020-12-19",1314539,22195],["2020-12-26",1297940,21457],["2021-01-02",1514568,23109],["2021-01-09",1715551,22861],["2021-01-16",1363245,18758],["2021-01-23",1085090,14477],["2021-01-30",988392,11329],["2021-02-06",730296,8657],["2021-02-13",595396,5959],["2021-02-20",454168,4530],["2021-02-27",462895,4062],["2021-03-06",427013,3358],["2021-03-13",375851,3181],["2021-03-20",386794,3080],["2021-03-27",436559,3256],["2021-04-03",433430,3484],["2021-04-10",444981,3759],["2021-04-17",422096,3777],["2021-04-24",384125,3488],["2021-05-01",330011,3114],["2021-05-08",297005,3140],["2021-05-15",282058,2197],["2021-05-22",169310,1780],["2021-05-29",129355,1392],["2021-06-05",103874,1236],["2021-06-12",91608,1142],["2021-06-19",105239,1145],["2021-06-26",124083,1669],["2021-07-03",166947,2962],["2021-07-10",203913,2652],["2021-07-17",358587,3621],["2021-07-24",456761,5833],["2021-07-31",645049,8354],["2021-08-07",876558,10811],["2021-08-14",938699,12284],["2021-08-21",1027750,12814],["2021-08-28",1094036,12108],["2021-09-04",999647,11718],["2021-09-11",927280,10751],["2021-09-18",878224,9963],["2021-09-25",746795,8652],["2021-10-02",673446,7717],["2021-10-09",611615,6974],["2021-10-16",495130,6140],["2021-10-23",489940,5894],["2021-10-30",464155,5549],["2021-11-06",491933,5685],["2021-11-13",567092,6698],["2021-11-20",584657,7560],["2021-11-27",560619,8027],["2021-12-04",791904,9800],["2021-12-11",745847,9395],["2021-12-18",1020716,9279],["2021-12-25",1738953,10189],["2022-01-01",3438908,15279],["2022-01-08",4928296,19788],["2022-01-15",4656403,20086],["2022-01-22",3810669,18385],["2022-01-29",2558660,14382],["2022-02-05",1535450,10077],["2022-02-12",888478,6924],["2022-02-19",625336,4292],["2022-02-26",463145,2830],["2022-03-05",266678,1959],["2022-03-12",217822,1251],["2022-03-19",295376,998],["2022-03-26",199148,875],["2022-04-02",211032,798],["2022-04-09",235667,828],["2022-04-16",267657,872],["2022-04-23",360701,1034],["2022-04-30",450992,1297],["2022-05-07",593521,1541],["2022-05-14",723890,1712],["2022-05-21",781722,1871],["2022-05-28",777787,2102],["2022-06-04",774665,2165],["2022-06-11",642492,2145],["2022-06-18",610586,2233],["2022-06-25",681761,2341],["2022-07-02",744467,2530],["2022-07-09",763434,2737],["2022-07-16",801872,3036],["2022-07-23",801833,2981],["2022-07-30",758343,2813],["2022-08-06",714449,2839],["2022-08-13",675876,2719],["2022-08-20",579680,2398],["2022-08-27",553320,2248],["2022-09-03",515599,2156],["2022-09-10",386067,2021],["2022-09-17",398445,1912],["2022-09-24",387024,1798],["2022-10-01",287802,1747],["2022-10-08",286073,1701],["2022-10-15",248971,1738],["2022-10-22",245125,1749],["2022-10-29",258266,1872],["2022-11-05",387958,1977],["2022-11-12",335817,1942],["2022-11-19",328290,2122],["2022-11-26",296351,2441],["2022-12-03",520694,2989],["2022-12-10",422037,3018],["2022-12-17",418269,2888],["2022-12-24",410556,2971],["2022-12-31",410726,3140],["2023-01-07",400370,3005],["2023-01-14",320583,2329],["2023-01-21",270196,1835],["2023-01-28",292508,1774],["2023-02-04",268409,1588],["2023-02-11",263631,1516],["2023-02-18",227805,1454],["2023-02-25",218084,1396],["2023-03-04",214337,1314],["2023-03-11",164795,1162],["2023-03-18",268761,1028],["2023-03-25",150522,925],["2023-04-01",126568,824],["2023-04-08",106829,733],["2023-04-15",97520,659],["2023-04-22",86872,561],["2023-04-29",78458,495],["2023-05-06",69684,444],["2023-05-13",77983,397],["2023-05-20",72362,400],["2023-05-27",56010,372],["2023-06-03",63333,337],["2023-06-10",54483,326],["2023-06-17",44546,332],["2023-06-24",60860,330],["2023-07-01",56491,327],["2023-07-08",50570,302],["2023-07-15",58718,294],["2023-07-22",73045,325],["2023-07-29",89679,396],["2023-08-05",114382,492],["2023-08-12",138492,534],["2023-08-19",323034,639],["2023-08-26",204634,668],["2023-09-02",214345,669],["2023-09-09",201370,693],["2023-09-16",249911,742],["2023-09-23",166210,643],["2023-09-30",145752,563],["2023-10-07",120767,464],["2023-10-14",109052,406],["2023-10-21",113563,338],["2023-10-28",116472,212],["2023-11-04",106760,171],["2023-11-11",115312,107],["2023-11-18",94132,20]],"ages":[["0–4",1780169,12,1944867,15],["5–11",3066729,6,3215696,13],["12–15",2208442,10,2158897,8],["16–17",1348890,0,1201257,6],["18–29",11093856,112,8831083,137],["30–39",9050366,150,7308267,157],["40–49",7714612,165,6245667,167],["50–64",10034824,189,8562512,191],["65–74",4058158,192,3607513,192],["75+",3585804,194,2724642,193]],"races":[["AI/AN, NH",675489,152],["Asian/PI, NH",3210955,190],["Black, NH",8722660,192],["Hispanic",16544411,192],["White, NH",37012699,194]]};
+const where=[get('first'),get('second')],tabs=all('[data-mode]');
+const num=(n,d=0)=>n==null?'Missing':n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const displayNames={USA:'United States',UK:'United Kingdom',UAE:'United Arab Emirates',CAR:'Central African Republic',DRC:'Democratic Republic of the Congo',DPRK:'North Korea','S. Korea':'South Korea','St. Barth':'Saint Barthélemy','St. Vincent Grenadines':'Saint Vincent and the Grenadines','Saint Pierre Miquelon':'Saint Pierre and Miquelon'};
+const name=s=>displayNames[s]||s;
+const subject=s=>['USA','UK','CAR','Netherlands','Philippines','Bahamas','Maldives','UAE','Czech Republic','DRC','Dominican Republic','Cayman Islands','Channel Islands','Marshall Islands','Solomon Islands','Falkland Islands','British Virgin Islands','Turks and Caicos','Faroe Islands','Cook Islands'].includes(s)?'The '+name(s):name(s);
+const date=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const safe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const per=(n,d,scale)=>n==null||!d?null:n*scale/d;
+let mode='world',series=1,week=0,group='ages',metric='cases';
+const byKey={world:'Download comparison ↓',weekly:'Download 194 weeks ↓',groups:'Download group data ↓'};
+const boardNotes={
+ world:'The worldwide file contains 229 geographic entries after excluding two ships. I keep its totals separate from the dated CDC series.',
+ weekly:'I used the single U.S. row for each reporting week with all three demographic fields set to “Overall”.',
+ groups:'I used U.S. rows only. For each breakdown I held the other demographic dimensions at “Overall”.'
+};
+function display(m){
+ mode=m;
+ tabs.forEach(b=>{const chosen=b.dataset.mode===m;press(b,chosen);get(b.dataset.mode).hidden=!chosen});
+ put('boardnote',boardNotes[m]);put('save',byKey[m]);
+ if(m==='weekly')draw();
+ if(m==='groups')heat();
+}
+const allNames=world.map((r,i)=>[name(r[0]),i]).sort((a,b)=>a[0].localeCompare(b[0],'en-US'));
+where.forEach(s=>{for(const [n,i] of allNames)s.add(new Option(n,i));s.onchange=pair});
+function getPair(){return where.map(s=>world[Number(s.value)])}
+function reset(){
+ where[0].value=world.findIndex(r=>r[0]==='USA');
+ where[1].value=world.findIndex(r=>r[0]==='Peru');
+ pair();
+}
+function pair(){
+ const rows=getPair();
+ const ns=rows.map(x=>safe(name(x[0])));
+ where.forEach((s,i)=>Array.from(s.options).forEach(o=>o.disabled=o.value===where[1-i].value));
+ const defs=[['Reported deaths',x=>x[2],0],['Deaths per million residents',x=>per(x[2],x[3],1000000),1],['Deaths as a share of reported cases',x=>per(x[2],x[1],100),2]];
+ get('paircharts').innerHTML=defs.map(([label,fun,d])=>{
+  const vals=rows.map(fun),max=Math.max(...vals.map(v=>v??0));
+  return '<div class="blockbars"><h4>'+label+'</h4>'+vals.map((v,i)=>{
+   const shown=v==null?'Missing':num(v,d)+(d===2?'%':'');
+   return '<div class="bpair"><div><span>'+ns[i]+'</span><strong>'+shown+'</strong></div><i aria-hidden="true" class="'+(v==null?'absent':'')+'"><b style="width:'+(v==null||max===0?0:100*v/max)+'%"></b></i></div>';
+  }).join('')+'</div>';
+ }).join('');
+ get('counts').innerHTML=rows.map(([n,c,d,p],i)=>'<section><h4>'+ns[i]+'</h4><dl>'+
+ [['Cases',c],['Deaths',d],['Population',p]].map(([s,v])=>'<div><dt>'+s+'</dt><dd>'+num(v)+'</dd></div>').join('')+'</dl></section>').join('');
+ const [a,b]=rows,diff=a[2]-b[2],q=per(a[2],a[3],1000000)-per(b[2],b[3],1000000);
+ let summary='';
+ if(rows.some(r=>r[2]==null))summary='At least one death count is missing, so I can’t compare deaths for this pair.';
+ else if(rows.some(r=>r[3]==null))summary='The file has no population for China. A per-million comparison is unavailable for this pair.';
+ else if(diff===0||q===0)summary='The two entries have an equal value on at least one measure.';
+ else summary=subject(rows[diff>0?0:1][0])+' reported more deaths. '+(q*diff<0?subject(rows[q>0?0:1][0])+' had more per million residents.':'The order stays the same after adjusting for population.');
+ put('contrast',summary);
+}
+const chart=get('trend'),slider=get('week');
+const ticks=()=>series===1?5000000:25000;
+const top=()=>weeks.reduce((m,r,i)=>r[series]>weeks[m][series]?i:m,0);
+let geometry;
+function draw(){
+ if(mode!=='weekly')return;
+ const width=Math.max(228,Math.round(chart.getBoundingClientRect().width));
+ const height=width<430?212:261, l=width<400?36:46,r=12,b=32,t=20,ww=width-l-r,hh=height-t-b;
+ const x=i=>l+i*ww/(weeks.length-1),y=n=>t+hh*(1-n/ticks());
+ geometry={width,x,y,l,ww};
+ chart.setAttribute('viewBox','0 0 '+width+' '+height);
+ chart.style.height=height+'px';
+ put('weekly-heading','Weekly U.S. '+(series===1?'cases':'deaths'));
+ let out='';
+ for(let i=0;i<=5;i++){
+  const n=i*ticks()/5,yy=y(n),label=!i?'0':series===1?(n/1000000)+'m':(n/1000)+'k';
+  out+='<line x1="'+l+'" y1="'+yy+'" x2="'+(width-r)+'" y2="'+yy+'" class="gridline"/><text x="'+(l-9)+'" y="'+(yy+4)+'" text-anchor="end">'+label+'</text>';
+ }
+ const pts=weeks.map((row,i)=>x(i).toFixed(2)+','+y(row[series]).toFixed(2)).join(' ');
+ const colour=series===1?'#1b625c':'#905c21';
+ out+='<polygon points="'+l+','+y(0)+' '+pts+' '+(width-r)+','+y(0)+'" fill="'+colour+'" opacity=".10"/><polyline fill="none" stroke="'+colour+'" stroke-width="2.3" stroke-linejoin="round" points="'+pts+'"/>';
+ for(const year of [2020,2021,2022,2023]){
+  const ids=weeks.map((v,i)=>v[0].startsWith(year+'-')?i:-1).filter(i=>i>=0);
+  out+='<text x="'+x((ids[0]+ids.at(-1))/2)+'" y="'+(height-8)+'" text-anchor="middle">'+year+'</text>';
+  if(year>2020)out+='<line class="yearline" x1="'+x(ids[0])+'" y1="'+t+'" x2="'+x(ids[0])+'" y2="'+y(0)+'"/>';
+ }
+ chart.innerHTML=out+'<line id="cursor" stroke="#19384a" stroke-width="1.2" stroke-dasharray="3 3" y1="'+t+'" y2="'+y(0)+'"/><circle id="mark" fill="'+colour+'" r="5.8" stroke="white" stroke-width="2"/>';
+ showWeek(week);
+}
+function showWeek(i){
+ week=Math.max(0,Math.min(weeks.length-1,i));slider.value=week;
+ const row=weeks[week],when=date(row[0]),what=series===1?'cases':'deaths';
+ const focus='Week ending '+when+'. '+num(row[series])+' reported '+what+'.';
+ slider.setAttribute('aria-valuetext',focus);
+ chart.setAttribute('aria-label','U.S. weekly '+what+' from March 2020 to November 2023. '+focus+' Highest week ending '+date(weeks[top()][0])+'.');
+ put('when',when);put('wc',num(row[1]));put('wd',num(row[2]));
+ put('weeknote',week===top()?'This week has the highest reported '+(series===1?'case':'death')+' count in this series.':'Week '+(week+1)+' of '+weeks.length+'. The highest count was '+num(weeks[top()][series])+' for the week ending '+date(weeks[top()][0])+'.');
+ get('prev').disabled=week===0;get('next').disabled=week===weeks.length-1;
+ if(geometry&&get('cursor')){
+  const x=geometry.x(week);
+  get('cursor').setAttribute('x1',x);get('cursor').setAttribute('x2',x);
+  get('mark').setAttribute('cx',x);get('mark').setAttribute('cy',geometry.y(row[series]));
+ }
+}
+function chooseSeries(k){
+ series=k;week=top();
+ all('[data-series]').forEach(b=>press(b,Number(b.dataset.series)===k));draw();
+}
+chart.onclick=e=>{
+ const g=geometry,box=chart.getBoundingClientRect();
+ showWeek(Math.round(((e.clientX-box.left)*g.width/box.width-g.l)*(weeks.length-1)/g.ww));
+};
+slider.oninput=()=>showWeek(+slider.value);
+get('prev').onclick=()=>showWeek(week-1);
+get('next').onclick=()=>showWeek(week+1);
+get('peak').onclick=()=>showWeek(top());
+all('[data-series]').forEach(b=>b.onclick=()=>chooseSeries(+b.dataset.series));
+window.addEventListener('resize',()=>{if(mode==='weekly')draw()});
+function heat(){
+ const byAge=group==='ages',cases=metric==='cases',idx=cases?1:2;
+ const records=byAge?ages:races;
+ const ceiling=cases?Math.max(...records.flatMap(r=>byAge?[r[1],r[3]]:[r[1]])):194;
+ const cell=n=>'<td class="tone'+Math.min(4,Math.floor(5*n/ceiling))+'">'+(cases?num(n):num(n)+' / 194')+'</td>';
+ const title=(cases?'Reported cases':'Weeks with a published death count')+(byAge?' by age and sex':' by race and ethnicity');
+ put('heatheading',title);
+ get('grid').innerHTML='<table aria-label="'+title+'"><thead><tr>'+(byAge?'<th scope="col">Age (years)</th><th scope="col">Female</th><th scope="col">Male</th>':'<th scope="col">CDC group</th><th scope="col">'+(cases?'Cases':'Weeks')+'</th>')+'</tr></thead><tbody>'+records.map(r=>'<tr><th scope="row">'+safe(r[0])+'</th>'+cell(r[idx])+(byAge?cell(r[idx+2]):'')+'</tr>').join('')+'</tbody></table>';
+ const msg=byAge?(cases?['20 groups','194 weeks','Every age and sex combination had a case count in all 194 weeks. The values sum the available weekly counts within each group.','Group sizes and age ranges differ. Larger totals do not imply higher individual risk.']:['Females aged 16–17','0 of 194','No weekly death count was published for this group. A blank count cannot be read as zero deaths.','The shading shows how often a count was available. It does not represent the number of deaths.']):(cases?['Five groups','194 weeks','Every displayed category had a case count for all 194 weeks. These groups do not account for all national cases.','The overall row includes other and unknown categories. I kept it out of this table.']:['Publication coverage','152 of 194','The AI/AN, NH category has a published death count in 152 weeks. The remaining weeks have no published count.','A lower value here indicates fewer weeks of data. It says nothing about the number of deaths in those weeks.']);
+ get('explanation').innerHTML='<div class="kicker">'+msg[0]+'</div><h3>'+msg[1]+'</h3><p>'+msg[2]+'</p><p>'+msg[3]+'</p>';
+ put('heatnote',byAge?'U.S. only, with race and ethnicity set to “Overall”. CDC suppresses counts of five or fewer. No missing counts were replaced with zero.':'U.S. only, with age and sex set to “Overall”. NH means non-Hispanic. AI/AN means American Indian or Alaska Native. PI means Pacific Islander.');
+ all('[data-group]').forEach(b=>press(b,b.dataset.group===group));
+}
+all('[data-group]').forEach(b=>b.onclick=()=>{group=b.dataset.group;heat()});
+get('measure').onchange=e=>{metric=e.target.value;heat()};
+all('[data-jump]').forEach(b=>b.onclick=()=>{
+ const k=b.dataset.jump;
+ if(k==='cover'){group='ages';metric='cover';get('measure').value='cover';display('groups')}
+ else{chooseSeries(k==='cases'?1:2);display('weekly')}
+ get('explore').scrollIntoView();get('explore').focus({preventScroll:true});
+});
+function save(){
+ let lines=[];
+ if(mode==='world')lines=[['Location (source label)','Reported cases','Reported deaths','Population','Deaths per million','Deaths as percent of reported cases'],...getPair().map(([n,c,d,p])=>[n,c,d,p,per(d,p,1e6)?.toFixed(3),per(d,c,100)?.toFixed(5)])];
+ if(mode==='weekly')lines=[['US reporting week','Cases','Deaths'],...weeks];
+ if(mode==='groups')lines=group==='ages'?[['Age (years)','Female cases','Female weeks with death count','Male cases','Male weeks with death count','Total weeks'],...ages.map(r=>[...r,194])]:[['Race and ethnicity','Cases','Weeks with death count','Total weeks'],...races.map(r=>[...r,194])];
+ const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+ const blob=new Blob(['\uFEFF'+lines.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='COVID19_'+(mode==='groups'?group:mode)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500);
+}
+get('save').onclick=save;get('reset').onclick=reset;
+tabs.forEach(b=>b.onclick=()=>display(b.dataset.mode));
+week=top();reset();display('world');
+})();
+</script></body></html>
